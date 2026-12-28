@@ -1030,20 +1030,6 @@
           playerSummaryEl.innerHTML = "";
         }
 
-        const { totalInPaid, totalPiutang, totalOut, labaBersih, saldoAkhir } = computeSummary(list);
-
-        document.getElementById("sumInDisplay").textContent = formatRp(totalInPaid);
-        document.getElementById("sumPiutangDisplay").textContent = formatRp(totalPiutang);
-        document.getElementById("sumOutDisplay").textContent = formatRp(totalOut);
-
-        const netEl = document.getElementById("sumNetDisplay");
-        netEl.textContent = formatRp(labaBersih);
-        netEl.style.color = labaBersih >= 0 ? "#15803d" : "#dc2626";
-
-        const saldoEl = document.getElementById("sumSaldoDisplay");
-        saldoEl.textContent = formatRp(saldoAkhir);
-        saldoEl.style.color = saldoAkhir >= 0 ? "#1d4ed8" : "#dc2626";
-
         const tbody = document.getElementById("txTableBody");
         const emptyTxState = document.getElementById("emptyTxState");
         tbody.innerHTML = "";
