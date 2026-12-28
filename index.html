@@ -606,7 +606,10 @@
           </div>
 
           <div class="flex gap-2">
-            <input id="quickPlayerInput" type="text" placeholder="+ Tambah nama pemain yang main..." class="input-field flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium" />
+            <div class="relative flex-1">
+              <input id="quickPlayerInput" type="text" autocomplete="off" placeholder="+ Tambah nama pemain yang main..." class="input-field w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium" />
+              <div id="playerSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white border border-slate-200 rounded-xl shadow-lg max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
             <button id="quickAddPlayerBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white hover:bg-emerald-900 shrink-0">+ Tambah</button>
           </div>
 
@@ -687,6 +690,14 @@
       const CLOUD_URL = "https://script.google.com/macros/s/AKfycbyoIrMaGXUxoVfDhukxia2nygSt_UFFLlY09FZFniiL-8lnyIWKxvnkCrgg7Kbt0yCC/exec";
       const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/15F1XTvwI--ZbOeggOow-GL48DCLZTwUe?hl=ID";
       const ADMIN_PIN = "permakabisa123"; // Ganti password/PIN pengurus di sini
+      const KOK_PER_SLOP = 12;
+
+      function getLatestUnitCost() {
+        const latest = [...transactions]
+          .filter((t) => t && t.type === "out" && t.category === "Modal Kok" && Number(t.unitPrice) > 0)
+          .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0))[0];
+        return latest ? Number(latest.unitPrice) : 10000;
+      }
 
       let transactions = [];
       let isAdmin = false;
@@ -1244,20 +1255,60 @@
       const autoProfitWrap = document.getElementById("autoProfitWrap");
       const splitPlayersWrap = document.getElementById("splitPlayersWrap");
       const quickPlayerInput = document.getElementById("quickPlayerInput");
+      const playerSuggestBox = document.getElementById("playerSuggestBox");
       const playerChipsWrap = document.getElementById("playerChipsWrap");
       const playerCheckListWrap = document.getElementById("playerCheckListWrap");
 
-      const KOK_PER_SLOP = 12;
+      // Kumpulkan semua nama pemain unik dari daftar cepat + seluruh riwayat transaksi
+      function getAllKnownPlayerNames() {
+        const map = new Map();
+        quickPlayers.forEach((p) => {
+          const n = String(p.name || "").trim();
+          if (n && !map.has(n.toLowerCase())) map.set(n.toLowerCase(), n);
+        });
+        transactions.forEach((t) => {
+          if (Array.isArray(t.players)) {
+            t.players.forEach((p) => {
+              const n = String(p.name || "").trim();
+              if (n && !map.has(n.toLowerCase())) map.set(n.toLowerCase(), n);
+            });
+          }
+        });
+        return Array.from(map.values()).sort((a, b) => a.localeCompare(b, "id"));
+      }
 
-      // Ambil modal per kok terbaru dari transaksi Pengeluaran -> Modal Kok terakhir
-      function getLatestUnitCost() {
-        const latest = [...transactions]
-          .filter((t) => t.type === "out" && t.category === "Modal Kok" && Number(t.unitPrice) > 0)
-          .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0))[0];
-        if (!latest) return 10000;
-        const unitPrice = Number(latest.unitPrice) || 10000;
-        // Jika dulu sempat tercatat 1 slop harga 120.000/240.000, tetap normalisasi ke per kok
-        return unitPrice > 50000 ? Math.round(unitPrice / KOK_PER_SLOP) : unitPrice;
+      function renderPlayerSuggestions() {
+        if (!playerSuggestBox) return;
+        const q = quickPlayerInput.value.trim().toLowerCase();
+        if (!q) {
+          playerSuggestBox.classList.add("hidden");
+          playerSuggestBox.innerHTML = "";
+          return;
+        }
+        const activeLower = new Set(getActivePlayerNames().map((n) => n.toLowerCase()));
+        const matches = getAllKnownPlayerNames().filter(
+          (name) => name.toLowerCase().includes(q) && !activeLower.has(name.toLowerCase())
+        );
+        if (matches.length === 0) {
+          playerSuggestBox.classList.add("hidden");
+          playerSuggestBox.innerHTML = "";
+          return;
+        }
+        playerSuggestBox.innerHTML = "";
+        matches.slice(0, 8).forEach((name) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full text-left px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 flex items-center justify-between gap-2 transition cursor-pointer";
+          btn.innerHTML = `<span>${name}</span><span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Ada • Klik</span>`;
+          btn.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            quickPlayerInput.value = name;
+            addQuickPlayer();
+            playerSuggestBox.classList.add("hidden");
+          });
+          playerSuggestBox.appendChild(btn);
+        });
+        playerSuggestBox.classList.remove("hidden");
       }
 
       function syncFromSlopHelper() {
@@ -1382,27 +1433,39 @@
       function addQuickPlayer() {
         const name = quickPlayerInput.value.trim();
         if (!name) return;
+        // Samakan penulisan dengan nama yang sudah pernah ada di riwayat agar piutang langsung terintegrasi
+        const knownMatch = getAllKnownPlayerNames().find((n) => n.toLowerCase() === name.toLowerCase());
+        const canonicalName = knownMatch || name;
         const canActivate = getActivePlayerNames().length < 4;
-        const existing = quickPlayers.find((p) => p.name.toLowerCase() === name.toLowerCase());
+        const existing = quickPlayers.find((p) => p.name.toLowerCase() === canonicalName.toLowerCase());
         if (existing) {
           if (!existing.active && !canActivate) {
             showToast("Maksimal 4 pemain yang ikut main!");
             return;
           }
+          existing.name = canonicalName;
           existing.active = true;
         } else {
-          quickPlayers.push({ name, active: canActivate });
+          quickPlayers.push({ name: canonicalName, active: canActivate });
           if (!canActivate) {
             showToast("Nama ditambahkan (nonaktif). Maksimal 4 pemain aktif!");
           }
         }
         quickPlayerInput.value = "";
+        if (playerSuggestBox) playerSuggestBox.classList.add("hidden");
         saveData();
         renderPlayerChips();
         updateAutoCalc();
       }
 
       document.getElementById("quickAddPlayerBtn").addEventListener("click", addQuickPlayer);
+      quickPlayerInput.addEventListener("input", renderPlayerSuggestions);
+      quickPlayerInput.addEventListener("focus", renderPlayerSuggestions);
+      quickPlayerInput.addEventListener("blur", () => {
+        setTimeout(() => {
+          if (playerSuggestBox) playerSuggestBox.classList.add("hidden");
+        }, 150);
+      });
       quickPlayerInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
