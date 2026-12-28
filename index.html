@@ -404,41 +404,59 @@
         </section>
 
         <!-- 6 KARTU RINGKASAN (SEMUA BISA DIKLIK) -->
+        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-900 no-print">
+          <span class="text-sm shrink-0">👆</span>
+          <span><strong>Petunjuk:</strong> Klik salah satu kartu di bawah (<strong>Pemasukan, Piutang, Pengeluaran, Laba, Saldo,</strong> atau <strong>Stok Kok</strong>) untuk melihat rincian lengkap di dalamnya.</span>
+        </div>
+
         <section class="grid grid-cols-2 lg:grid-cols-6 gap-3">
-          <button id="cardPemasukan" type="button" class="erp-card summary-card-btn rounded-2xl p-4">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Total Pemasukan</p>
-            <p id="sumInDisplay" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 tabular-nums">Rp0</p>
-            <p class="text-[10px] text-slate-400 mt-1">Klik untuk rincian →</p>
+          <button id="cardPemasukan" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Total Pemasukan</p>
+              <p id="sumInDisplay" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 tabular-nums">Rp0</p>
+            </div>
+            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700">🔍 Lihat Rincian →</span>
           </button>
 
-          <button id="cardPiutang" type="button" class="erp-card summary-card-btn rounded-2xl p-4">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Total Piutang</p>
-            <p id="sumPiutangDisplay" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1 tabular-nums">Rp0</p>
-            <p class="text-[10px] text-slate-400 mt-1">Belum bayar (klik) →</p>
+          <button id="cardPiutang" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Total Piutang</p>
+              <p id="sumPiutangDisplay" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1 tabular-nums">Rp0</p>
+            </div>
+            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-700">🔍 Siapa Belum Bayar →</span>
           </button>
 
-          <button id="cardPengeluaran" type="button" class="erp-card summary-card-btn rounded-2xl p-4">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Total Pengeluaran</p>
-            <p id="sumOutDisplay" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1 tabular-nums">Rp0</p>
-            <p class="text-[10px] text-slate-400 mt-1">Klik untuk rincian →</p>
+          <button id="cardPengeluaran" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Total Pengeluaran</p>
+              <p id="sumOutDisplay" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1 tabular-nums">Rp0</p>
+            </div>
+            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-[10px] font-bold text-rose-700">🔍 Lihat Rincian →</span>
           </button>
 
-          <button id="cardLaba" type="button" class="erp-card summary-card-btn rounded-2xl p-4" style="border-color: #16a34a;">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba / Untung Bersih</p>
-            <p id="sumNetDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1 tabular-nums">Rp0</p>
-            <p class="text-[10px] text-slate-400 mt-1">Pemasukan − Modal →</p>
+          <button id="cardLaba" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2" style="border-color: #16a34a;">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba / Untung Bersih</p>
+              <p id="sumNetDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1 tabular-nums">Rp0</p>
+            </div>
+            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-emerald-100 border border-emerald-300 text-[10px] font-bold text-emerald-800">🔍 Pembagian 50/50 →</span>
           </button>
 
-          <button id="cardSaldo" type="button" class="erp-card summary-card-btn rounded-2xl p-4" style="border-color: #2563eb;">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Saldo Akhir</p>
-            <p id="sumSaldoDisplay" class="text-lg sm:text-xl font-extrabold text-blue-700 mt-1 tabular-nums">Rp0</p>
-            <p class="text-[10px] text-slate-400 mt-1">Sisa uang di tangan →</p>
+          <button id="cardSaldo" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2" style="border-color: #2563eb;">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Saldo Akhir</p>
+              <p id="sumSaldoDisplay" class="text-lg sm:text-xl font-extrabold text-blue-700 mt-1 tabular-nums">Rp0</p>
+            </div>
+            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-blue-50 border border-blue-200 text-[10px] font-bold text-blue-700">🔍 Hitungan Saldo →</span>
           </button>
 
-          <button id="cardStok" type="button" class="erp-card summary-card-btn rounded-2xl p-4" style="border-color: #7c3aed;">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Sisa Stok Kok</p>
-            <p id="sumStokDisplay" class="text-lg sm:text-xl font-extrabold text-violet-800 mt-1 tabular-nums">0 kok</p>
-            <p id="sumStokSub" class="text-[10px] text-slate-400 mt-1">Masuk 0 • Pakai 0 →</p>
+          <button id="cardStok" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2" style="border-color: #7c3aed;">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Sisa Stok Kok</p>
+              <p id="sumStokDisplay" class="text-lg sm:text-xl font-extrabold text-violet-800 mt-1 tabular-nums">0 kok</p>
+              <p id="sumStokSub" class="text-[10px] text-slate-500 mt-0.5">Masuk 0 • Pakai 0</p>
+            </div>
+            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-violet-50 border border-violet-200 text-[10px] font-bold text-violet-700">🔍 Lihat Stok →</span>
           </button>
         </section>
 
@@ -975,7 +993,7 @@
           stokEl.style.color = sisaStok < 0 ? "#dc2626" : "#5b21b6";
         }
         if (stokSubEl) {
-          stokSubEl.textContent = `Masuk ${stokMasuk} • Pakai ${stokTerpakai} →`;
+          stokSubEl.textContent = `Masuk ${stokMasuk} • Pakai ${stokTerpakai}`;
         }
 
         document.getElementById("txCountLabel").textContent = `${list.length} transaksi`;
