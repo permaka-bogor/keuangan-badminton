@@ -1832,10 +1832,50 @@
           const catName = kind.startsWith("cat-") ? kind.replace("cat-", "") : null;
           detailModalTitle.textContent = catName ? `Rincian Pengeluaran — ${catName}` : "Rincian Total Pengeluaran";
           const outs = list.filter((t) => t.type === "out" && (!catName || (t.category || "Operasional") === catName));
-          if (outs.length === 0) {
-            detailModalBody.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Belum ada pengeluaran${catName ? ` kategori ${catName}` : ""} pada periode ini.</p>`;
+          const sumCat = outs.reduce((acc, x) => acc + (Number(x.total) || 0), 0);
+
+          // Blok transparansi pemasukan & jatah pos agar terlihat jelas sebelum daftar pengeluaran
+          if (catName === "Pengajian") {
+            detailModalBody.innerHTML += `
+              <div class="rounded-xl border border-indigo-200 bg-indigo-50/80 p-3 space-y-1.5 text-xs mb-2">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800">Transparansi Sumber Dana Pengajian (50% Laba)</p>
+                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Laba Kotor (Pemasukan − Modal Kok Terjual)</span><strong class="text-slate-900">${formatRp(s.labaKotor)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Jatah Pos Pengajian (50%)</span><strong class="text-indigo-800">${formatRp(s.jatahPengajian)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Pengeluaran Pengajian</span><strong class="text-rose-600">−${formatRp(s.totalOutPengajian)}</strong></div>
+                <div class="flex justify-between pt-1 border-t border-indigo-200 font-extrabold text-indigo-950"><span>Sisa Jatah Pengajian</span><span>${formatRp(s.sisaPengajian)}</span></div>
+              </div>`;
+          } else if (catName === "Operasional") {
+            detailModalBody.innerHTML += `
+              <div class="rounded-xl border border-amber-200 bg-amber-50/80 p-3 space-y-1.5 text-xs mb-2">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Transparansi Sumber Dana Operasional (50% Laba)</p>
+                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Laba Kotor (Pemasukan − Modal Kok Terjual)</span><strong class="text-slate-900">${formatRp(s.labaKotor)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Jatah Pos Operasional (50%)</span><strong class="text-amber-800">${formatRp(s.jatahOperasional)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Pengeluaran Operasional</span><strong class="text-rose-600">−${formatRp(s.totalOutOperasional)}</strong></div>
+                <div class="flex justify-between pt-1 border-t border-amber-200 font-extrabold text-amber-950"><span>Sisa Jatah Operasional</span><span>${formatRp(s.sisaOperasional)}</span></div>
+              </div>`;
+          } else if (catName === "Modal Kok") {
+            const sisaModalPutar = s.totalModalKokSold - s.totalOutModal;
+            detailModalBody.innerHTML += `
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3 space-y-1.5 text-xs mb-2">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Transparansi Dana Putar Modal Kok</p>
+                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Modal Kok Terkumpul dari Penjualan</span><strong class="text-emerald-800">${formatRp(s.totalModalKokSold)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Belanja Modal Kok</span><strong class="text-rose-600">−${formatRp(s.totalOutModal)}</strong></div>
+                <div class="flex justify-between pt-1 border-t border-emerald-200 font-extrabold text-emerald-950"><span>Selisih Dana Putar</span><span>${formatRp(sisaModalPutar)}</span></div>
+              </div>`;
           } else {
-            const sumCat = outs.reduce((acc, x) => acc + (Number(x.total) || 0), 0);
+            detailModalBody.innerHTML += `
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1 text-xs mb-2">
+                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Total Pengeluaran</span><strong class="text-rose-600">−${formatRp(s.totalOut)}</strong></div>
+              </div>`;
+          }
+
+          if (outs.length === 0) {
+            detailModalBody.innerHTML += `<p class="text-xs text-slate-400 text-center py-6">Belum ada pengeluaran${catName ? ` kategori ${catName}` : ""} pada periode ini.</p>`;
+          } else {
             detailModalBody.innerHTML += `
               <div class="flex justify-between items-center bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2 text-xs mb-1">
                 <span class="font-bold text-slate-700">Total (${outs.length} transaksi)</span>
@@ -2072,16 +2112,36 @@
 
       document.getElementById("exportCategoryPdfBtn").addEventListener("click", () => {
         const { list, rangeLabel, fileTag } = getFilteredData();
-        const s = computeSummary(list);
-        const catTag = activeCategory === "all" ? "Semua-Kategori" : activeCategory.replace(/\s+/g, "-");
-        savePdfReport(`LAPORAN KATEGORI (${activeCategory.toUpperCase()}) — ${rangeLabel}`, `${fileTag}-${catTag}`, list, s);
+        const categoryList = activeCategory === "all"
+          ? []
+          : activeCategory === "Pemasukan"
+            ? list.filter((t) => t.type === "in")
+            : list.filter((t) => t.type === "out" && (t.category || "Operasional") === activeCategory);
+
+        if (activeCategory === "all" || categoryList.length === 0) {
+          showToast("Pilih dulu 1 kategori (Pemasukan, Modal Kok, Pengajian, atau Operasional) yang ada datanya.");
+          return;
+        }
+
+        const s = computeSummary(categoryList);
+        const catTag = activeCategory.replace(/\s+/g, "-");
+        savePdfReport(`LAPORAN KATEGORI (${activeCategory.toUpperCase()}) — ${rangeLabel}`, `${fileTag}-${catTag}`, categoryList, s);
       });
 
       document.getElementById("detailPdfBtn").addEventListener("click", () => {
         const { list, rangeLabel, fileTag } = getFilteredData();
-        const s = computeSummary(list);
         const catName = activeDetailKind.startsWith("cat-") ? activeDetailKind.replace("cat-", "") : null;
-        const targetList = catName ? list.filter((t) => t.type === "out" && (t.category || "Operasional") === catName) : list;
+
+        let targetList = list;
+        if (catName) {
+          targetList = list.filter((t) => t.type === "out" && (t.category || "Operasional") === catName);
+        } else if (activeDetailKind === "in" || activeDetailKind === "piutang") {
+          targetList = list.filter((t) => t.type === "in");
+        } else if (activeDetailKind === "out") {
+          targetList = list.filter((t) => t.type === "out");
+        }
+
+        const s = computeSummary(targetList);
         const label = detailModalTitle.textContent || "RINCIAN LAPORAN";
         const tag = `${fileTag}-${(catName || activeDetailKind).replace(/\s+/g, "-")}`;
         savePdfReport(`${label} (${rangeLabel})`, tag, targetList, s);
