@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PB PERMAKA — Pembukuan Usaha Kok Badminton</title>
+  <title>PB PERMAKA — Pembukuan Kok (Modal Putar Rp240.000)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,236 +13,81 @@
     :root {
       --bg: #f3f7f5;
       --surface: #ffffff;
-      --surface-subtle: #edf3f0;
       --border: #dde6e1;
       --text-main: #102019;
-      --text-muted: #5a6f66;
       --accent: #164e3d;
-      --accent-green: #15803d;
-      --accent-green-soft: rgba(21, 128, 61, 0.11);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.10);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --blue: #1d4ed8;
-      --blue-soft: rgba(29, 78, 216, 0.10);
       --shadow-card: 0 4px 18px rgba(16, 32, 25, 0.05);
-      --watermark-color: #164e3d;
-      --watermark-opacity: 0.048;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
       padding: 0;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.09), transparent 42%),
-        radial-gradient(circle at 100% 100%, rgba(20, 83, 65, 0.08), transparent 45%),
-        linear-gradient(180deg, #f8fbf9 0%, #eef4f1 100%);
-      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
     }
 
-    /* Watermark Background PB PERMAKA - Minimalis */
-    .watermark-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: var(--watermark-opacity);
-      color: var(--watermark-color);
-    }
-
-    .watermark-pattern {
-      position: absolute;
-      inset: -12%;
-      width: 124%;
-      height: 124%;
-      transform: rotate(-16deg);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4.5rem 2.5rem;
-      align-content: space-around;
-      justify-items: center;
-    }
-
-    .watermark-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.3rem;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    .watermark-text {
-      font-size: clamp(1.75rem, 4vw, 2.9rem);
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .watermark-sub {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.36em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-    }
-
     .erp-card {
-      background-color: rgba(255, 255, 255, 0.90);
+      background-color: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
 
     .input-field {
       background-color: #ffffff;
       border: 1px solid var(--border);
       color: var(--text-main);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
     .input-field:focus {
       outline: none;
       border-color: #164e3d;
       box-shadow: 0 0 0 3px rgba(22, 78, 61, 0.10);
     }
 
-    .btn-dark {
-      background-color: #164e3d;
-      color: #ffffff;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
+    .btn-dark { background-color: #164e3d; color: #ffffff; }
     .btn-dark:hover { background-color: #103b2e; }
-    .btn-dark:active { transform: scale(0.985); }
 
-    .btn-outline {
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
+    .btn-outline { background-color: #ffffff; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-outline:hover { background-color: #f8fafc; }
 
-    .btn-outline:hover {
-      background-color: #f8fafc;
-      border-color: #94a3b8;
-    }
-
-    .btn-wa {
-      background-color: #16a34a;
-      color: #ffffff;
-      transition: background-color 0.2s ease;
-    }
-
+    .btn-wa { background-color: #16a34a; color: #ffffff; }
     .btn-wa:hover { background-color: #15803d; }
 
-    .sidebar-link {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      width: 100%;
-      padding: 0.65rem 0.85rem;
+    .status-check-btn {
+      min-width: 92px;
+      padding: 0.4rem 0.7rem;
       border-radius: 0.75rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #334155;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      text-align: left;
-    }
-
-    .sidebar-link:hover {
-      background-color: #f1f5f9;
-      color: #0f172a;
-    }
-
-    .sidebar-link.active {
-      background-color: #f1f5f9;
-      color: #0f172a;
+      font-size: 0.72rem;
       font-weight: 700;
-      border: 1px solid var(--border);
-    }
-
-    .summary-card-btn {
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      border: 1.5px solid #cbd5e1;
       cursor: pointer;
     }
-
-    .summary-card-btn:hover {
-      transform: translateY(-1px);
-      border-color: #94a3b8;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-    }
+    .status-check-btn.paid { background-color: #dcfce7; border-color: #16a34a; color: #15803d; }
+    .status-check-btn.unpaid { background-color: #fef3c7; border-color: #d97706; color: #b45309; }
+    .status-check-btn:disabled { cursor: default; opacity: 0.9; }
 
     .player-chip {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.4rem 0.85rem;
+      padding: 0.35rem 0.75rem;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       border: 1.5px solid #cbd5e1;
       background-color: #ffffff;
       color: #475569;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
+    .player-chip.active { background-color: #1f6f54; border-color: #1f6f54; color: #ffffff; }
 
-    .player-chip.active {
-      background-color: #1f6f54;
-      border-color: #1f6f54;
-      color: #ffffff;
-    }
-
-    .status-check-btn {
-      min-width: 96px;
-      padding: 0.5rem 0.85rem;
-      border-radius: 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      border: 1.5px solid #cbd5e1;
-      background-color: #ffffff;
-      color: #475569;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .status-check-btn.paid {
-      background-color: #dcfce7;
-      border-color: #16a34a;
-      color: #15803d;
-    }
-
-    .status-check-btn.unpaid {
-      background-color: #fef3c7;
-      border-color: #d97706;
-      color: #b45309;
-    }
-
-    /* Toast */
     #toast {
       position: fixed;
       left: 50%;
@@ -254,314 +99,242 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 80;
-      white-space: nowrap;
     }
-
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media print {
-      body { background: #ffffff !important; }
-      .watermark-layer, .no-print, #sidebar, #sidebarBackdrop, #toast, #txModal, #detailModal { display: none !important; }
-      .app-shell { padding: 0 !important; }
-      main { margin-left: 0 !important; padding: 0 !important; }
-      .erp-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body>
-  <!-- WATERMARK BACKGROUND PB PERMAKA -->
-  <div class="watermark-layer" aria-hidden="true">
-    <div id="watermarkGrid" class="watermark-pattern"></div>
-  </div>
-
-  <!-- APP SHELL -->
-  <div class="app-shell min-h-screen flex flex-col">
-    <!-- TOPBAR -->
-    <header class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 flex items-center justify-between gap-3 no-print">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="menuToggleBtn" type="button" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100" aria-label="Buka menu">
-          ☰
-        </button>
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm shrink-0">🏸</div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 truncate">PB PERMAKA</span>
+<body class="p-3 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-4">
+    <!-- HEADER -->
+    <header class="erp-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-900 text-white flex items-center justify-center text-lg">🏸</div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg text-slate-900">PB PERMAKA — Pembukuan Kok</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">Modal Putar Rp240.000</span>
+          </div>
+          <p class="text-xs text-slate-500">Pembelian kok otomatis memotong Uang Kok • Laba dipisahkan</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="authToggleBtn" type="button" class="no-print px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
-          🔐 Login Pengurus
-        </button>
-        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-extrabold">
-          PB
-        </div>
-        <div class="hidden sm:block leading-tight">
-          <p class="text-xs font-extrabold text-slate-900">PB PERMAKA</p>
-          <p class="text-[10px] font-medium text-slate-500">Pembukuan Kok</p>
-        </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="loginToggleBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white hover:bg-slate-800">🔒 Login Pengurus</button>
+        <button id="cloudPullBtn" type="button" class="btn-outline px-3 py-2 rounded-xl text-xs font-bold">⬇ Tarik Cloud</button>
+        <button id="shareWaBtn" type="button" class="btn-wa px-3 py-2 rounded-xl text-xs font-bold">💬 Kirim WA</button>
+        <button id="editModalAwalBtn" type="button" class="admin-only hidden btn-outline px-3 py-2 rounded-xl text-xs font-bold">⚙️ Atur Modal Awal</button>
+        <button id="cloudPushBtn" type="button" class="admin-only hidden btn-outline px-3 py-2 rounded-xl text-xs font-bold text-blue-700 border-blue-200">⬆ Simpan Cloud</button>
+        <button id="headerAddBtn" type="button" class="admin-only hidden btn-dark px-3.5 py-2 rounded-xl text-xs font-bold">+ Catat Transaksi</button>
       </div>
     </header>
 
-    <!-- BODY LAYOUT -->
-    <div class="flex-1 flex relative">
-      <!-- Backdrop Mobile -->
-      <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden no-print"></div>
+    <p id="cloudStatusText" class="text-[11px] text-slate-500 px-1">Mode Lihat Saja (Warga/Anggota). Klik <strong>Login Pengurus</strong> untuk mencatat atau mengubah data.</p>
 
-      <!-- SIDEBAR NAVIGASI -->
-      <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-40 w-64 h-[calc(100vh-4rem)] bg-white/95 backdrop-blur border-r border-slate-200 p-3 flex flex-col gap-1 -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto no-print">
-        <p class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Laporan Keuangan</p>
-        <button type="button" data-period="all" class="sidebar-link active">
-          <span>📋</span><span>Semua Transaksi</span>
-        </button>
-        <button type="button" data-period="daily" class="sidebar-link">
-          <span>📅</span><span>Laporan Harian</span>
-        </button>
-        <button type="button" data-period="weekly" class="sidebar-link">
-          <span>🗓️</span><span>Laporan Mingguan</span>
-        </button>
-        <button type="button" data-period="monthly" class="sidebar-link">
-          <span>📊</span><span>Laporan Bulanan</span>
-        </button>
+    <!-- PENGINGAT PEMBAYARAN KOK (JANGAN DI HUTANG) -->
+    <section class="erp-card rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-300 flex items-start sm:items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0">⚠️</div>
+      <div class="text-xs sm:text-sm text-amber-950 leading-snug">
+        <p class="font-extrabold">Pengingat: Mohon Langsung Bayar Kok Setelah Main (Jangan di-Hutang)</p>
+        <p class="text-[11px] sm:text-xs text-amber-800 mt-0.5">Uang kok adalah <strong>modal berputar</strong>. Jika banyak yang masih hutang, dana untuk membeli slop kok baru akan macet.</p>
+      </div>
+    </section>
 
-        <div class="my-2 border-t border-slate-200"></div>
-        <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Aksi Cepat</p>
-        <button id="sideAddBtn" type="button" class="sidebar-link font-semibold text-emerald-700 hidden">
-          <span>➕</span><span>Catat Transaksi</span>
-        </button>
-        <button id="sideExportCsvBtn" type="button" class="sidebar-link">
-          <span>↓</span><span>Ekspor CSV</span>
-        </button>
-        <button id="sideExportPdfBtn" type="button" class="sidebar-link hidden">
-          <span>📄</span><span>PDF (Simpan ke Drive)</span>
-        </button>
-
-        <div class="my-2 border-t border-slate-200"></div>
-        <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Cloud &amp; Google Drive</p>
-        <button id="cloudPushBtn" type="button" class="sidebar-link font-semibold text-blue-700 hidden">
-          <span>⬆</span><span>Simpan ke Cloud</span>
-        </button>
-        <button id="cloudPullBtn" type="button" class="sidebar-link">
-          <span>⬇</span><span>Tarik dari Cloud</span>
-        </button>
-        <a href="https://drive.google.com/drive/folders/15F1XTvwI--ZbOeggOow-GL48DCLZTwUe?hl=ID" target="_blank" rel="noopener noreferrer" class="sidebar-link">
-          <span>📁</span><span>Buka Folder Drive</span>
-        </a>
-        <p id="cloudStatusText" class="px-3 pt-1 text-[10px] text-slate-400 leading-snug">
-          Siap sinkron ke Google Sheets.
-        </p>
-      </aside>
-
-      <!-- KONTEN UTAMA -->
-      <main class="flex-1 min-w-0 p-4 sm:p-6 space-y-4">
-        <!-- HEADER HALAMAN -->
-        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- 2 KANTONG KEUANGAN TERPISAH -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- KANTONG 1: UANG PUTARAN MODAL KOK -->
+      <div class="erp-card rounded-2xl p-4 sm:p-5 border-blue-300 space-y-3">
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <h1 id="pageTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Semua Transaksi</h1>
-            <p class="text-xs sm:text-sm text-slate-500">Pembukuan &amp; Laporan Keuangan Usaha Kok — PB PERMAKA</p>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Kantong 1 • Uang Kok (Berputar)</p>
+            <h2 id="saldoUangKokDisplay" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">Rp240.000</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Uang tunai khusus untuk belanja ulang kok</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <button id="exportCsvBtn" type="button" class="btn-outline px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
-              <span>↓</span><span>Ekspor CSV</span>
-            </button>
-            <button id="exportPdfBtn" type="button" class="btn-outline px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 hidden" style="border-color: #0f172a;">
-              <span>📄</span><span>PDF (Simpan ke Drive)</span>
-            </button>
-            <a href="https://drive.google.com/drive/folders/15F1XTvwI--ZbOeggOow-GL48DCLZTwUe?hl=ID" target="_blank" rel="noopener noreferrer" class="btn-outline px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
-              <span>📁</span><span>Folder Drive</span>
-            </a>
-            <button id="shareWaBtn" type="button" class="btn-wa px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
-              <span>💬</span><span>Kirim WA</span>
-            </button>
-            <button id="headerAddBtn" type="button" class="btn-dark px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 hidden">
-              <span>+</span><span>Catat Transaksi</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- FILTER TANGGAL / PERIODE -->
-        <section id="periodFilterBar" class="erp-card rounded-2xl p-3.5 flex flex-wrap items-center gap-3 no-print hidden">
-          <div id="dailyFilterWrap" class="hidden flex items-center gap-2">
-            <label for="filterDate" class="text-xs font-semibold text-slate-600">Pilih Tanggal:</label>
-            <input id="filterDate" type="date" class="input-field rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold" />
-          </div>
-          <div id="weeklyFilterWrap" class="hidden flex items-center gap-2">
-            <label for="filterWeekRef" class="text-xs font-semibold text-slate-600">Tanggal Acuan Minggu:</label>
-            <input id="filterWeekRef" type="date" class="input-field rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold" />
-          </div>
-          <div id="monthlyFilterWrap" class="hidden flex items-center gap-2">
-            <label for="filterMonth" class="text-xs font-semibold text-slate-600">Pilih Bulan:</label>
-            <input id="filterMonth" type="month" class="input-field rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold" />
-          </div>
-          <span id="periodRangeLabel" class="ml-auto text-xs font-bold text-slate-500">Semua Waktu</span>
-        </section>
-
-        <!-- 6 KARTU RINGKASAN (SEMUA BISA DIKLIK) -->
-        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-900 no-print">
-          <span class="text-sm shrink-0">👆</span>
-          <span><strong>Petunjuk:</strong> Klik salah satu kartu di bawah (<strong>Pemasukan, Piutang, Pengeluaran, Laba, Saldo,</strong> atau <strong>Stok Kok</strong>) untuk melihat rincian lengkap di dalamnya.</span>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
+            Stok: <strong id="stokKokBadge">0 kok</strong>
+          </span>
         </div>
 
-        <!-- KARTU KHUSUS PENGURUS: DANA PUTAR BELI KOK (TARGET 12 KOK = 1 SLOP) -->
-        <section id="adminRestockCard" class="hidden erp-card rounded-2xl p-4 border-emerald-300 bg-emerald-50/70 space-y-2 no-print">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">🔐 Khusus Pengurus • Dana Putar Beli Kok (1 Slop = 12 Kok)</p>
-              <p id="restockHeadline" class="text-sm sm:text-base font-extrabold text-emerald-950 mt-0.5">Tabungan Modal Kok: Rp0</p>
-            </div>
-            <span id="restockBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white border border-emerald-200 text-emerald-800">Mengumpulkan...</span>
+        <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-600">Stok Kok (Otomatis Sinkron)</span>
+            <span id="stokDetailDisplay" class="font-bold text-blue-800">Masuk 0 • Pakai 0 • Sisa 0</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-emerald-200/70 overflow-hidden">
-            <div id="restockBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">Modal Kok Awal (2 slop)</span>
+            <span id="modalAwalDisplay" class="font-bold text-slate-900">Rp240.000</span>
           </div>
-          <p id="restockSubText" class="text-[11px] text-emerald-900/80"></p>
-        </section>
-
-        <section class="grid grid-cols-2 lg:grid-cols-6 gap-3">
-          <button id="cardPemasukan" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Total Pemasukan</p>
-              <p id="sumInDisplay" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 tabular-nums">Rp0</p>
-            </div>
-            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700">🔍 Lihat Rincian →</span>
-          </button>
-
-          <button id="cardPiutang" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Total Piutang</p>
-              <p id="sumPiutangDisplay" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1 tabular-nums">Rp0</p>
-            </div>
-            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-700">🔍 Siapa Belum Bayar →</span>
-          </button>
-
-          <button id="cardPengeluaran" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Total Pengeluaran</p>
-              <p id="sumOutDisplay" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1 tabular-nums">Rp0</p>
-            </div>
-            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-[10px] font-bold text-rose-700">🔍 Lihat Rincian →</span>
-          </button>
-
-          <button id="cardLaba" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2" style="border-color: #16a34a;">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Laba / Untung Bersih</p>
-              <p id="sumNetDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1 tabular-nums">Rp0</p>
-            </div>
-            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-emerald-100 border border-emerald-300 text-[10px] font-bold text-emerald-800">🔍 Pembagian 50/50 →</span>
-          </button>
-
-          <button id="cardSaldo" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2" style="border-color: #2563eb;">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Saldo Akhir</p>
-              <p id="sumSaldoDisplay" class="text-lg sm:text-xl font-extrabold text-blue-700 mt-1 tabular-nums">Rp0</p>
-            </div>
-            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-blue-50 border border-blue-200 text-[10px] font-bold text-blue-700">🔍 Hitungan Saldo →</span>
-          </button>
-
-          <button id="cardStok" type="button" class="erp-card summary-card-btn rounded-2xl p-4 flex flex-col justify-between gap-2" style="border-color: #7c3aed;">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-violet-700">Sisa Stok Kok</p>
-              <p id="sumStokDisplay" class="text-lg sm:text-xl font-extrabold text-violet-800 mt-1 tabular-nums">0 kok</p>
-              <p id="sumStokSub" class="text-[10px] text-slate-500 mt-0.5">Masuk 0 • Pakai 0</p>
-            </div>
-            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-lg bg-violet-50 border border-violet-200 text-[10px] font-bold text-violet-700">🔍 Lihat Stok →</span>
-          </button>
-        </section>
-
-        <!-- TABEL TRANSAKSI -->
-        <section class="erp-card rounded-2xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
-            <div class="relative flex-1 max-w-sm">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-              <input id="searchInput" type="text" placeholder="Cari keterangan atau nama pemain..." class="input-field w-full rounded-xl pl-8 pr-3 py-2 text-xs sm:text-sm" />
-            </div>
-            <p id="txCountLabel" class="text-xs font-semibold text-slate-500">0 transaksi</p>
+          <div class="flex justify-between">
+            <span class="text-slate-600">+ Modal Balik (kok terjual lunas)</span>
+            <span id="modalBalikDisplay" class="font-bold text-emerald-700">+Rp0</span>
           </div>
-
-          <!-- Filter Kategori 1-Klik & Rekap Total per Kategori -->
-          <div class="space-y-2.5 no-print">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div id="categoryFilterBar" class="flex flex-wrap gap-1.5">
-                <button type="button" data-cat="all" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white">Semua</button>
-                <button type="button" data-cat="Pemasukan" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">💰 Pemasukan</button>
-                <button type="button" data-cat="Modal Kok" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">🏸 Modal Kok</button>
-                <button type="button" data-cat="Pengajian" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">🕌 Pengajian</button>
-                <button type="button" data-cat="Operasional" class="cat-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">⚙️ Operasional</button>
-              </div>
-              <button id="exportCategoryPdfBtn" type="button" class="btn-outline px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
-                <span>📄</span><span>Simpan PDF Kategori</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 text-xs">
-              <button id="rekapModalKokBtn" type="button" class="summary-card-btn rounded-xl bg-emerald-50/80 border border-emerald-200 px-3 py-2 text-left">
-                <p class="text-[10px] font-bold uppercase text-emerald-700">Rekap Modal Kok</p>
-                <p id="rekapModalKok" class="font-extrabold text-emerald-950 tabular-nums mt-0.5">Rp0</p>
-                <p class="text-[10px] text-emerald-700 font-semibold mt-0.5">Klik untuk rincian →</p>
-              </button>
-              <button id="rekapPengajianBtn" type="button" class="summary-card-btn rounded-xl bg-indigo-50/80 border border-indigo-200 px-3 py-2 text-left">
-                <p class="text-[10px] font-bold uppercase text-indigo-700">Rekap Pengajian</p>
-                <p id="rekapPengajian" class="font-extrabold text-indigo-950 tabular-nums mt-0.5">Rp0</p>
-                <p class="text-[10px] text-indigo-700 font-semibold mt-0.5">Klik untuk rincian →</p>
-              </button>
-              <button id="rekapOperasionalBtn" type="button" class="summary-card-btn rounded-xl bg-amber-50/80 border border-amber-200 px-3 py-2 text-left">
-                <p class="text-[10px] font-bold uppercase text-amber-700">Rekap Operasional</p>
-                <p id="rekapOperasional" class="font-extrabold text-amber-950 tabular-nums mt-0.5">Rp0</p>
-                <p class="text-[10px] text-amber-700 font-semibold mt-0.5">Klik untuk rincian →</p>
-              </button>
-            </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">− Pembelian Kok (kurangi uang kok)</span>
+            <span id="totalBeliKokDisplay" class="font-bold text-rose-600">−Rp0</span>
           </div>
-
-          <!-- Arsip Bulanan (1-Klik Lompat ke Bulan) -->
-          <div id="monthlyArchiveBar" class="hidden flex flex-wrap items-center gap-1.5 pt-1 no-print"></div>
-
-          <!-- Ringkasan Pemain Otomatis saat mencari nama -->
-          <div id="playerSearchSummary" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-2.5 no-print"></div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-2.5 pr-3">Tanggal</th>
-                  <th class="py-2.5 px-3">Keterangan &amp; Pemain</th>
-                  <th class="py-2.5 px-3">Tipe</th>
-                  <th class="py-2.5 px-3 text-right">Qty × Harga</th>
-                  <th class="py-2.5 px-3 text-right">Total</th>
-                  <th class="py-2.5 pl-3 text-center no-print">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="txTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
+          <div class="border-t border-blue-200/80 pt-1.5 flex justify-between text-[11px]">
+            <span class="text-amber-700 font-semibold">⏳ Modal masih di hutang pemain</span>
+            <span id="modalPiutangDisplay" class="font-bold text-amber-700">Rp0</span>
           </div>
+        </div>
+      </div>
 
-          <div id="emptyTxState" class="hidden py-10 text-center text-xs sm:text-sm text-slate-400">
-            Belum ada transaksi pada periode ini. Klik <strong>+ Catat Transaksi</strong> untuk mulai mencatat.
+      <!-- KANTONG 2: UANG LABA BERSIH -->
+      <div class="erp-card rounded-2xl p-4 sm:p-5 border-emerald-300 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Kantong 2 • Uang Laba Bersih</p>
+            <h2 id="labaBersihDisplay" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-0.5">Rp0</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Terpisah dari modal kok • Aman dibagi 50/50</p>
           </div>
-        </section>
-      </main>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
+            Piutang: <strong id="totalPiutangBadge">Rp0</strong>
+          </span>
+        </div>
+
+        <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-600">Laba Kotor (lunas − modal kok)</span>
+            <span id="labaKotorDisplay" class="font-bold text-emerald-700">Rp0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">− Pengeluaran Pengajian (jatah 50%)</span>
+            <span id="outPengajianDisplay" class="font-bold text-rose-600">−Rp0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">− Pengeluaran Operasional (jatah 50%)</span>
+            <span id="outOpsDisplay" class="font-bold text-rose-600">−Rp0</span>
+          </div>
+          <div class="border-t border-emerald-200/80 pt-1.5 flex justify-between text-[11px]">
+            <span class="text-slate-600">Sisa Jatah Pengajian / Operasional</span>
+            <span id="sisaSplitDisplay" class="font-bold text-emerald-800">Rp0 / Rp0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RINGKASAN TOTAL UANG FISIK DI TANGAN -->
+    <section class="erp-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900 text-white border-slate-800">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Total Uang Fisik Wajib di Tangan (Kantong 1 + Kantong 2)</p>
+        <p class="text-xs text-slate-300">Rumus: Saldo Uang Kok + Sisa Laba Bersih</p>
+      </div>
+      <p id="totalUangFisikDisplay" class="text-2xl font-extrabold text-amber-300">Rp240.000</p>
+    </section>
+
+    <!-- KARTU BESAR PIUTANG (HUTANG PEMAIN) -->
+    <section id="piutangBigCard" class="erp-card rounded-2xl p-4 sm:p-5 border-rose-300 bg-rose-50/70 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Total Piutang / Belum Dibayar Pemain</p>
+          <h2 id="bigPiutangDisplay" class="text-3xl sm:text-4xl font-extrabold text-rose-700 mt-0.5">Rp0</h2>
+          <p id="bigPiutangSub" class="text-xs text-rose-800 mt-0.5">Tidak ada hutang kok 🎉 Semua sudah lunas.</p>
+        </div>
+        <button id="tagihWaBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0">
+          💬 Kirim Pengingat WA
+        </button>
+      </div>
+      <div id="piutangPlayerList" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-rose-200"></div>
+    </section>
+
+    <!-- PENJELASAN TRANSPARANSI UNTUK ANGGOTA / WARGA -->
+    <section class="erp-card rounded-2xl p-4 border-amber-200 bg-amber-50/70 space-y-1.5 text-xs text-slate-700">
+      <p class="font-extrabold text-amber-900">💡 Catatan Transparansi (Cara Baca Angka Putaran Kok)</p>
+      <p>
+        • <strong>Modal Awal</strong> cukup <strong>Rp240.000</strong> (2 slop). Angka <em>Total Pembelian Kok</em> yang besar adalah <strong>akumulasi uang berputar</strong> (beli kok → terjual → uang balik → beli kok lagi).
+      </p>
+      <p>
+        • <strong>Uang Laba Bersih</strong> terpisah dari uang kok. Jika <em>Laba Bersih</em> lebih besar dari uang tunai, selisihnya sedang berwujud <strong>sisa stok kok fisik</strong> dan <strong>piutang pemain</strong>.
+      </p>
+    </section>
+
+    <!-- TABEL TRANSAKSI -->
+    <section class="erp-card rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <input id="searchInput" type="text" placeholder="🔍 Cari keterangan atau nama pemain..." class="input-field w-full sm:max-w-sm rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+        <p id="txCountLabel" class="text-xs font-semibold text-slate-500">0 transaksi</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+              <th class="py-2 pr-3">Tanggal</th>
+              <th class="py-2 px-3">Keterangan &amp; Pemain</th>
+              <th class="py-2 px-3">Tipe</th>
+              <th class="py-2 px-3 text-right">Qty × Harga</th>
+              <th class="py-2 px-3 text-right">Total</th>
+              <th class="admin-only hidden py-2 pl-3 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+      <div id="emptyTxState" class="hidden py-8 text-center text-xs text-slate-400">
+        Belum ada transaksi. Klik <strong>⬇ Tarik Cloud</strong> untuk memuat data tersimpan.
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL LOGIN PENGURUS -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Login Pengurus PB PERMAKA</h2>
+          <p class="text-xs text-slate-500">Masukkan password untuk menambah/mengedit transaksi.</p>
+        </div>
+        <button id="closeLoginModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 font-bold">✕</button>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label for="inAdminPwd" class="block text-xs font-semibold text-slate-700 mb-1">Password Pengurus</label>
+          <input id="inAdminPwd" type="password" placeholder="Masukkan password..." class="input-field w-full rounded-xl px-3 py-2.5 text-sm font-bold text-center tracking-widest" required />
+        </div>
+        <p id="loginErrorText" class="hidden text-xs font-semibold text-rose-600 text-center">Password salah!</p>
+        <div class="flex justify-end gap-2">
+          <button id="cancelLoginModalBtn" type="button" class="btn-outline px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
+          <button type="submit" class="btn-dark px-5 py-2 rounded-xl text-xs font-bold">Masuk</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- MODAL CATAT TRANSAKSI BARU -->
+  <!-- MODAL ATUR MODAL AWAL -->
+  <div id="modalAwalDialog" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-5 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Atur Modal Kok Awal</h2>
+          <p class="text-xs text-slate-500">Standar 2 slop (24 kok) = Rp240.000.</p>
+        </div>
+        <button id="closeModalAwalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 font-bold">✕</button>
+      </div>
+      <form id="modalAwalForm" class="space-y-3">
+        <div>
+          <label for="inModalAwal" class="block text-xs font-semibold text-slate-700 mb-1">Nominal Modal Awal (Rp)</label>
+          <input id="inModalAwal" type="number" min="0" step="1000" value="240000" class="input-field w-full rounded-xl px-3 py-2.5 text-sm font-extrabold" required />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button id="cancelModalAwalBtn" type="button" class="btn-outline px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
+          <button type="submit" class="btn-dark px-5 py-2 rounded-xl text-xs font-bold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CATAT TRANSAKSI -->
   <div id="txModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg p-5 space-y-4 my-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h2 class="text-base font-extrabold text-slate-900">Catat Transaksi Baru</h2>
-          <p class="text-xs text-slate-500">Pemasukan jual kok atau pengeluaran modal/biaya</p>
-        </div>
-        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      <div class="flex items-start justify-between">
+        <h2 class="text-base font-extrabold text-slate-900">Catat Transaksi Baru</h2>
+        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 font-bold">✕</button>
       </div>
 
-      <form id="txForm" class="space-y-3.5">
-        <!-- Toggle Tipe -->
+      <form id="txForm" class="space-y-3">
         <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
           <button id="typeInBtn" type="button" class="py-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm">+ Pemasukan</button>
           <button id="typeOutBtn" type="button" class="py-2 rounded-lg text-xs font-bold text-slate-500">− Pengeluaran</button>
@@ -570,140 +343,50 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="txDate" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
-            <input id="txDate" type="date" class="input-field w-full rounded-xl px-3 py-2 text-sm font-medium" required />
+            <input id="txDate" type="date" class="input-field w-full rounded-xl px-3 py-2 text-sm" required />
           </div>
           <div>
-            <label for="txDesc" class="block text-xs font-semibold text-slate-700 mb-1">Keterangan / Nama Barang</label>
-            <input id="txDesc" type="text" placeholder="Cth: Main kok 1 game / Beli slop" class="input-field w-full rounded-xl px-3 py-2 text-sm font-medium" required />
+            <label for="txDesc" class="block text-xs font-semibold text-slate-700 mb-1">Keterangan</label>
+            <input id="txDesc" type="text" placeholder="Cth: Main kok 1 game / Beli 2 slop" class="input-field w-full rounded-xl px-3 py-2 text-sm" required />
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label for="txQty" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah</label>
-            <input id="txQty" type="number" inputmode="numeric" min="1" value="1" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold text-center" required />
+            <label for="txQty" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah (kok)</label>
+            <input id="txQty" type="number" min="1" value="1" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold text-center" required />
           </div>
           <div>
-            <label for="txUnitPrice" class="block text-xs font-semibold text-slate-700 mb-1">Harga Satuan (Rp)</label>
-            <input id="txUnitPrice" type="number" inputmode="numeric" min="0" step="500" value="20000" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold" required />
+            <label for="txUnitPrice" class="block text-xs font-semibold text-slate-700 mb-1">Harga (Rp)</label>
+            <input id="txUnitPrice" type="number" min="0" step="500" value="20000" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold" required />
           </div>
           <div id="modalCostWrap">
-            <label for="txUnitCost" class="block text-xs font-semibold text-slate-700 mb-1">Modal / Kok (Rp)</label>
-            <input id="txUnitCost" type="number" inputmode="numeric" min="0" step="500" value="10000" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold" />
+            <label for="txUnitCost" class="block text-xs font-semibold text-slate-700 mb-1">Modal/kok (Rp)</label>
+            <input id="txUnitCost" type="number" min="0" step="500" value="10000" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
         </div>
 
-        <!-- Kategori Pengeluaran (Pengajian / Operasional / Modal Kok) -->
-        <div id="expenseCategoryWrap" class="hidden space-y-1.5">
-          <label for="txExpenseCategory" class="block text-xs font-semibold text-slate-700">Kategori Pengeluaran</label>
+        <div id="expenseCategoryWrap" class="hidden">
+          <label for="txExpenseCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Pengeluaran</label>
           <select id="txExpenseCategory" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold">
-            <option value="Modal Kok">🏸 Modal Kok (Belanja Kok)</option>
-            <option value="Pengajian">🕌 Pengajian</option>
-            <option value="Operasional">⚙️ Operasional</option>
+            <option value="Modal Kok">🏸 Pembelian Kok (− Uang Kok)</option>
+            <option value="Pengajian">🕌 Pengajian (− Jatah Laba 50%)</option>
+            <option value="Operasional">⚙️ Operasional (− Jatah Laba 50%)</option>
           </select>
-          <p class="text-[11px] text-slate-500">
-            <strong>Modal Kok</strong> memotong Saldo Akhir saja (tidak memotong jatah 50% Pengajian / Operasional).
-          </p>
         </div>
 
-        <!-- Mode Belanja Slop Otomatis (Khusus Modal Kok) -->
-        <div id="slopHelperWrap" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-emerald-900">🏸 Hitung Cepat per Slop (1 slop = 12 kok)</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="txSlopQty" class="block text-[11px] font-semibold text-emerald-800 mb-1">Jumlah Slop</label>
-              <input id="txSlopQty" type="number" inputmode="numeric" min="1" value="1" class="input-field w-full rounded-xl px-3 py-1.5 text-sm font-bold text-center" />
-            </div>
-            <div>
-              <label for="txSlopPrice" class="block text-[11px] font-semibold text-emerald-800 mb-1">Harga / Slop (Rp)</label>
-              <input id="txSlopPrice" type="number" inputmode="numeric" min="0" step="1000" value="120000" class="input-field w-full rounded-xl px-3 py-1.5 text-sm font-bold" />
-            </div>
-          </div>
-          <p id="slopSummaryText" class="text-[11px] font-semibold text-emerald-700">1 slop = 12 kok • Modal otomatis: Rp10.000 / kok</p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
-          <div>
-            <span class="text-slate-500 font-medium">Total Otomatis: </span>
-            <strong id="autoSubtotalBadge" class="text-slate-900 font-extrabold">Rp20.000</strong>
-          </div>
-          <div id="autoProfitWrap">
-            <span class="text-slate-500 font-medium">Untung Kok: </span>
-            <strong id="autoProfitBadge" class="text-emerald-700 font-extrabold">Rp10.000</strong>
-          </div>
-        </div>
-
-        <!-- Bagi Patungan Pemain -->
-        <div id="splitPlayersWrap" class="pt-2 border-t border-dashed border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-slate-800">👥 Pemain yang Ikut Main</label>
-            <span class="text-[11px] text-slate-500">Klik nama untuk aktif/nonaktif</span>
-          </div>
-
+        <div id="splitPlayersWrap" class="pt-2 border-t border-dashed border-slate-200 space-y-2">
           <div class="flex gap-2">
-            <div class="relative flex-1">
-              <input id="quickPlayerInput" type="text" autocomplete="off" placeholder="+ Tambah nama pemain yang main..." class="input-field w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-medium" />
-              <div id="playerSuggestBox" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white border border-slate-200 rounded-xl shadow-lg max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
-            </div>
-            <button id="quickAddPlayerBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white hover:bg-emerald-900 shrink-0">+ Tambah</button>
+            <input id="quickPlayerInput" type="text" placeholder="+ Tambah nama pemain..." class="input-field flex-1 rounded-xl px-3 py-2 text-xs" />
+            <button id="quickAddPlayerBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white">+ Tambah</button>
           </div>
-
-          <div id="playerChipsWrap" class="flex flex-wrap gap-2"></div>
-
-          <div id="playerCheckListWrap" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5"></div>
-          <p id="perPlayerPreviewText" class="text-[11px] font-semibold text-emerald-700"></p>
+          <div id="playerChipsWrap" class="flex flex-wrap gap-1.5"></div>
+          <div id="playerCheckListWrap" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
         </div>
 
-        <div class="flex items-center justify-end gap-2 pt-2">
+        <div class="flex justify-end gap-2 pt-2">
           <button id="cancelModalBtn" type="button" class="btn-outline px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
           <button type="submit" class="btn-dark px-5 py-2 rounded-xl text-xs font-bold">Simpan Transaksi</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL RINCIAN KARTU RINGKASAN -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg p-5 space-y-4 my-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 id="detailModalTitle" class="text-base font-extrabold text-slate-900">Rincian</h3>
-          <p id="detailModalSub" class="text-xs text-slate-500 mt-0.5"></p>
-        </div>
-        <button id="closeDetailModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
-      </div>
-      <div id="detailModalBody" class="space-y-2 max-h-80 overflow-y-auto pr-0.5"></div>
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <button id="detailPdfBtn" type="button" class="btn-outline px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
-          <span>📄</span><span>Simpan PDF Rincian</span>
-        </button>
-        <button id="okDetailModalBtn" type="button" class="btn-dark px-4 py-2 rounded-xl text-xs font-bold">Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL LOGIN PENGURUS (PASSWORD / PIN) -->
-  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-5 space-y-4">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">Login Pengurus PB PERMAKA</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Masukkan password untuk menambah atau mengubah data.</p>
-        </div>
-        <button id="closeLoginModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
-      </div>
-
-      <form id="loginForm" class="space-y-3">
-        <div>
-          <label for="inAdminPin" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password / PIN Pengurus</label>
-          <input id="inAdminPin" type="password" placeholder="Masukkan password..." class="input-field w-full rounded-xl px-3.5 py-2.5 text-sm font-bold text-center tracking-widest" required />
-        </div>
-        <p id="loginErrorText" class="hidden text-[11px] font-semibold text-rose-600 text-center">Password salah! Silakan coba lagi.</p>
-        <div class="flex gap-2">
-          <button id="cancelLoginModalBtn" type="button" class="flex-1 btn-outline py-2.5 rounded-xl text-xs font-bold">Batal</button>
-          <button type="submit" class="flex-1 btn-dark py-2.5 rounded-xl text-xs font-bold">Masuk</button>
         </div>
       </form>
     </div>
@@ -713,64 +396,28 @@
 
   <script>
     (function () {
-      // Render Watermark PB PERMAKA
-      const wmGrid = document.getElementById("watermarkGrid");
-      let wmHTML = "";
-      for (let i = 0; i < 18; i++) {
-        wmHTML += `
-          <div class="watermark-item">
-            <span class="watermark-text">PB PERMAKA</span>
-            <span class="watermark-sub">• BADMINTON CLUB •</span>
-          </div>`;
-      }
-      wmGrid.innerHTML = wmHTML;
-
       const STORAGE_KEY = "pb_permaka_kok_erp_v1";
       const PLAYERS_KEY = "pb_permaka_kok_players_v1";
+      const MODAL_AWAL_KEY = "pb_permaka_modal_awal_v1";
       const CLOUD_URL = "https://script.google.com/macros/s/AKfycbyoIrMaGXUxoVfDhukxia2nygSt_UFFLlY09FZFniiL-8lnyIWKxvnkCrgg7Kbt0yCC/exec";
-      const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/15F1XTvwI--ZbOeggOow-GL48DCLZTwUe?hl=ID";
-      const ADMIN_PIN = "permakabisa123"; // Ganti password/PIN pengurus di sini
-      const KOK_PER_SLOP = 12;
+      const ADMIN_PASSWORD = "permakabisa123";
 
-      function getLatestUnitCost() {
-        const latest = [...transactions]
-          .filter((t) => t && t.type === "out" && t.category === "Modal Kok" && Number(t.unitPrice) > 0)
-          .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0))[0];
-        return latest ? Number(latest.unitPrice) : 10000;
-      }
-
-      let transactions = [];
       let isAdmin = false;
+      let modalAwalKok = 240000;
+      let transactions = [];
       let quickPlayers = [
         { name: "Pemain 1", active: true },
         { name: "Pemain 2", active: true },
         { name: "Pemain 3", active: true },
         { name: "Pemain 4", active: true },
       ];
-      let modalPaidMap = {}; // { name: boolean }
-      let activePeriod = "all"; // 'all' | 'daily' | 'weekly' | 'monthly'
-      let activeCategory = "all"; // 'all' | 'Pemasukan' | 'Modal Kok' | 'Pengajian' | 'Operasional'
+      let modalPaidMap = {};
       let currentTxType = "in";
       let toastTimer = null;
 
-      function updateAuthUI() {
-        const authToggleBtn = document.getElementById("authToggleBtn");
-        const headerAddBtn = document.getElementById("headerAddBtn");
-        const sideAddBtn = document.getElementById("sideAddBtn");
-        const cloudPushBtnEl = document.getElementById("cloudPushBtn");
-        const exportPdfBtnEl = document.getElementById("exportPdfBtn");
-        const sideExportPdfBtnEl = document.getElementById("sideExportPdfBtn");
-        const adminRestockCardEl = document.getElementById("adminRestockCard");
-
-        if (authToggleBtn) {
-          authToggleBtn.textContent = isAdmin ? "🔓 Keluar Pengurus" : "🔐 Login Pengurus";
-        }
-        if (headerAddBtn) headerAddBtn.classList.toggle("hidden", !isAdmin);
-        if (sideAddBtn) sideAddBtn.classList.toggle("hidden", !isAdmin);
-        if (cloudPushBtnEl) cloudPushBtnEl.classList.toggle("hidden", !isAdmin);
-        if (exportPdfBtnEl) exportPdfBtnEl.classList.toggle("hidden", !isAdmin);
-        if (sideExportPdfBtnEl) sideExportPdfBtnEl.classList.toggle("hidden", !isAdmin);
-        if (adminRestockCardEl) adminRestockCardEl.classList.toggle("hidden", !isAdmin);
+      function formatRp(n) {
+        const val = Number(n) || 0;
+        return (val < 0 ? "−Rp" : "Rp") + Math.abs(val).toLocaleString("id-ID");
       }
 
       function getTodayISO() {
@@ -787,54 +434,45 @@
 
       function getTxTimeLabel(t) {
         if (t && t.time) return `${t.time} WIB`;
-        if (t && t.id) {
-          const d = new Date(Number(t.id));
-          if (!isNaN(d.getTime())) {
-            const pad = (n) => String(n).padStart(2, "0");
-            return `${pad(d.getHours())}:${pad(d.getMinutes())} WIB`;
-          }
-        }
         return "";
       }
 
-      function formatRp(n) {
-        return "Rp" + (Number(n) || 0).toLocaleString("id-ID");
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
       }
 
-      function showToast(msg) {
-        const toast = document.getElementById("toast");
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+      function updateAdminUI() {
+        const loginBtn = document.getElementById("loginToggleBtn");
+        const statusEl = document.getElementById("cloudStatusText");
+        document.querySelectorAll(".admin-only").forEach((el) => el.classList.toggle("hidden", !isAdmin));
+        if (isAdmin) {
+          loginBtn.textContent = "🔓 Keluar Pengurus";
+          loginBtn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-700 text-white hover:bg-emerald-800";
+          statusEl.textContent = "Mode Pengurus aktif. Anda dapat mencatat, mengedit, dan menyimpan data ke Cloud.";
+        } else {
+          loginBtn.textContent = "🔒 Login Pengurus";
+          loginBtn.className = "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white hover:bg-slate-800";
+          statusEl.innerHTML = 'Mode Lihat Saja (Warga/Anggota). Klik <strong>Login Pengurus</strong> untuk mencatat atau mengubah data.';
+        }
+        renderReport();
       }
 
       function saveData() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
           localStorage.setItem(PLAYERS_KEY, JSON.stringify(quickPlayers));
+          localStorage.setItem(MODAL_AWAL_KEY, String(modalAwalKok));
         } catch (e) {}
-      }
-
-      function autoSyncCloudQuiet() {
-        if (!isAdmin) return;
-        fetch(CLOUD_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ transactions, quickPlayers }),
-        })
-          .then((res) => res.json())
-          .then((json) => {
-            if (json && json.status === "ok" && cloudStatusText) {
-              const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-              cloudStatusText.textContent = `Auto-tersimpan di Cloud pukul ${now} WIB.`;
-            }
-          })
-          .catch(() => {});
       }
 
       function loadData() {
         try {
+          const mRaw = localStorage.getItem(MODAL_AWAL_KEY);
+          if (mRaw !== null && !isNaN(Number(mRaw))) modalAwalKok = Number(mRaw);
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) transactions = JSON.parse(raw) || [];
           const pRaw = localStorage.getItem(PLAYERS_KEY);
@@ -845,185 +483,14 @@
         } catch (e) {}
       }
 
-      // Otomatis perbaiki transaksi lama "Modal Kok" yang ter-input harga slop sebagai harga satuan
-      function normalizeLegacyModalKok() {
-        let changed = false;
-        transactions = transactions.map((t) => {
-          if (t && t.type === "out" && t.category === "Modal Kok") {
-            const qty = Number(t.qty) || 1;
-            const unitPrice = Number(t.unitPrice) || 0;
-            const total = Number(t.total) || qty * unitPrice;
-            if (unitPrice >= 100000 && total % 10000 === 0) {
-              const newQty = Math.round(total / 10000);
-              const newUnitPrice = Math.round(total / newQty);
-              changed = true;
-              return { ...t, qty: newQty, unitPrice: newUnitPrice, total };
-            }
-          }
-          return t;
-        });
-        if (changed) {
-          saveData();
-          if (isAdmin) autoSyncCloudQuiet();
-        }
-      }
-
-      // Sidebar Mobile
-      const sidebar = document.getElementById("sidebar");
-      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
-      function toggleSidebar(open) {
-        sidebar.classList.toggle("-translate-x-full", !open);
-        sidebarBackdrop.classList.toggle("hidden", !open);
-      }
-      document.getElementById("menuToggleBtn").addEventListener("click", () => {
-        toggleSidebar(sidebar.classList.contains("-translate-x-full"));
-      });
-      sidebarBackdrop.addEventListener("click", () => toggleSidebar(false));
-
-      // Filter Periode
-      const filterDate = document.getElementById("filterDate");
-      const filterWeekRef = document.getElementById("filterWeekRef");
-      const filterMonth = document.getElementById("filterMonth");
-      const searchInput = document.getElementById("searchInput");
-
-      filterDate.value = getTodayISO();
-      filterWeekRef.value = getTodayISO();
-      filterMonth.value = getTodayISO().slice(0, 7);
-
-      const periodBtns = document.querySelectorAll("[data-period]");
-      periodBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activePeriod = btn.getAttribute("data-period");
-          periodBtns.forEach((b) => b.classList.toggle("active", b === btn));
-          toggleSidebar(false);
-          updatePeriodUI();
-          renderReport();
-        });
-      });
-
-      function updatePeriodUI() {
-        const bar = document.getElementById("periodFilterBar");
-        const dWrap = document.getElementById("dailyFilterWrap");
-        const wWrap = document.getElementById("weeklyFilterWrap");
-        const mWrap = document.getElementById("monthlyFilterWrap");
-        const title = document.getElementById("pageTitle");
-
-        bar.classList.toggle("hidden", activePeriod === "all");
-        dWrap.classList.toggle("hidden", activePeriod !== "daily");
-        wWrap.classList.toggle("hidden", activePeriod !== "weekly");
-        mWrap.classList.toggle("hidden", activePeriod !== "monthly");
-
-        if (activePeriod === "all") title.textContent = "Semua Transaksi";
-        if (activePeriod === "daily") title.textContent = "Laporan Harian";
-        if (activePeriod === "weekly") title.textContent = "Laporan Mingguan";
-        if (activePeriod === "monthly") title.textContent = "Laporan Bulanan";
-      }
-
-      [filterDate, filterWeekRef, filterMonth, searchInput].forEach((el) => {
-        el.addEventListener("input", renderReport);
-        el.addEventListener("change", renderReport);
-      });
-
-      document.querySelectorAll(".cat-filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.getAttribute("data-cat") || "all";
-          document.querySelectorAll(".cat-filter-btn").forEach((b) => {
-            const isSel = (b.getAttribute("data-cat") || "all") === activeCategory;
-            b.classList.toggle("ring-2", isSel);
-            b.classList.toggle("ring-slate-900", isSel);
-          });
-          renderReport();
-        });
-      });
-
-      function renderMonthlyArchive() {
-        const bar = document.getElementById("monthlyArchiveBar");
-        if (!bar) return;
-        const months = [...new Set(transactions.map((t) => (t.date || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))]
-          .sort((a, b) => b.localeCompare(a));
-        if (months.length === 0) {
-          bar.classList.add("hidden");
-          bar.innerHTML = "";
-          return;
-        }
-        bar.classList.remove("hidden");
-        bar.innerHTML = `<span class="text-[11px] font-bold text-slate-500 mr-1">Arsip Bulanan:</span>`;
-        months.forEach((ym) => {
-          const isActive = activePeriod === "monthly" && filterMonth.value === ym;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = isActive
-            ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-700 text-white"
-            : "px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700";
-          btn.textContent = ym;
-          btn.addEventListener("click", () => {
-            activePeriod = "monthly";
-            filterMonth.value = ym;
-            periodBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-period") === "monthly"));
-            updatePeriodUI();
-            renderReport();
-          });
-          bar.appendChild(btn);
-        });
-      }
-
-      function getFilteredData() {
-        const q = (searchInput.value || "").trim().toLowerCase();
-        let rangeLabel = "Semua Waktu";
-        let fileTag = "Semua";
-
-        const filtered = transactions.filter((t) => {
-          const matchSearch =
-            !q ||
-            (t.desc || "").toLowerCase().includes(q) ||
-            (Array.isArray(t.players) && t.players.some((p) => (p.name || "").toLowerCase().includes(q)));
-          if (!matchSearch) return false;
-
-          if (activeCategory !== "all") {
-            if (activeCategory === "Pemasukan") {
-              if (t.type !== "in") return false;
-            } else {
-              if (t.type !== "out" || (t.category || "Operasional") !== activeCategory) return false;
-            }
-          }
-
-          if (activePeriod === "daily") {
-            rangeLabel = filterDate.value;
-            fileTag = `Harian-${filterDate.value}`;
-            return t.date === filterDate.value;
-          }
-          if (activePeriod === "weekly") {
-            const ref = new Date(filterWeekRef.value + "T00:00:00");
-            const start = new Date(ref);
-            start.setDate(ref.getDate() - 6);
-            const tDate = new Date(t.date + "T00:00:00");
-            const pad = (n) => String(n).padStart(2, "0");
-            const sStr = `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`;
-            rangeLabel = `${sStr} s/d ${filterWeekRef.value}`;
-            fileTag = `Mingguan-${filterWeekRef.value}`;
-            return tDate >= start && tDate <= ref;
-          }
-          if (activePeriod === "monthly") {
-            rangeLabel = `Bulan ${filterMonth.value}`;
-            fileTag = `Bulanan-${filterMonth.value}`;
-            return (t.date || "").startsWith(filterMonth.value);
-          }
-          return true;
-        });
-
-        filtered.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0));
-        return { list: filtered, rangeLabel, fileTag };
-      }
-
-      // Hitung ringkasan keuangan
       function computeSummary(list) {
         let totalInPaid = 0;
         let totalPiutang = 0;
-        let totalOut = 0;
         let totalOutModal = 0;
         let totalOutPengajian = 0;
         let totalOutOperasional = 0;
         let totalModalKokSold = 0;
+        let totalModalKokPiutang = 0;
         let stokMasuk = 0;
         let stokTerpakai = 0;
 
@@ -1032,24 +499,21 @@
           const qty = Number(t.qty) || 1;
           if (t.type === "in") {
             stokTerpakai += qty;
-            const unitCost = typeof t.unitCost === "number" ? t.unitCost : 0;
-            const totalCost = unitCost * qty;
-
+            const totalCost = (Number(t.unitCost) || 10000) * qty;
             if (Array.isArray(t.players) && t.players.length > 0) {
               const paidCount = t.players.filter((p) => p.paid).length;
-              const paidRatio = paidCount / t.players.length;
+              const unpaidCount = t.players.length - paidCount;
               t.players.forEach((p) => {
                 if (p.paid) totalInPaid += Number(p.amount) || 0;
                 else totalPiutang += Number(p.amount) || 0;
               });
-              // Modal kok proporsional dengan bagian yang sudah lunas agar laba hanya dari yang lunas
-              totalModalKokSold += totalCost * paidRatio;
+              totalModalKokSold += totalCost * (paidCount / t.players.length);
+              totalModalKokPiutang += totalCost * (unpaidCount / t.players.length);
             } else {
               totalInPaid += amt;
               totalModalKokSold += totalCost;
             }
           } else {
-            totalOut += amt;
             if (t.category === "Pengajian") {
               totalOutPengajian += amt;
             } else if (t.category === "Modal Kok") {
@@ -1060,576 +524,305 @@
             }
           }
         });
+
+        const saldoUangKok = modalAwalKok + totalModalKokSold - totalOutModal;
         const labaKotor = totalInPaid - totalModalKokSold;
-        const jatahPengajian = labaKotor / 2;
-        const jatahOperasional = labaKotor / 2;
+        const jatahPengajian = Math.round(labaKotor / 2);
+        const jatahOperasional = labaKotor - jatahPengajian;
         const sisaPengajian = jatahPengajian - totalOutPengajian;
         const sisaOperasional = jatahOperasional - totalOutOperasional;
         const labaBersih = labaKotor - totalOutPengajian - totalOutOperasional;
-        const saldoAkhir = totalInPaid - totalOut;
-        const sisaStok = stokMasuk - stokTerpakai;
+        const totalUangFisik = saldoUangKok + labaBersih;
+
         return {
+          modalAwalKok,
           totalInPaid,
           totalPiutang,
-          totalOut,
           totalOutModal,
           totalOutPengajian,
           totalOutOperasional,
           totalModalKokSold,
+          totalModalKokPiutang,
+          saldoUangKok,
           labaKotor,
-          labaBersih,
-          jatahPengajian,
-          jatahOperasional,
           sisaPengajian,
           sisaOperasional,
-          saldoAkhir,
+          labaBersih,
+          totalUangFisik,
           stokMasuk,
           stokTerpakai,
-          sisaStok,
+          sisaStok: stokMasuk - stokTerpakai,
         };
       }
 
       function renderReport() {
-        renderMonthlyArchive();
-        const { list, rangeLabel } = getFilteredData();
-        document.getElementById("periodRangeLabel").textContent = rangeLabel;
-        const { totalInPaid, totalPiutang, totalOut, totalOutModal, totalOutPengajian, totalOutOperasional, labaBersih, saldoAkhir, stokMasuk, stokTerpakai, sisaStok } = computeSummary(list);
-
-        const inEl = document.getElementById("sumInDisplay");
-        const piutangEl = document.getElementById("sumPiutangDisplay");
-        const outEl = document.getElementById("sumOutDisplay");
-        const netEl = document.getElementById("sumNetDisplay");
-        if (inEl) inEl.textContent = formatRp(totalInPaid);
-        if (piutangEl) piutangEl.textContent = formatRp(totalPiutang);
-        if (outEl) outEl.textContent = formatRp(totalOut);
-        if (netEl) netEl.textContent = formatRp(labaBersih);
-
-        const rModal = document.getElementById("rekapModalKok");
-        const rNgaji = document.getElementById("rekapPengajian");
-        const rOps = document.getElementById("rekapOperasional");
-        if (rModal) rModal.textContent = formatRp(totalOutModal);
-        if (rNgaji) rNgaji.textContent = formatRp(totalOutPengajian);
-        if (rOps) rOps.textContent = formatRp(totalOutOperasional);
-
-        const saldoEl = document.getElementById("sumSaldoDisplay");
-        saldoEl.textContent = formatRp(saldoAkhir);
-        saldoEl.style.color = saldoAkhir >= 0 ? "#1d4ed8" : "#dc2626";
-
-        const stokEl = document.getElementById("sumStokDisplay");
-        const stokSubEl = document.getElementById("sumStokSub");
-        if (stokEl) {
-          stokEl.textContent = `${sisaStok} kok`;
-          stokEl.style.color = sisaStok < 0 ? "#dc2626" : "#5b21b6";
-        }
-        if (stokSubEl) {
-          stokSubEl.textContent = `Masuk ${stokMasuk} • Pakai ${stokTerpakai}`;
-        }
-
-        // Update kartu khusus pengurus: Dana Putar Beli Kok (target 1 slop = 12 kok)
-        const restockCardEl = document.getElementById("adminRestockCard");
-        if (restockCardEl && isAdmin) {
-          const allSummary = computeSummary(transactions);
-          const unitCostNow = getLatestUnitCost();
-          const targetSlopPrice = unitCostNow * KOK_PER_SLOP;
-          const danaPutar = Math.max(0, allSummary.totalModalKokSold - allSummary.totalOutModal);
-          const slopSiap = Math.floor(danaPutar / targetSlopPrice);
-          const sisaMenujuSlop = danaPutar % targetSlopPrice;
-          const pct = targetSlopPrice > 0 ? Math.min(100, Math.round((sisaMenujuSlop / targetSlopPrice) * 100)) : 0;
-
-          const headlineEl = document.getElementById("restockHeadline");
-          const badgeEl = document.getElementById("restockBadge");
-          const barEl = document.getElementById("restockBar");
-          const subEl = document.getElementById("restockSubText");
-
-          if (headlineEl) headlineEl.textContent = `Tabungan Modal Kok: ${formatRp(danaPutar)}`;
-          if (barEl) barEl.style.width = `${slopSiap > 0 ? 100 : pct}%`;
-          if (badgeEl) {
-            if (slopSiap > 0) {
-              badgeEl.textContent = `🟢 Siap Beli ${slopSiap} Slop (${formatRp(slopSiap * targetSlopPrice)})`;
-              badgeEl.className = "px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white";
-            } else {
-              badgeEl.textContent = `${pct}% menuju 1 slop`;
-              badgeEl.className = "px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white border border-emerald-200 text-emerald-800";
-            }
-          }
-          if (subEl) {
-            const kurang = Math.max(0, targetSlopPrice - sisaMenujuSlop);
-            subEl.textContent = slopSiap > 0
-              ? `Uang putaran modal sudah cukup untuk belanja ${slopSiap} slop kok lagi (${formatRp(targetSlopPrice)}/slop) tanpa mengganggu Laba Pengajian/Operasional.`
-              : `Kurang ${formatRp(kurang)} lagi untuk terkumpul 1 slop (${KOK_PER_SLOP} kok × ${formatRp(unitCostNow)} = ${formatRp(targetSlopPrice)}).`;
-          }
-        }
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        const list = transactions
+          .filter((t) => !q || (t.desc || "").toLowerCase().includes(q) || (t.players || []).some((p) => (p.name || "").toLowerCase().includes(q)))
+          .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0));
 
         document.getElementById("txCountLabel").textContent = `${list.length} transaksi`;
+        const s = computeSummary(list);
 
-        // Ringkasan Pemain Otomatis saat mencari nama
-        const q = (searchInput.value || "").trim().toLowerCase();
-        const playerSummaryEl = document.getElementById("playerSearchSummary");
-        if (q && playerSummaryEl) {
-          const matchedEntries = [];
+        document.getElementById("saldoUangKokDisplay").textContent = formatRp(s.saldoUangKok);
+        document.getElementById("stokKokBadge").textContent = `${s.sisaStok} kok`;
+        const stokDetailEl = document.getElementById("stokDetailDisplay");
+        if (stokDetailEl) {
+          stokDetailEl.textContent = `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai} • Sisa ${s.sisaStok}`;
+        }
+        document.getElementById("modalAwalDisplay").textContent = formatRp(s.modalAwalKok);
+        document.getElementById("modalBalikDisplay").textContent = "+" + formatRp(s.totalModalKokSold);
+        document.getElementById("totalBeliKokDisplay").textContent = "−" + formatRp(s.totalOutModal);
+        document.getElementById("modalPiutangDisplay").textContent = formatRp(s.totalModalKokPiutang);
+
+        document.getElementById("labaBersihDisplay").textContent = formatRp(s.labaBersih);
+        document.getElementById("totalPiutangBadge").textContent = formatRp(s.totalPiutang);
+        document.getElementById("labaKotorDisplay").textContent = formatRp(s.labaKotor);
+        document.getElementById("outPengajianDisplay").textContent = "−" + formatRp(s.totalOutPengajian);
+        document.getElementById("outOpsDisplay").textContent = "−" + formatRp(s.totalOutOperasional);
+        document.getElementById("sisaSplitDisplay").textContent = `${formatRp(s.sisaPengajian)} / ${formatRp(s.sisaOperasional)}`;
+        document.getElementById("totalUangFisikDisplay").textContent = formatRp(s.totalUangFisik);
+
+        // Update Kartu Besar Piutang + Daftar Nama
+        const bigPiutangEl = document.getElementById("bigPiutangDisplay");
+        const bigPiutangSubEl = document.getElementById("bigPiutangSub");
+        const piutangListEl = document.getElementById("piutangPlayerList");
+        const tagihBtn = document.getElementById("tagihWaBtn");
+        const unpaidMap = {};
+        transactions.forEach((t) => {
+          if (t.type === "in" && Array.isArray(t.players)) {
+            t.players.forEach((p) => {
+              if (!p.paid) {
+                const nm = String(p.name || "Pemain").trim();
+                unpaidMap[nm] = (unpaidMap[nm] || 0) + (Number(p.amount) || 0);
+              }
+            });
+          }
+        });
+        const unpaidEntries = Object.entries(unpaidMap).sort((a, b) => b[1] - a[1]);
+        if (bigPiutangEl) bigPiutangEl.textContent = formatRp(s.totalPiutang);
+        if (unpaidEntries.length === 0) {
+          if (bigPiutangSubEl) bigPiutangSubEl.textContent = "Tidak ada hutang kok 🎉 Semua sudah lunas.";
+          if (piutangListEl) piutangListEl.classList.add("hidden");
+          if (tagihBtn) tagihBtn.classList.add("hidden");
+        } else {
+          if (bigPiutangSubEl) bigPiutangSubEl.textContent = `Ada ${unpaidEntries.length} pemain belum bayar. Mohon segera dilunasi agar uang kok tetap berputar.`;
+          if (tagihBtn) tagihBtn.classList.remove("hidden");
+          if (piutangListEl) {
+            piutangListEl.classList.remove("hidden");
+            piutangListEl.innerHTML = unpaidEntries.map(([nm, amt]) => `
+              <div class="flex items-center justify-between bg-white border border-rose-200 rounded-xl px-3 py-2 text-xs">
+                <span class="font-bold text-slate-900">⏳ ${nm}</span>
+                <span class="font-extrabold text-rose-700">${formatRp(amt)}</span>
+              </div>
+            `).join("");
+          }
+        }
+
+        const tbody = document.getElementById("txTableBody");
+        const emptyTxState = document.getElementById("emptyTxState");
+        if (tbody) {
+          tbody.innerHTML = "";
+          if (emptyTxState) emptyTxState.classList.toggle("hidden", list.length > 0);
+
           list.forEach((t) => {
-            if (t.type === "in" && Array.isArray(t.players)) {
-              t.players.forEach((p, pIdx) => {
-                if ((p.name || "").toLowerCase().includes(q)) {
-                  matchedEntries.push({
-                    txId: t.id,
-                    pIdx,
-                    date: t.date,
-                    desc: t.desc,
-                    qty: Number(t.qty) || 1,
-                    name: p.name,
-                    amount: Number(p.amount) || 0,
-                    paid: !!p.paid,
-                  });
-                }
-              });
-            }
+            const isIn = t.type === "in";
+            const hasPlayers = isIn && Array.isArray(t.players) && t.players.length > 0;
+            const playersHTML = hasPlayers
+              ? `<div class="flex flex-wrap gap-1.5 mt-1.5">` +
+                t.players.map((p, pIdx) => `
+                  <button type="button" data-tx-id="${t.id}" data-p-idx="${pIdx}" ${!isAdmin ? "disabled" : ""} class="toggle-paid-btn status-check-btn ${p.paid ? "paid" : "unpaid"}">
+                    <span>${p.paid ? "☑" : "☐"}</span>
+                    <span>${p.name}</span>
+                    <span class="opacity-75 text-[10px]">${p.paid ? "Lunas" : "Belum"}</span>
+                  </button>
+                `).join("") + `</div>`
+              : "";
+
+            const catBadge = !isIn && t.category
+              ? `<span class="inline-block ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${t.category}</span>`
+              : "";
+
+            const tr = document.createElement("tr");
+            tr.className = "hover:bg-slate-50/80 align-top";
+            tr.innerHTML = `
+              <td class="py-2.5 pr-3 whitespace-nowrap text-xs text-slate-600">
+                <div>${t.date || ""}</div>
+                ${getTxTimeLabel(t) ? `<div class="text-[10px] text-slate-400">${getTxTimeLabel(t)}</div>` : ""}
+              </td>
+              <td class="py-2.5 px-3">
+                <p class="font-bold text-slate-900">${t.desc || ""}</p>
+                ${playersHTML}
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${isIn ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
+                  ${isIn ? "Pemasukan" : "Pengeluaran"}
+                </span>${catBadge}
+              </td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap text-xs text-slate-600">${t.qty || 1} × ${formatRp(t.unitPrice)}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold ${isIn ? "text-emerald-700" : "text-rose-600"}">
+                ${isIn ? "+" : "−"}${formatRp(t.total)}
+              </td>
+              <td class="admin-only ${!isAdmin ? "hidden" : ""} py-2.5 pl-3 text-center">
+                <button type="button" data-del-id="${t.id}" class="del-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button>
+              </td>
+            `;
+            tbody.appendChild(tr);
           });
 
-          if (matchedEntries.length > 0) {
-            const totalGames = matchedEntries.length;
-            const totalKok = matchedEntries.reduce((acc, e) => acc + e.qty, 0);
-            const totalBill = matchedEntries.reduce((acc, e) => acc + e.amount, 0);
-            const totalPaid = matchedEntries.filter((e) => e.paid).reduce((acc, e) => acc + e.amount, 0);
-            const totalUnpaid = totalBill - totalPaid;
-            const uniqueNames = [...new Set(matchedEntries.map((e) => e.name))];
-            const displayName = uniqueNames.length === 1 ? uniqueNames[0] : `Hasil "${searchInput.value.trim()}"`;
-
-            playerSummaryEl.innerHTML = `
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Ringkasan Pemain</p>
-                  <p class="text-sm sm:text-base font-extrabold text-slate-900">${displayName} — ${totalGames}× Main (${totalKok} Kok)</p>
-                </div>
-                <div class="flex flex-wrap gap-2 text-xs">
-                  <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-bold text-slate-800">Total Kok: ${totalKok}</span>
-                  <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-bold text-slate-800">Total: ${formatRp(totalBill)}</span>
-                  <span class="px-2.5 py-1 rounded-full bg-emerald-100 font-bold text-emerald-800">Lunas: ${formatRp(totalPaid)}</span>
-                  <span class="px-2.5 py-1 rounded-full ${totalUnpaid > 0 ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"} font-bold">Belum: ${formatRp(totalUnpaid)}</span>
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
-                ${matchedEntries.map((e) => `
-                  <div class="flex items-center justify-between gap-2 bg-white border border-emerald-100 rounded-xl px-3 py-2 text-xs">
-                    <div class="min-w-0">
-                      <p class="font-bold text-slate-900 truncate">${e.date} • ${e.desc} <span class="text-emerald-700">(${e.qty} kok)</span></p>
-                      <p class="text-[11px] text-slate-500">${e.name} — <strong>${formatRp(e.amount)}</strong> • 1× main pakai <strong>${e.qty} kok</strong></p>
-                    </div>
-                    <button type="button" data-sum-tx-id="${e.txId}" data-sum-p-idx="${e.pIdx}" class="sum-toggle-paid status-check-btn ${e.paid ? "paid" : "unpaid"} shrink-0" style="min-width:74px;padding:0.3rem 0.55rem;font-size:0.7rem;">
-                      <span>${e.paid ? "☑" : "☐"}</span>
-                      <span>${e.paid ? "Lunas" : "Belum"}</span>
-                    </button>
-                  </div>
-                `).join("")}
-              </div>
-            `;
-            playerSummaryEl.classList.remove("hidden");
-
-            playerSummaryEl.querySelectorAll(".sum-toggle-paid").forEach((btn) => {
+          if (isAdmin) {
+            tbody.querySelectorAll(".toggle-paid-btn").forEach((btn) => {
               btn.addEventListener("click", () => {
-                if (!isAdmin) {
-                  openLoginModal();
-                  showToast("Masukkan password pengurus untuk mengubah status.");
-                  return;
-                }
-                const txId = Number(btn.getAttribute("data-sum-tx-id"));
-                const pIdx = Number(btn.getAttribute("data-sum-p-idx"));
-                const tx = transactions.find((x) => x.id === txId);
+                const tx = transactions.find((x) => x.id === Number(btn.getAttribute("data-tx-id")));
+                const pIdx = Number(btn.getAttribute("data-p-idx"));
                 if (tx && tx.players && tx.players[pIdx]) {
                   tx.players[pIdx].paid = !tx.players[pIdx].paid;
                   saveData();
-                  autoSyncCloudQuiet();
                   renderReport();
                   showToast(`${tx.players[pIdx].name}: ${tx.players[pIdx].paid ? "Lunas ✅" : "Belum Bayar"}`);
                 }
               });
             });
-          } else {
-            playerSummaryEl.classList.add("hidden");
-            playerSummaryEl.innerHTML = "";
+
+            tbody.querySelectorAll(".del-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                transactions = transactions.filter((x) => x.id !== Number(btn.getAttribute("data-del-id")));
+                saveData();
+                renderReport();
+                showToast("Transaksi dihapus");
+              });
+            });
           }
-        } else if (playerSummaryEl) {
-          playerSummaryEl.classList.add("hidden");
-          playerSummaryEl.innerHTML = "";
         }
-
-        const tbody = document.getElementById("txTableBody");
-        const emptyTxState = document.getElementById("emptyTxState");
-        tbody.innerHTML = "";
-        emptyTxState.classList.toggle("hidden", list.length > 0);
-
-        list.forEach((t) => {
-          const isIn = t.type === "in";
-          const hasPlayers = isIn && Array.isArray(t.players) && t.players.length > 0;
-          let playersHTML = "";
-          if (hasPlayers) {
-            playersHTML = `<div class="flex flex-wrap gap-1.5 mt-2">` +
-              t.players.map((p, pIdx) => `
-                <button type="button" data-tx-id="${t.id}" data-p-idx="${pIdx}" class="toggle-tx-paid status-check-btn ${p.paid ? "paid" : "unpaid"}">
-                  <span>${p.paid ? "☑" : "☐"}</span>
-                  <span>${p.name}</span>
-                  <span class="opacity-75 text-[10px]">${p.paid ? "Lunas" : "Belum"}</span>
-                </button>
-              `).join("") + `</div>`;
-          }
-
-          const tr = document.createElement("tr");
-          tr.className = "hover:bg-slate-50/80 align-top";
-          const catBadge = !isIn && t.category
-            ? `<span class="inline-block ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${t.category === "Pengajian" ? "bg-indigo-100 text-indigo-700" : t.category === "Modal Kok" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">${t.category}</span>`
-            : "";
-          tr.innerHTML = `
-            <td class="py-3 pr-3 whitespace-nowrap text-xs font-medium text-slate-600">
-              <div>${t.date}</div>
-              ${getTxTimeLabel(t) ? `<div class="text-[10px] text-slate-400 font-semibold">${getTxTimeLabel(t)}</div>` : ""}
-            </td>
-            <td class="py-3 px-3">
-              <p class="font-bold text-slate-900">${t.desc}</p>
-              ${playersHTML}
-            </td>
-            <td class="py-3 px-3 whitespace-nowrap">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isIn ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
-                ${isIn ? "Pemasukan" : "Pengeluaran"}
-              </span>${catBadge}
-            </td>
-            <td class="py-3 px-3 text-right whitespace-nowrap text-xs text-slate-600">${t.qty} × ${formatRp(t.unitPrice)}</td>
-            <td class="py-3 px-3 text-right whitespace-nowrap font-extrabold ${isIn ? "text-emerald-700" : "text-rose-600"}">
-              ${isIn ? "+" : "−"}${formatRp(t.total)}
-            </td>
-            <td class="py-3 pl-3 text-center no-print">
-              ${isAdmin
-                ? `<button type="button" data-del-id="${t.id}" class="del-tx-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100">Hapus</button>`
-                : `<span class="text-[11px] text-slate-400">Lihat</span>`}
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-
-        // Listener toggle status bayar pemain langsung di tabel
-        tbody.querySelectorAll(".toggle-tx-paid").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (!isAdmin) {
-              openLoginModal();
-              showToast("Masukkan password pengurus untuk mengubah status.");
-              return;
-            }
-            const txId = Number(btn.getAttribute("data-tx-id"));
-            const pIdx = Number(btn.getAttribute("data-p-idx"));
-            const tx = transactions.find((x) => x.id === txId);
-            if (tx && tx.players && tx.players[pIdx]) {
-              tx.players[pIdx].paid = !tx.players[pIdx].paid;
-              saveData();
-              renderReport();
-              showToast(`${tx.players[pIdx].name}: ${tx.players[pIdx].paid ? "Lunas ✅" : "Belum Bayar"}`);
-            }
-          });
-        });
-
-        tbody.querySelectorAll(".del-tx-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const delId = Number(btn.getAttribute("data-del-id"));
-            transactions = transactions.filter((x) => x.id !== delId);
-            saveData();
-            autoSyncCloudQuiet();
-            renderReport();
-            showToast("Transaksi dihapus");
-          });
-        });
       }
 
-      // ================= MODAL CATAT TRANSAKSI =================
+      document.getElementById("searchInput").addEventListener("input", renderReport);
+
+      // Login Pengurus
+      const loginModal = document.getElementById("loginModal");
+      const inAdminPwd = document.getElementById("inAdminPwd");
+      const loginErrorText = document.getElementById("loginErrorText");
+
+      document.getElementById("loginToggleBtn").addEventListener("click", () => {
+        if (isAdmin) {
+          isAdmin = false;
+          updateAdminUI();
+          showToast("Keluar dari Mode Pengurus");
+        } else {
+          loginErrorText.classList.add("hidden");
+          inAdminPwd.value = "";
+          loginModal.classList.remove("hidden");
+          setTimeout(() => inAdminPwd.focus(), 80);
+        }
+      });
+      document.getElementById("closeLoginModalBtn").addEventListener("click", () => loginModal.classList.add("hidden"));
+      document.getElementById("cancelLoginModalBtn").addEventListener("click", () => loginModal.classList.add("hidden"));
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (inAdminPwd.value.trim() === ADMIN_PASSWORD) {
+          isAdmin = true;
+          loginModal.classList.add("hidden");
+          updateAdminUI();
+          showToast("Berhasil masuk sebagai Pengurus ✅");
+        } else {
+          loginErrorText.classList.remove("hidden");
+          inAdminPwd.value = "";
+          inAdminPwd.focus();
+        }
+      });
+
+      // Modal Atur Modal Awal
+      const modalAwalDialog = document.getElementById("modalAwalDialog");
+      document.getElementById("editModalAwalBtn").addEventListener("click", () => {
+        if (!isAdmin) return;
+        document.getElementById("inModalAwal").value = modalAwalKok;
+        modalAwalDialog.classList.remove("hidden");
+      });
+      document.getElementById("closeModalAwalBtn").addEventListener("click", () => modalAwalDialog.classList.add("hidden"));
+      document.getElementById("cancelModalAwalBtn").addEventListener("click", () => modalAwalDialog.classList.add("hidden"));
+      document.getElementById("modalAwalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        modalAwalKok = Math.max(0, Number(document.getElementById("inModalAwal").value) || 0);
+        saveData();
+        renderReport();
+        modalAwalDialog.classList.add("hidden");
+        showToast("Modal awal kok diperbarui ✅");
+      });
+
+      // Modal Transaksi
       const txModal = document.getElementById("txModal");
-      const txDate = document.getElementById("txDate");
-      const txDesc = document.getElementById("txDesc");
       const txQty = document.getElementById("txQty");
       const txUnitPrice = document.getElementById("txUnitPrice");
       const txUnitCost = document.getElementById("txUnitCost");
-      const typeInBtn = document.getElementById("typeInBtn");
-      const typeOutBtn = document.getElementById("typeOutBtn");
-      const modalCostWrap = document.getElementById("modalCostWrap");
-      const expenseCategoryWrap = document.getElementById("expenseCategoryWrap");
-      const txExpenseCategory = document.getElementById("txExpenseCategory");
-      const slopHelperWrap = document.getElementById("slopHelperWrap");
-      const txSlopQty = document.getElementById("txSlopQty");
-      const txSlopPrice = document.getElementById("txSlopPrice");
-      const slopSummaryText = document.getElementById("slopSummaryText");
-      const autoProfitWrap = document.getElementById("autoProfitWrap");
-      const splitPlayersWrap = document.getElementById("splitPlayersWrap");
-      const quickPlayerInput = document.getElementById("quickPlayerInput");
-      const playerSuggestBox = document.getElementById("playerSuggestBox");
       const playerChipsWrap = document.getElementById("playerChipsWrap");
       const playerCheckListWrap = document.getElementById("playerCheckListWrap");
 
-      // Kumpulkan semua nama pemain unik dari daftar cepat + seluruh riwayat transaksi
-      function getAllKnownPlayerNames() {
-        const map = new Map();
-        quickPlayers.forEach((p) => {
-          const n = String(p.name || "").trim();
-          if (n && !map.has(n.toLowerCase())) map.set(n.toLowerCase(), n);
-        });
-        transactions.forEach((t) => {
-          if (Array.isArray(t.players)) {
-            t.players.forEach((p) => {
-              const n = String(p.name || "").trim();
-              if (n && !map.has(n.toLowerCase())) map.set(n.toLowerCase(), n);
-            });
-          }
-        });
-        return Array.from(map.values()).sort((a, b) => a.localeCompare(b, "id"));
-      }
+      function getActiveNames() { return quickPlayers.filter((p) => p.active).map((p) => p.name); }
 
-      function renderPlayerSuggestions() {
-        if (!playerSuggestBox) return;
-        const q = quickPlayerInput.value.trim().toLowerCase();
-        if (!q) {
-          playerSuggestBox.classList.add("hidden");
-          playerSuggestBox.innerHTML = "";
-          return;
-        }
-        const activeLower = new Set(getActivePlayerNames().map((n) => n.toLowerCase()));
-        const matches = getAllKnownPlayerNames().filter(
-          (name) => name.toLowerCase().includes(q) && !activeLower.has(name.toLowerCase())
-        );
-        if (matches.length === 0) {
-          playerSuggestBox.classList.add("hidden");
-          playerSuggestBox.innerHTML = "";
-          return;
-        }
-        playerSuggestBox.innerHTML = "";
-        matches.slice(0, 8).forEach((name) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "w-full text-left px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 flex items-center justify-between gap-2 transition cursor-pointer";
-          btn.innerHTML = `<span>${name}</span><span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Ada • Klik</span>`;
-          btn.addEventListener("mousedown", (e) => {
-            e.preventDefault();
-            quickPlayerInput.value = name;
-            addQuickPlayer();
-            playerSuggestBox.classList.add("hidden");
-          });
-          playerSuggestBox.appendChild(btn);
-        });
-        playerSuggestBox.classList.remove("hidden");
-      }
-
-      function syncFromSlopHelper() {
-        if (currentTxType !== "out" || txExpenseCategory.value !== "Modal Kok") return;
-        const slopQty = Math.max(1, Number(txSlopQty.value) || 1);
-        const slopPrice = Math.max(0, Number(txSlopPrice.value) || 0);
-        const totalKok = slopQty * KOK_PER_SLOP;
-        const perKok = Math.round(slopPrice / KOK_PER_SLOP);
-        txQty.value = String(totalKok);
-        txUnitPrice.value = String(perKok);
-        if (slopSummaryText) {
-          slopSummaryText.textContent = `${slopQty} slop = ${totalKok} kok • Modal otomatis: ${formatRp(perKok)} / kok`;
-        }
-        updateAutoCalc();
-      }
-
-      function updateSlopHelperVisibility() {
-        const showSlop = currentTxType === "out" && txExpenseCategory.value === "Modal Kok";
-        if (slopHelperWrap) slopHelperWrap.classList.toggle("hidden", !showSlop);
-        if (showSlop) {
-          syncFromSlopHelper();
-        }
-      }
-
-      function getActivePlayerNames() {
-        return quickPlayers.filter((p) => p.active).map((p) => p.name);
-      }
-
-      function updateAutoCalc() {
-        const qty = Math.max(1, Number(txQty.value) || 1);
-        const price = Math.max(0, Number(txUnitPrice.value) || 0);
-        const cost = Math.max(0, Number(txUnitCost.value) || 0);
-        const total = qty * price;
-        const totalProfit = (price - cost) * qty;
-
-        document.getElementById("autoSubtotalBadge").textContent = formatRp(total);
-        document.getElementById("autoProfitBadge").textContent = formatRp(totalProfit);
-
-        const activeNames = getActivePlayerNames();
-        const perPerson = activeNames.length > 0 ? Math.round(total / activeNames.length) : 0;
-        const previewText = document.getElementById("perPlayerPreviewText");
-        if (currentTxType === "in" && activeNames.length > 0) {
-          previewText.textContent = `${formatRp(total)} ÷ ${activeNames.length} pemain = ${formatRp(perPerson)} / orang`;
-        } else {
-          previewText.textContent = "";
-        }
-        renderPlayerCheckList(perPerson);
-      }
-
-      function renderPlayerChips() {
+      function renderPlayerUI() {
         playerChipsWrap.innerHTML = "";
         quickPlayers.forEach((p, idx) => {
-          const wrap = document.createElement("div");
-          wrap.className = `player-chip ${p.active ? "active" : ""}`;
-          wrap.style.paddingRight = "0.5rem";
-
-          const toggleBtn = document.createElement("button");
-          toggleBtn.type = "button";
-          toggleBtn.className = "inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 text-inherit font-inherit p-0";
-          toggleBtn.innerHTML = `<span>${p.active ? "✓" : "+"}</span><span>${p.name}</span>`;
-          toggleBtn.addEventListener("click", () => {
-            if (!quickPlayers[idx].active && getActivePlayerNames().length >= 4) {
-              showToast("Maksimal 4 pemain yang ikut main!");
-              return;
-            }
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `player-chip ${p.active ? "active" : ""}`;
+          btn.textContent = `${p.active ? "✓" : "+"} ${p.name}`;
+          btn.addEventListener("click", () => {
             quickPlayers[idx].active = !quickPlayers[idx].active;
-            if (!quickPlayers[idx].active) delete modalPaidMap[quickPlayers[idx].name];
             saveData();
-            renderPlayerChips();
-            updateAutoCalc();
+            renderPlayerUI();
           });
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.title = `Hapus ${p.name}`;
-          delBtn.className = "ml-1 w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-bold opacity-75 hover:opacity-100 cursor-pointer";
-          delBtn.style.backgroundColor = p.active ? "rgba(255,255,255,0.22)" : "#e2e8f0";
-          delBtn.textContent = "×";
-          delBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const removedName = quickPlayers[idx].name;
-            quickPlayers.splice(idx, 1);
-            delete modalPaidMap[removedName];
-            saveData();
-            renderPlayerChips();
-            updateAutoCalc();
-            showToast(`${removedName} dihapus`);
-          });
-
-          wrap.appendChild(toggleBtn);
-          wrap.appendChild(delBtn);
-          playerChipsWrap.appendChild(wrap);
+          playerChipsWrap.appendChild(btn);
         });
-      }
 
-      function renderPlayerCheckList(perPerson) {
         playerCheckListWrap.innerHTML = "";
-        if (currentTxType !== "in") return;
-        const activeNames = getActivePlayerNames();
-        activeNames.forEach((name) => {
-          const isPaid = !!modalPaidMap[name];
+        const active = getActiveNames();
+        const total = (Number(txQty.value) || 1) * (Number(txUnitPrice.value) || 0);
+        const perPerson = active.length ? Math.round(total / active.length) : 0;
+        active.forEach((name) => {
+          const paid = !!modalPaidMap[name];
           const row = document.createElement("div");
-          row.className = "flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2";
-          row.innerHTML = `
-            <div>
-              <p class="text-xs font-bold text-slate-900">${name}</p>
-              <p class="text-[11px] font-semibold text-emerald-700">${formatRp(perPerson)}</p>
-            </div>
-            <button type="button" class="status-check-btn ${isPaid ? "paid" : "unpaid"}">
-              <span>${isPaid ? "☑" : "☐"}</span>
-              <span>${isPaid ? "Lunas" : "Belum"}</span>
-            </button>
-          `;
-          row.querySelector("button").addEventListener("click", () => {
-            modalPaidMap[name] = !modalPaidMap[name];
-            renderPlayerCheckList(perPerson);
-          });
+          row.className = "flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs";
+          row.innerHTML = `<span class="font-bold">${name} (${formatRp(perPerson)})</span><button type="button" class="status-check-btn ${paid ? "paid" : "unpaid"}">${paid ? "☑ Lunas" : "☐ Belum"}</button>`;
+          row.querySelector("button").addEventListener("click", () => { modalPaidMap[name] = !modalPaidMap[name]; renderPlayerUI(); });
           playerCheckListWrap.appendChild(row);
         });
       }
 
-      function addQuickPlayer() {
-        const name = quickPlayerInput.value.trim();
+      document.getElementById("quickAddPlayerBtn").addEventListener("click", () => {
+        const inp = document.getElementById("quickPlayerInput");
+        const name = inp.value.trim();
         if (!name) return;
-        // Samakan penulisan dengan nama yang sudah pernah ada di riwayat agar piutang langsung terintegrasi
-        const knownMatch = getAllKnownPlayerNames().find((n) => n.toLowerCase() === name.toLowerCase());
-        const canonicalName = knownMatch || name;
-        const canActivate = getActivePlayerNames().length < 4;
-        const existing = quickPlayers.find((p) => p.name.toLowerCase() === canonicalName.toLowerCase());
-        if (existing) {
-          if (!existing.active && !canActivate) {
-            showToast("Maksimal 4 pemain yang ikut main!");
-            return;
-          }
-          existing.name = canonicalName;
-          existing.active = true;
-        } else {
-          quickPlayers.push({ name: canonicalName, active: canActivate });
-          if (!canActivate) {
-            showToast("Nama ditambahkan (nonaktif). Maksimal 4 pemain aktif!");
-          }
-        }
-        quickPlayerInput.value = "";
-        if (playerSuggestBox) playerSuggestBox.classList.add("hidden");
+        quickPlayers.push({ name, active: true });
+        inp.value = "";
         saveData();
-        renderPlayerChips();
-        updateAutoCalc();
-      }
-
-      document.getElementById("quickAddPlayerBtn").addEventListener("click", addQuickPlayer);
-      quickPlayerInput.addEventListener("input", renderPlayerSuggestions);
-      quickPlayerInput.addEventListener("focus", renderPlayerSuggestions);
-      quickPlayerInput.addEventListener("blur", () => {
-        setTimeout(() => {
-          if (playerSuggestBox) playerSuggestBox.classList.add("hidden");
-        }, 150);
-      });
-      quickPlayerInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          addQuickPlayer();
-        }
+        renderPlayerUI();
       });
 
       function setTxType(type) {
         currentTxType = type;
         const isIn = type === "in";
-        typeInBtn.className = isIn
-          ? "py-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm"
-          : "py-2 rounded-lg text-xs font-bold text-slate-500";
-        typeOutBtn.className = !isIn
-          ? "py-2 rounded-lg text-xs font-bold bg-white text-rose-600 shadow-sm"
-          : "py-2 rounded-lg text-xs font-bold text-slate-500";
-
-        modalCostWrap.classList.toggle("hidden", !isIn);
-        expenseCategoryWrap.classList.toggle("hidden", isIn);
-        autoProfitWrap.classList.toggle("hidden", !isIn);
-        splitPlayersWrap.classList.toggle("hidden", !isIn);
-        if (isIn && (Number(txUnitPrice.value) || 0) === 0) txUnitPrice.value = "20000";
-        updateSlopHelperVisibility();
-        updateAutoCalc();
+        document.getElementById("typeInBtn").className = isIn ? "py-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm" : "py-2 rounded-lg text-xs font-bold text-slate-500";
+        document.getElementById("typeOutBtn").className = !isIn ? "py-2 rounded-lg text-xs font-bold bg-white text-rose-600 shadow-sm" : "py-2 rounded-lg text-xs font-bold text-slate-500";
+        document.getElementById("modalCostWrap").classList.toggle("hidden", !isIn);
+        document.getElementById("expenseCategoryWrap").classList.toggle("hidden", isIn);
+        document.getElementById("splitPlayersWrap").classList.toggle("hidden", !isIn);
       }
 
-      function openModal() {
-        if (!isAdmin) {
-          openLoginModal();
-          showToast("Masukkan password pengurus untuk menambah transaksi.");
-          return;
-        }
-        txDate.value = activePeriod === "daily" ? filterDate.value : getTodayISO();
-        txDesc.value = "";
-        txQty.value = "1";
-        txUnitPrice.value = "20000";
-        txUnitCost.value = String(getLatestUnitCost());
-        if (txSlopQty) txSlopQty.value = "1";
-        if (txSlopPrice) txSlopPrice.value = String(getLatestUnitCost() * KOK_PER_SLOP);
+      document.getElementById("typeInBtn").addEventListener("click", () => setTxType("in"));
+      document.getElementById("typeOutBtn").addEventListener("click", () => setTxType("out"));
+      [txQty, txUnitPrice].forEach((el) => el.addEventListener("input", renderPlayerUI));
+
+      document.getElementById("headerAddBtn").addEventListener("click", () => {
+        if (!isAdmin) return;
+        document.getElementById("txDate").value = getTodayISO();
+        document.getElementById("txDesc").value = "";
         modalPaidMap = {};
         setTxType("in");
-        renderPlayerChips();
-        updateAutoCalc();
+        renderPlayerUI();
         txModal.classList.remove("hidden");
-      }
-
-      function closeModal() {
-        txModal.classList.add("hidden");
-      }
-
-      document.getElementById("headerAddBtn").addEventListener("click", openModal);
-      document.getElementById("sideAddBtn").addEventListener("click", () => { toggleSidebar(false); openModal(); });
-      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-      document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
-      typeInBtn.addEventListener("click", () => setTxType("in"));
-      typeOutBtn.addEventListener("click", () => setTxType("out"));
-      txExpenseCategory.addEventListener("change", updateSlopHelperVisibility);
-      if (txSlopQty) txSlopQty.addEventListener("input", syncFromSlopHelper);
-      if (txSlopPrice) txSlopPrice.addEventListener("input", syncFromSlopHelper);
-
-      [txQty, txUnitPrice, txUnitCost].forEach((el) => {
-        el.addEventListener("input", updateAutoCalc);
       });
+      document.getElementById("closeModalBtn").addEventListener("click", () => txModal.classList.add("hidden"));
+      document.getElementById("cancelModalBtn").addEventListener("click", () => txModal.classList.add("hidden"));
 
       document.getElementById("txForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1637,768 +830,113 @@
         const unitPrice = Math.max(0, Number(txUnitPrice.value) || 0);
         const unitCost = currentTxType === "in" ? Math.max(0, Number(txUnitCost.value) || 0) : 0;
         const total = qty * unitPrice;
-
-        let playersArr = [];
-        if (currentTxType === "in") {
-          const activeNames = getActivePlayerNames();
-          const perPerson = activeNames.length > 0 ? Math.round(total / activeNames.length) : 0;
-          playersArr = activeNames.map((name) => ({
-            name,
-            amount: perPerson,
-            paid: !!modalPaidMap[name],
-          }));
-        }
+        const active = getActiveNames();
+        const perPerson = active.length ? Math.round(total / active.length) : 0;
 
         transactions.push({
           id: Date.now(),
-          date: txDate.value,
+          date: document.getElementById("txDate").value,
           time: getNowTime(),
-          desc: txDesc.value.trim(),
+          desc: document.getElementById("txDesc").value.trim(),
           type: currentTxType,
-          category: currentTxType === "out" ? txExpenseCategory.value : null,
-          qty,
-          unitPrice,
-          unitCost,
-          total,
-          players: playersArr,
+          category: currentTxType === "out" ? document.getElementById("txExpenseCategory").value : null,
+          qty, unitPrice, unitCost, total,
+          players: currentTxType === "in" ? active.map((name) => ({ name, amount: perPerson, paid: !!modalPaidMap[name] })) : [],
         });
 
         saveData();
-        autoSyncCloudQuiet();
-        closeModal();
+        txModal.classList.add("hidden");
         renderReport();
-        showToast("Transaksi berhasil disimpan!");
+        showToast("Transaksi disimpan ✅");
       });
 
-      // ================= MODAL RINCIAN KARTU =================
-      const detailModal = document.getElementById("detailModal");
-      const detailModalTitle = document.getElementById("detailModalTitle");
-      const detailModalSub = document.getElementById("detailModalSub");
-      const detailModalBody = document.getElementById("detailModalBody");
-      let activeDetailKind = "in";
-
-      function closeDetailModal() { detailModal.classList.add("hidden"); }
-      document.getElementById("closeDetailModalBtn").addEventListener("click", closeDetailModal);
-      document.getElementById("okDetailModalBtn").addEventListener("click", closeDetailModal);
-
-      function openDetail(kind) {
-        activeDetailKind = kind;
-        const { list, rangeLabel } = getFilteredData();
-        const s = computeSummary(list);
-        detailModalBody.innerHTML = "";
-        detailModalSub.textContent = `Periode: ${rangeLabel}`;
-
-        if (kind === "in") {
-          detailModalTitle.textContent = "Rincian Total Pemasukan (Lunas)";
-          const rows = [];
-          list.filter((t) => t.type === "in").forEach((t) => {
-            if (Array.isArray(t.players) && t.players.length > 0) {
-              t.players.filter((p) => p.paid).forEach((p) => {
-                rows.push({ title: `${p.name} — ${t.desc}`, date: t.date, amt: p.amount });
-              });
-            } else {
-              rows.push({ title: t.desc, date: t.date, amt: t.total });
-            }
-          });
-          if (rows.length === 0) {
-            detailModalBody.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Belum ada pemasukan lunas.</p>`;
-          } else {
-            rows.forEach((r) => {
-              detailModalBody.innerHTML += `
-                <div class="flex justify-between items-center bg-emerald-50 border border-emerald-100 rounded-xl px-3.5 py-2.5 text-xs">
-                  <div><p class="font-bold text-slate-900">${r.title}</p><p class="text-slate-500">${r.date}</p></div>
-                  <strong class="text-emerald-700">+${formatRp(r.amt)}</strong>
-                </div>`;
-            });
-          }
-        } else if (kind === "piutang") {
-          detailModalTitle.textContent = "Rincian Total Piutang (Belum Bayar)";
-          const groupedMap = {};
-          list.filter((t) => t.type === "in" && Array.isArray(t.players)).forEach((t) => {
-            const allPlayerNames = t.players.map((pl) => pl.name);
-            t.players.forEach((p, pIdx) => {
-              if (!p.paid) {
-                const key = String(p.name || "").trim().toLowerCase();
-                if (!groupedMap[key]) {
-                  groupedMap[key] = {
-                    name: p.name,
-                    totalAmt: 0,
-                    items: [],
-                  };
-                }
-                const others = allPlayerNames.filter((n) => n !== p.name);
-                groupedMap[key].totalAmt += Number(p.amount) || 0;
-                groupedMap[key].items.push({
-                  txId: t.id,
-                  pIdx,
-                  name: p.name,
-                  desc: t.desc,
-                  date: t.date,
-                  time: getTxTimeLabel(t),
-                  qty: Number(t.qty) || 1,
-                  amt: Number(p.amount) || 0,
-                  others,
-                });
-              }
-            });
-          });
-
-          const groups = Object.values(groupedMap).sort((a, b) => b.totalAmt - a.totalAmt);
-          if (groups.length === 0) {
-            detailModalBody.innerHTML = `<p class="text-xs text-emerald-700 font-semibold text-center py-6">Semua pemain sudah lunas! 🎉</p>`;
-          } else {
-            detailModalBody.innerHTML = `<p class="text-[11px] text-slate-500 pb-1">Klik nama pemain di bawah untuk melihat rincian tanggal, jumlah kok, dan main bersama siapa.</p>`;
-            groups.forEach((g) => {
-              const card = document.createElement("div");
-              card.className = "bg-amber-50 border border-amber-200 rounded-xl overflow-hidden";
-
-              const headerBtn = document.createElement("button");
-              headerBtn.type = "button";
-              headerBtn.className = "w-full flex justify-between items-center gap-2 px-3.5 py-2.5 text-left hover:bg-amber-100/70 transition cursor-pointer";
-              headerBtn.innerHTML = `
-                <div class="min-w-0">
-                  <p class="text-sm font-extrabold text-slate-900 truncate">${g.name}</p>
-                  <p class="text-[11px] text-amber-800 font-semibold">${g.items.length}× belum bayar • Klik untuk lihat rincian ▾</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <strong class="text-sm font-extrabold text-amber-700">${formatRp(g.totalAmt)}</strong>
-                </div>
-              `;
-
-              const bodyWrap = document.createElement("div");
-              bodyWrap.className = "hidden border-t border-amber-200 bg-white/80 p-2.5 space-y-2";
-
-              g.items.forEach((it) => {
-                const mateText = it.others.length > 0 ? it.others.join(", ") : "Sendiri";
-                const row = document.createElement("div");
-                row.className = "flex justify-between items-center gap-2 bg-white border border-amber-100 rounded-lg px-3 py-2 text-xs";
-                row.innerHTML = `
-                  <div class="min-w-0">
-                    <p class="font-bold text-slate-900">📅 ${it.date}${it.time ? ` <span class="text-[10px] font-normal text-slate-400">(${it.time})</span>` : ""} • ${it.desc} (${it.qty} kok)</p>
-                    <p class="text-[11px] text-slate-600 mt-0.5">👥 Main bareng: <strong>${mateText}</strong></p>
-                    <p class="text-[11px] text-amber-700 font-bold mt-0.5">${formatRp(it.amt)}</p>
-                  </div>
-                  ${isAdmin ? `<button type="button" class="mark-one-paid status-check-btn paid shrink-0" style="min-width:74px;padding:0.35rem 0.6rem;font-size:0.7rem;">☑ Lunas</button>` : `<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">Belum</span>`}
-                `;
-                const oneBtn = row.querySelector(".mark-one-paid");
-                if (oneBtn) {
-                  oneBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    const tx = transactions.find((x) => x.id === it.txId);
-                    if (tx && tx.players && tx.players[it.pIdx]) {
-                      tx.players[it.pIdx].paid = true;
-                      saveData();
-                      autoSyncCloudQuiet();
-                      renderReport();
-                      openDetail("piutang");
-                      showToast(`${it.name} (${it.date}) ditandai Lunas ✅`);
-                    }
-                  });
-                }
-                bodyWrap.appendChild(row);
-              });
-
-              if (isAdmin && g.items.length > 1) {
-                const allBtn = document.createElement("button");
-                allBtn.type = "button";
-                allBtn.className = "w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition cursor-pointer";
-                allBtn.textContent = `☑ Tandai Lunas Semua (${g.name} — ${formatRp(g.totalAmt)})`;
-                allBtn.addEventListener("click", () => {
-                  g.items.forEach((it) => {
-                    const tx = transactions.find((x) => x.id === it.txId);
-                    if (tx && tx.players && tx.players[it.pIdx]) {
-                      tx.players[it.pIdx].paid = true;
-                    }
-                  });
-                  saveData();
-                  autoSyncCloudQuiet();
-                  renderReport();
-                  openDetail("piutang");
-                  showToast(`Semua piutang ${g.name} ditandai Lunas ✅`);
-                });
-                bodyWrap.appendChild(allBtn);
-              }
-
-              headerBtn.addEventListener("click", () => {
-                bodyWrap.classList.toggle("hidden");
-              });
-
-              card.appendChild(headerBtn);
-              card.appendChild(bodyWrap);
-              detailModalBody.appendChild(card);
-            });
-          }
-        } else if (kind === "out" || kind === "cat-Modal Kok" || kind === "cat-Pengajian" || kind === "cat-Operasional") {
-          const catName = kind.startsWith("cat-") ? kind.replace("cat-", "") : null;
-          detailModalTitle.textContent = catName ? `Rincian Pengeluaran — ${catName}` : "Rincian Total Pengeluaran";
-          const outs = list.filter((t) => t.type === "out" && (!catName || (t.category || "Operasional") === catName));
-          const sumCat = outs.reduce((acc, x) => acc + (Number(x.total) || 0), 0);
-
-          // Blok transparansi pemasukan & jatah pos agar terlihat jelas sebelum daftar pengeluaran
-          if (catName === "Pengajian") {
-            detailModalBody.innerHTML += `
-              <div class="rounded-xl border border-indigo-200 bg-indigo-50/80 p-3 space-y-1.5 text-xs mb-2">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800">Transparansi Sumber Dana Pengajian (50% Laba)</p>
-                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Laba Kotor (Pemasukan − Modal Kok Terjual)</span><strong class="text-slate-900">${formatRp(s.labaKotor)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Jatah Pos Pengajian (50%)</span><strong class="text-indigo-800">${formatRp(s.jatahPengajian)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Pengeluaran Pengajian</span><strong class="text-rose-600">−${formatRp(s.totalOutPengajian)}</strong></div>
-                <div class="flex justify-between pt-1 border-t border-indigo-200 font-extrabold text-indigo-950"><span>Sisa Jatah Pengajian</span><span>${formatRp(s.sisaPengajian)}</span></div>
-              </div>`;
-          } else if (catName === "Operasional") {
-            detailModalBody.innerHTML += `
-              <div class="rounded-xl border border-amber-200 bg-amber-50/80 p-3 space-y-1.5 text-xs mb-2">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Transparansi Sumber Dana Operasional (50% Laba)</p>
-                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Laba Kotor (Pemasukan − Modal Kok Terjual)</span><strong class="text-slate-900">${formatRp(s.labaKotor)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Jatah Pos Operasional (50%)</span><strong class="text-amber-800">${formatRp(s.jatahOperasional)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Pengeluaran Operasional</span><strong class="text-rose-600">−${formatRp(s.totalOutOperasional)}</strong></div>
-                <div class="flex justify-between pt-1 border-t border-amber-200 font-extrabold text-amber-950"><span>Sisa Jatah Operasional</span><span>${formatRp(s.sisaOperasional)}</span></div>
-              </div>`;
-          } else if (catName === "Modal Kok") {
-            const sisaModalPutar = s.totalModalKokSold - s.totalOutModal;
-            detailModalBody.innerHTML += `
-              <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3 space-y-1.5 text-xs mb-2">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Transparansi Dana Putar Modal Kok</p>
-                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Modal Kok Terkumpul dari Penjualan</span><strong class="text-emerald-800">${formatRp(s.totalModalKokSold)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Belanja Modal Kok</span><strong class="text-rose-600">−${formatRp(s.totalOutModal)}</strong></div>
-                <div class="flex justify-between pt-1 border-t border-emerald-200 font-extrabold text-emerald-950"><span>Selisih Dana Putar</span><span>${formatRp(sisaModalPutar)}</span></div>
-              </div>`;
-          } else {
-            detailModalBody.innerHTML += `
-              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1 text-xs mb-2">
-                <div class="flex justify-between"><span class="text-slate-600">Pemasukan Kok (Lunas)</span><strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong></div>
-                <div class="flex justify-between"><span class="text-slate-600">Total Pengeluaran</span><strong class="text-rose-600">−${formatRp(s.totalOut)}</strong></div>
-              </div>`;
-          }
-
-          if (outs.length === 0) {
-            detailModalBody.innerHTML += `<p class="text-xs text-slate-400 text-center py-6">Belum ada pengeluaran${catName ? ` kategori ${catName}` : ""} pada periode ini.</p>`;
-          } else {
-            detailModalBody.innerHTML += `
-              <div class="flex justify-between items-center bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2 text-xs mb-1">
-                <span class="font-bold text-slate-700">Total (${outs.length} transaksi)</span>
-                <strong class="text-rose-600">−${formatRp(sumCat)}</strong>
-              </div>`;
-            outs.forEach((t) => {
-              const catText = t.category ? ` • ${t.category}` : "";
-              detailModalBody.innerHTML += `
-                <div class="flex justify-between items-center bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5 text-xs">
-                  <div><p class="font-bold text-slate-900">${t.desc}</p><p class="text-slate-500">${t.date}${catText} • ${t.qty} × ${formatRp(t.unitPrice)}</p></div>
-                  <strong class="text-rose-600">−${formatRp(t.total)}</strong>
-                </div>`;
-            });
-          }
-        } else if (kind === "laba") {
-          detailModalTitle.textContent = "Rincian & Pembagian Laba Bersih (50% / 50%)";
-          detailModalBody.innerHTML = `
-            <div class="space-y-2.5 text-xs">
-              <div class="flex justify-between bg-emerald-50 border border-emerald-100 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Total Pemasukan (Lunas)</span>
-                <strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong>
-              </div>
-              <div class="flex justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Dikurangi Modal Kok Terjual</span>
-                <strong class="text-slate-900">−${formatRp(s.totalModalKokSold)}</strong>
-              </div>
-              <div class="flex justify-between bg-emerald-50/70 border border-emerald-200 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Laba Kotor (Sebelum Pengeluaran)</span>
-                <strong class="text-emerald-800">${formatRp(s.labaKotor)}</strong>
-              </div>
-              <div class="flex justify-between bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Dikurangi Pengeluaran Pengajian &amp; Operasional</span>
-                <strong class="text-rose-600">−${formatRp(s.totalOutPengajian + s.totalOutOperasional)}</strong>
-              </div>
-              <div class="flex justify-between bg-emerald-100/70 border border-emerald-300 rounded-xl px-3.5 py-3 text-sm">
-                <span class="font-extrabold text-emerald-900">Total Laba / Untung Bersih (Sisa)</span>
-                <strong class="text-emerald-800">${formatRp(s.labaBersih)}</strong>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 space-y-1">
-                  <p class="font-extrabold text-indigo-800 text-[11px] uppercase">🕌 Pengajian (50%)</p>
-                  <div class="flex justify-between"><span>Jatah Laba</span><strong>${formatRp(s.jatahPengajian)}</strong></div>
-                  <div class="flex justify-between text-rose-600"><span>Pengeluaran</span><strong>−${formatRp(s.totalOutPengajian)}</strong></div>
-                  <div class="flex justify-between pt-1 border-t border-indigo-200 text-indigo-900 font-extrabold">
-                    <span>Sisa</span><span>${formatRp(s.sisaPengajian)}</span>
-                  </div>
-                </div>
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-1">
-                  <p class="font-extrabold text-amber-800 text-[11px] uppercase">⚙️ Operasional (50%)</p>
-                  <div class="flex justify-between"><span>Jatah Laba</span><strong>${formatRp(s.jatahOperasional)}</strong></div>
-                  <div class="flex justify-between text-rose-600"><span>Pengeluaran</span><strong>−${formatRp(s.totalOutOperasional)}</strong></div>
-                  <div class="flex justify-between pt-1 border-t border-amber-200 text-amber-900 font-extrabold">
-                    <span>Sisa</span><span>${formatRp(s.sisaOperasional)}</span>
-                  </div>
-                </div>
-              </div>
-
-              <p class="text-[11px] text-slate-500 pt-1">
-                *Belanja <strong>Modal Kok</strong> (${formatRp(s.totalOutModal)}) hanya memotong Saldo Akhir, tidak memotong jatah Pengajian/Operasional.
-              </p>
-              <p class="text-[11px] text-slate-500">
-                *Piutang (${formatRp(s.totalPiutang)}) belum masuk ke laba bersih sampai ditandai Lunas.
-              </p>
-              <div class="pt-2">
-                <button id="downloadLabaPdfBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold transition cursor-pointer">
-                  ⬇ Download PDF Pembagian Laba 50/50
-                </button>
-              </div>
-            </div>`;
-          const dlLabaBtn = detailModalBody.querySelector("#downloadLabaPdfBtn");
-          if (dlLabaBtn) {
-            dlLabaBtn.addEventListener("click", () => {
-              const htmlLaba = `
-                <div style="font-family:Arial,sans-serif;color:#0f172a;padding:18px;">
-                  <h2 style="margin:0 0 4px;">PB PERMAKA — Laporan Pembagian Laba 50/50</h2>
-                  <p style="margin:0 0 14px;font-size:12px;color:#475569;">Periode: ${rangeLabel}</p>
-                  <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;">
-                    <tr><td style="padding:8px;border:1px solid #cbd5e1;">Total Pemasukan (Lunas)</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">+${formatRp(s.totalInPaid)}</td></tr>
-                    <tr><td style="padding:8px;border:1px solid #cbd5e1;">Modal Kok Terjual</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">−${formatRp(s.totalModalKokSold)}</td></tr>
-                    <tr><td style="padding:8px;border:1px solid #cbd5e1;">Laba Kotor</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">${formatRp(s.labaKotor)}</td></tr>
-                    <tr><td style="padding:8px;border:1px solid #cbd5e1;">Pengeluaran Pengajian &amp; Operasional</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">−${formatRp(s.totalOutPengajian + s.totalOutOperasional)}</td></tr>
-                    <tr style="background:#ecfdf5;"><td style="padding:8px;border:1px solid #cbd5e1;font-weight:bold;">Total Laba Bersih (Sisa)</td><td style="padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">${formatRp(s.labaBersih)}</td></tr>
-                  </table>
-                  <table style="width:100%;border-collapse:collapse;font-size:12px;">
-                    <tr style="background:#f1f5f9;">
-                      <th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">Pos Pembagian</th>
-                      <th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Jatah (50%)</th>
-                      <th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Pengeluaran</th>
-                      <th style="padding:8px;border:1px solid #cbd5e1;text-align:right;">Sisa</th>
-                    </tr>
-                    <tr>
-                      <td style="padding:8px;border:1px solid #cbd5e1;">🕌 Pengajian</td>
-                      <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;">${formatRp(s.jatahPengajian)}</td>
-                      <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;">−${formatRp(s.totalOutPengajian)}</td>
-                      <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">${formatRp(s.sisaPengajian)}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:8px;border:1px solid #cbd5e1;">⚙️ Operasional</td>
-                      <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;">${formatRp(s.jatahOperasional)}</td>
-                      <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;">−${formatRp(s.totalOutOperasional)}</td>
-                      <td style="padding:8px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">${formatRp(s.sisaOperasional)}</td>
-                    </tr>
-                  </table>
-                </div>`;
-              const prevTitle = document.title;
-              const win = window.open("", "_blank", "width=820,height=650");
-              if (win) {
-                win.document.write(`<!DOCTYPE html><html><head><title>Laba-50-50-${fileTag}</title></head><body>${htmlLaba}<script>window.onload=function(){window.print();};<\/script></body></html>`);
-                win.document.close();
-              } else {
-                document.title = `Laba-50-50-${fileTag}`;
-                window.print();
-                document.title = prevTitle;
-              }
-              showToast("Menyiapkan PDF Pembagian Laba 50/50...");
-            });
-          }
-        } else if (kind === "saldo") {
-          detailModalTitle.textContent = "Rincian Saldo Akhir (Sisa Uang)";
-          detailModalBody.innerHTML = `
-            <div class="space-y-2 text-xs">
-              <div class="flex justify-between bg-emerald-50 border border-emerald-100 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Total Pemasukan (Lunas)</span>
-                <strong class="text-emerald-700">+${formatRp(s.totalInPaid)}</strong>
-              </div>
-              <div class="flex justify-between bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Dikurangi Total Pengeluaran</span>
-                <strong class="text-rose-600">−${formatRp(s.totalOut)}</strong>
-              </div>
-              <div class="flex justify-between bg-blue-50 border border-blue-200 rounded-xl px-3.5 py-3 text-sm">
-                <span class="font-extrabold text-blue-900">Saldo Akhir</span>
-                <strong class="text-blue-700">${formatRp(s.saldoAkhir)}</strong>
-              </div>
-            </div>`;
-        } else if (kind === "stok") {
-          detailModalTitle.textContent = "Rincian Stok Kok Otomatis";
-          detailModalBody.innerHTML = `
-            <div class="space-y-2 text-xs">
-              <div class="flex justify-between bg-emerald-50 border border-emerald-100 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Total Kok Masuk (Belanja Modal Kok)</span>
-                <strong class="text-emerald-700">+${s.stokMasuk} kok</strong>
-              </div>
-              <div class="flex justify-between bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
-                <span class="font-semibold text-slate-700">Total Kok Terpakai (Lunas + Piutang)</span>
-                <strong class="text-amber-700">−${s.stokTerpakai} kok</strong>
-              </div>
-              <div class="flex justify-between bg-violet-50 border border-violet-200 rounded-xl px-3.5 py-3 text-sm">
-                <span class="font-extrabold text-violet-900">Sisa Stok Kok</span>
-                <strong class="${s.sisaStok < 0 ? "text-rose-600" : "text-violet-800"}">${s.sisaStok} kok</strong>
-              </div>
-              <p class="text-[11px] text-slate-500 pt-1">
-                *Kok yang masih berstatus <strong>Piutang</strong> tetap dihitung mengurangi stok fisik karena kok sudah dipakai bermain.
-              </p>
-            </div>`;
-        }
-        detailModal.classList.remove("hidden");
-      }
-
-      document.getElementById("cardPemasukan").addEventListener("click", () => openDetail("in"));
-      document.getElementById("cardPiutang").addEventListener("click", () => openDetail("piutang"));
-      document.getElementById("cardPengeluaran").addEventListener("click", () => openDetail("out"));
-      document.getElementById("cardLaba").addEventListener("click", () => openDetail("laba"));
-      document.getElementById("cardSaldo").addEventListener("click", () => openDetail("saldo"));
-      document.getElementById("cardStok").addEventListener("click", () => openDetail("stok"));
-      document.getElementById("rekapModalKokBtn").addEventListener("click", () => openDetail("cat-Modal Kok"));
-      document.getElementById("rekapPengajianBtn").addEventListener("click", () => openDetail("cat-Pengajian"));
-      document.getElementById("rekapOperasionalBtn").addEventListener("click", () => openDetail("cat-Operasional"));
-
-      async function savePdfReport(titleLabel, fileTag, list, s) {
-        const fileName = `Laporan-PB-Permaka-${fileTag}`;
-        const rowsHtml = list.length === 0
-          ? `<tr><td colspan="5" style="text-align:center;padding:12px;">Belum ada transaksi pada periode ini.</td></tr>`
-          : list.map((t) => {
-              const pText = Array.isArray(t.players) && t.players.length > 0
-                ? `<div style="font-size:10px;color:#475569;margin-top:3px;">${t.players.map((p) => `${p.name} (${p.paid ? "Lunas" : "Belum"})`).join(", ")}</div>`
-                : "";
-              return `
-                <tr>
-                  <td style="padding:7px;border:1px solid #cbd5e1;">${t.date}${getTxTimeLabel(t) ? `<br><span style="font-size:10px;color:#64748b;">${getTxTimeLabel(t)}</span>` : ""}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;"><strong>${t.desc}</strong>${pText}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;">${t.type === "in" ? "Pemasukan" : "Pengeluaran"}${t.category ? ` (${t.category})` : ""}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${t.qty} × ${formatRp(t.unitPrice)}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">${t.type === "in" ? "+" : "−"}${formatRp(t.total)}</td>
-                </tr>`;
-            }).join("");
-
-        const htmlReport = `
-          <div style="font-family:Arial,sans-serif;color:#0f172a;padding:16px;">
-            <h2 style="margin:0 0 4px;">PB PERMAKA — ${titleLabel}</h2>
-            <p style="margin:0 0 12px;font-size:12px;color:#475569;">${fileTag}</p>
-            <p style="margin:0 0 12px;font-size:12px;">
-              <strong>Modal Kok:</strong> ${formatRp(s.totalOutModal)} •
-              <strong>Pengajian:</strong> ${formatRp(s.totalOutPengajian)} •
-              <strong>Operasional:</strong> ${formatRp(s.totalOutOperasional)} •
-              <strong>Saldo Akhir:</strong> ${formatRp(s.saldoAkhir)}
-            </p>
-            <table style="width:100%;border-collapse:collapse;font-size:11px;">
-              <thead>
-                <tr style="background:#f1f5f9;">
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:left;">Tanggal</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:left;">Keterangan &amp; Pemain</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:left;">Tipe</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:right;">Qty × Harga</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:right;">Total</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>`;
-
-        if (isAdmin) {
-          showToast("Menyimpan PDF ke Google Drive...");
-          try {
-            const res = await fetch(CLOUD_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({ action: "savePdf", filename: fileName, html: htmlReport }),
-            });
-            const json = await res.json();
-            if (json.status === "ok") {
-              showToast(`PDF "${json.fileName}" tersimpan di Drive ✅`);
-              if (json.fileUrl) window.open(json.fileUrl, "_blank", "noopener,noreferrer");
-              return;
-            }
-          } catch (e) {}
-        }
-
-        const prevTitle = document.title;
-        document.title = fileName;
-        window.print();
-        document.title = prevTitle;
-      }
-
-      document.getElementById("exportCategoryPdfBtn").addEventListener("click", () => {
-        const { list, rangeLabel, fileTag } = getFilteredData();
-        const categoryList = activeCategory === "all"
-          ? []
-          : activeCategory === "Pemasukan"
-            ? list.filter((t) => t.type === "in")
-            : list.filter((t) => t.type === "out" && (t.category || "Operasional") === activeCategory);
-
-        if (activeCategory === "all" || categoryList.length === 0) {
-          showToast("Pilih dulu 1 kategori (Pemasukan, Modal Kok, Pengajian, atau Operasional) yang ada datanya.");
-          return;
-        }
-
-        const s = computeSummary(categoryList);
-        const catTag = activeCategory.replace(/\s+/g, "-");
-        savePdfReport(`LAPORAN KATEGORI (${activeCategory.toUpperCase()}) — ${rangeLabel}`, `${fileTag}-${catTag}`, categoryList, s);
-      });
-
-      document.getElementById("detailPdfBtn").addEventListener("click", () => {
-        const { list, rangeLabel, fileTag } = getFilteredData();
-        const catName = activeDetailKind.startsWith("cat-") ? activeDetailKind.replace("cat-", "") : null;
-
-        let targetList = list;
-        if (catName) {
-          targetList = list.filter((t) => t.type === "out" && (t.category || "Operasional") === catName);
-        } else if (activeDetailKind === "in" || activeDetailKind === "piutang") {
-          targetList = list.filter((t) => t.type === "in");
-        } else if (activeDetailKind === "out") {
-          targetList = list.filter((t) => t.type === "out");
-        }
-
-        const s = computeSummary(targetList);
-        const label = detailModalTitle.textContent || "RINCIAN LAPORAN";
-        const tag = `${fileTag}-${(catName || activeDetailKind).replace(/\s+/g, "-")}`;
-        savePdfReport(`${label} (${rangeLabel})`, tag, targetList, s);
-      });
-
-      function doExportCsv() {
-        const { list, fileTag } = getFilteredData();
-        const headers = ["Tanggal", "Jam", "Keterangan", "Tipe", "Kategori", "Qty", "Harga Satuan", "Total", "Pemain & Status"];
-        const rows = list.map((t) => {
-          const playersStr = Array.isArray(t.players) && t.players.length > 0
-            ? t.players.map((p) => `${p.name} (${p.paid ? "Lunas" : "Belum"})`).join(" | ")
-            : "";
-          const cols = [
-            t.date || "",
-            t.time || "",
-            t.desc || "",
-            t.type === "in" ? "Pemasukan" : "Pengeluaran",
-            t.category || "",
-            t.qty || 1,
-            t.unitPrice || 0,
-            t.total || 0,
-            playersStr,
-          ];
-          return cols.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",");
-        });
-        const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `Laporan-PB-Permaka-${fileTag}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast("File CSV berhasil diunduh!");
-      }
-
-      async function doExportPdf() {
-        if (!isAdmin) {
-          openLoginModal();
-          showToast("Masukkan password pengurus untuk menyimpan PDF ke Drive.");
-          return;
-        }
-        const { list, rangeLabel, fileTag } = getFilteredData();
-        const s = computeSummary(list);
-        const fileName = `Laporan-PB-Permaka-${fileTag}`;
-
-        const rowsHtml = list.length === 0
-          ? `<tr><td colspan="5" style="text-align:center;padding:12px;">Belum ada transaksi pada periode ini.</td></tr>`
-          : list.map((t) => {
-              const pText = Array.isArray(t.players) && t.players.length > 0
-                ? `<div style="font-size:10px;color:#475569;margin-top:3px;">${t.players.map((p) => `${p.name} (${p.paid ? "Lunas" : "Belum"})`).join(", ")}</div>`
-                : "";
-              return `
-                <tr>
-                  <td style="padding:7px;border:1px solid #cbd5e1;">${t.date}${getTxTimeLabel(t) ? `<br><span style="font-size:10px;color:#64748b;">${getTxTimeLabel(t)}</span>` : ""}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;"><strong>${t.desc}</strong>${pText}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;">${t.type === "in" ? "Pemasukan" : "Pengeluaran"}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;">${t.qty} × ${formatRp(t.unitPrice)}</td>
-                  <td style="padding:7px;border:1px solid #cbd5e1;text-align:right;font-weight:bold;">${t.type === "in" ? "+" : "−"}${formatRp(t.total)}</td>
-                </tr>`;
-            }).join("");
-
-        const htmlReport = `
-          <div style="font-family:Arial,sans-serif;color:#0f172a;padding:16px;">
-            <h2 style="margin:0 0 4px;">PB PERMAKA — LAPORAN USAHA KOK BADMINTON</h2>
-            <p style="margin:0 0 14px;font-size:12px;color:#475569;">Periode: ${rangeLabel}</p>
-            <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px;">
-              <tr>
-                <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><strong>Pemasukan (Lunas)</strong><br>${formatRp(s.totalInPaid)}</td>
-                <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><strong>Piutang (Belum)</strong><br>${formatRp(s.totalPiutang)}</td>
-                <td style="padding:8px;border:1px solid #cbd5e1;background:#f8fafc;"><strong>Pengeluaran</strong><br>${formatRp(s.totalOut)}</td>
-                <td style="padding:8px;border:1px solid #cbd5e1;background:#ecfdf5;"><strong>Laba Bersih</strong><br>${formatRp(s.labaBersih)}</td>
-                <td style="padding:8px;border:1px solid #cbd5e1;background:#eff6ff;"><strong>Saldo Akhir</strong><br>${formatRp(s.saldoAkhir)}</td>
-              </tr>
-            </table>
-            <table style="width:100%;border-collapse:collapse;font-size:11px;">
-              <thead>
-                <tr style="background:#f1f5f9;">
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:left;">Tanggal</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:left;">Keterangan &amp; Pemain</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:left;">Tipe</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:right;">Qty × Harga</th>
-                  <th style="padding:7px;border:1px solid #cbd5e1;text-align:right;">Total</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>`;
-
-        showToast("Membuat & menyimpan PDF ke Google Drive...");
+      // Cloud Sync
+      const statusEl = document.getElementById("cloudStatusText");
+      document.getElementById("cloudPushBtn").addEventListener("click", async () => {
+        if (!isAdmin) return;
+        statusEl.textContent = "Menyimpan ke Google Sheets...";
         try {
           const res = await fetch(CLOUD_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "savePdf", filename: fileName, html: htmlReport }),
+            body: JSON.stringify({ transactions, quickPlayers, modalAwalKok }),
           });
           const json = await res.json();
           if (json.status === "ok") {
-            showToast(`PDF "${json.fileName}" tersimpan di Drive! ✅`);
-            if (json.fileUrl) {
-              window.open(json.fileUrl, "_blank", "noopener,noreferrer");
-            }
-          } else {
-            throw new Error(json.message || "Gagal simpan PDF");
-          }
-        } catch (err) {
-          showToast("Gagal auto-PDF ke Drive. Membuka cetak manual...");
-          const prevTitle = document.title;
-          document.title = fileName;
-          setTimeout(() => {
-            window.print();
-            document.title = prevTitle;
-          }, 250);
-        }
-      }
-
-      document.getElementById("exportCsvBtn").addEventListener("click", doExportCsv);
-      document.getElementById("sideExportCsvBtn").addEventListener("click", () => { toggleSidebar(false); doExportCsv(); });
-      document.getElementById("exportPdfBtn").addEventListener("click", doExportPdf);
-      document.getElementById("sideExportPdfBtn").addEventListener("click", () => { toggleSidebar(false); doExportPdf(); });
-
-      document.getElementById("shareWaBtn").addEventListener("click", () => {
-        const { list, rangeLabel } = getFilteredData();
-        const s = computeSummary(list);
-        const lines = [
-          `🏸 *LAPORAN USAHA KOK PB PERMAKA*`,
-          `📅 Periode: ${rangeLabel}`,
-          ``,
-          `✅ Pemasukan (Lunas): ${formatRp(s.totalInPaid)}`,
-          `⏳ Piutang (Belum): ${formatRp(s.totalPiutang)}`,
-          `💸 Pengeluaran: ${formatRp(s.totalOut)}`,
-          `📈 Laba Bersih: *${formatRp(s.labaBersih)}*`,
-          `💰 Saldo Akhir: *${formatRp(s.saldoAkhir)}*`,
-        ];
-        window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
-      });
-
-      // ================= SINKRONISASI CLOUD (GOOGLE SHEETS) =================
-      const cloudPushBtn = document.getElementById("cloudPushBtn");
-      const cloudPullBtn = document.getElementById("cloudPullBtn");
-      const cloudStatusText = document.getElementById("cloudStatusText");
-
-      async function pushToCloud() {
-        if (!isAdmin) {
-          openLoginModal();
-          showToast("Masukkan password pengurus untuk menyimpan ke Cloud.");
-          return;
-        }
-        try {
-          cloudPushBtn.disabled = true;
-          cloudStatusText.textContent = "Menyimpan ke Google Sheets...";
-          const payload = { transactions, quickPlayers };
-          const res = await fetch(CLOUD_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload),
-          });
-          const json = await res.json();
-          if (json.status === "ok") {
-            const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-            cloudStatusText.textContent = `Tersimpan di Cloud pukul ${now} WIB.`;
-            showToast("Data berhasil disimpan ke Google Sheets!");
-          } else {
-            throw new Error(json.message || "Gagal simpan");
-          }
-        } catch (err) {
-          cloudStatusText.textContent = "Gagal simpan ke Cloud. Cek koneksi/deploy.";
+            statusEl.textContent = "Tersimpan di Google Sheets ✅";
+            showToast("Data berhasil disimpan ke Cloud!");
+          } else throw new Error();
+        } catch (e) {
+          statusEl.textContent = "Gagal simpan ke Cloud.";
           showToast("Gagal simpan ke Cloud!");
-        } finally {
-          cloudPushBtn.disabled = false;
         }
-      }
+      });
 
-      async function pullFromCloud() {
+      document.getElementById("cloudPullBtn").addEventListener("click", async () => {
+        statusEl.textContent = "Menarik data dari Google Sheets...";
         try {
-          cloudPullBtn.disabled = true;
-          if (cloudStatusText) cloudStatusText.textContent = "Memuat data terbaru dari Cloud...";
           const res = await fetch(CLOUD_URL);
           const json = await res.json();
           if (json.status === "ok" && json.data) {
-            if (Array.isArray(json.data.transactions)) {
-              transactions = json.data.transactions;
+            if (Array.isArray(json.data.transactions)) transactions = json.data.transactions;
+            if (Array.isArray(json.data.quickPlayers) && json.data.quickPlayers.length > 0) quickPlayers = json.data.quickPlayers;
+            if (json.data.modalAwalKok !== undefined && !isNaN(Number(json.data.modalAwalKok))) {
+              modalAwalKok = Number(json.data.modalAwalKok);
             }
-            if (Array.isArray(json.data.quickPlayers) && json.data.quickPlayers.length > 0) {
-              quickPlayers = json.data.quickPlayers;
-            }
-            normalizeLegacyModalKok();
             saveData();
             renderReport();
-            const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-            if (cloudStatusText) cloudStatusText.textContent = `Otomatis update dari Cloud pukul ${now} WIB.`;
-          } else {
-            throw new Error(json.message || "Data kosong");
+            statusEl.textContent = "Data terbaru berhasil ditarik ✅";
+            showToast("Data berhasil ditarik dari Cloud!");
+          } else throw new Error();
+        } catch (e) {
+          statusEl.textContent = "Gagal menarik data dari Cloud.";
+          showToast("Gagal menarik data dari Cloud!");
+        }
+      });
+
+      document.getElementById("tagihWaBtn").addEventListener("click", () => {
+        const unpaidMap = {};
+        transactions.forEach((t) => {
+          if (t.type === "in" && Array.isArray(t.players)) {
+            t.players.forEach((p) => {
+              if (!p.paid) {
+                const nm = String(p.name || "Pemain").trim();
+                unpaidMap[nm] = (unpaidMap[nm] || 0) + (Number(p.amount) || 0);
+              }
+            });
           }
-        } catch (err) {
-          if (cloudStatusText) cloudStatusText.textContent = "Menampilkan cache lokal (cek koneksi).";
-        } finally {
-          cloudPullBtn.disabled = false;
-        }
-      }
-
-      cloudPushBtn.addEventListener("click", pushToCloud);
-      cloudPullBtn.addEventListener("click", pullFromCloud);
-
-      // Login / Logout Pengurus
-      const loginModal = document.getElementById("loginModal");
-      const inAdminPin = document.getElementById("inAdminPin");
-      const loginErrorText = document.getElementById("loginErrorText");
-
-      function openLoginModal() {
-        inAdminPin.value = "";
-        loginErrorText.classList.add("hidden");
-        loginModal.classList.remove("hidden");
-        setTimeout(() => inAdminPin.focus(), 80);
-      }
-
-      function closeLoginModal() {
-        loginModal.classList.add("hidden");
-      }
-
-      document.getElementById("authToggleBtn").addEventListener("click", () => {
-        if (isAdmin) {
-          isAdmin = false;
-          updateAuthUI();
-          renderReport();
-          showToast("Kembali ke Mode Lihat Saja");
-        } else {
-          openLoginModal();
-        }
-      });
-      document.getElementById("closeLoginModalBtn").addEventListener("click", closeLoginModal);
-      document.getElementById("cancelLoginModalBtn").addEventListener("click", closeLoginModal);
-
-      document.getElementById("loginForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (inAdminPin.value.trim() === ADMIN_PIN) {
-          isAdmin = true;
-          closeLoginModal();
-          updateAuthUI();
-          renderReport();
-          showToast("Berhasil masuk sebagai Pengurus ✅");
-        } else {
-          loginErrorText.classList.remove("hidden");
-          inAdminPin.value = "";
-          inAdminPin.focus();
-        }
+        });
+        const lines = Object.entries(unpaidMap)
+          .sort((a, b) => b[1] - a[1])
+          .map(([nm, amt]) => `• ${nm}: ${formatRp(amt)}`);
+        if (lines.length === 0) return;
+        const text =
+          `⚠️ *PENGINGAT PEMBAYARAN KOK PB PERMAKA*\n` +
+          `Assalamu'alaikum, mohon bantuan untuk segera melunasi pembayaran kok agar uang putaran pembelian kok tetap berjalan:\n\n` +
+          lines.join("\n") +
+          `\n\nTerima kasih 🙏`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
       });
 
-      // Inisialisasi
+      document.getElementById("shareWaBtn").addEventListener("click", () => {
+        const s = computeSummary(transactions);
+        const text =
+          `🏸 *LAPORAN PB PERMAKA*\n` +
+          `━━━━━━━━━━━━━━\n` +
+          `🔵 *Uang Kok (Berputar):* ${formatRp(s.saldoUangKok)}\n` +
+          `• Modal Awal: ${formatRp(s.modalAwalKok)}\n` +
+          `• + Modal Balik: ${formatRp(s.totalModalKokSold)}\n` +
+          `• − Beli Kok: ${formatRp(s.totalOutModal)}\n` +
+          `• Stok Fisik: ${s.sisaStok} kok\n\n` +
+          `🟢 *Laba Bersih (Terpisah):* ${formatRp(s.labaBersih)}\n` +
+          `• Sisa Pengajian / Ops: ${formatRp(s.sisaPengajian)} / ${formatRp(s.sisaOperasional)}\n\n` +
+          `💰 *Total Uang di Tangan:* *${formatRp(s.totalUangFisik)}*\n` +
+          `⏳ Piutang Pemain: ${formatRp(s.totalPiutang)}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+
       loadData();
-      normalizeLegacyModalKok();
-      updateAuthUI();
-      updatePeriodUI();
-      renderReport();
-      pullFromCloud();
+      updateAdminUI();
     })();
   </script>
 </body>
