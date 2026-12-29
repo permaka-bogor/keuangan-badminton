@@ -217,12 +217,30 @@
     </section>
 
     <!-- RINGKASAN TOTAL UANG FISIK DI TANGAN -->
-    <section class="erp-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900 text-white border-slate-800">
-      <div>
-        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Total Uang Fisik Wajib di Tangan (Kantong 1 + Kantong 2)</p>
-        <p class="text-xs text-slate-300">Rumus: Saldo Uang Kok + Sisa Laba Bersih</p>
+    <section class="erp-card rounded-2xl p-4 sm:p-5 bg-slate-900 text-white border-slate-800 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Saldo Akhir • Total Uang Fisik Wajib di Tangan</p>
+          <p class="text-xs text-slate-300">Rumus: Kantong 1 (Uang Kok) + Kantong 2 (Laba Bersih)</p>
+        </div>
+        <p id="totalUangFisikDisplay" class="text-2xl sm:text-3xl font-extrabold text-amber-300">Rp240.000</p>
       </div>
-      <p id="totalUangFisikDisplay" class="text-2xl font-extrabold text-amber-300">Rp240.000</p>
+
+      <!-- RINCIAN SALDO AKHIR BIAR MUDAH DIPAHAMI -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-700/80 text-xs">
+        <div class="rounded-xl bg-slate-800/80 px-3 py-2">
+          <p class="text-[10px] text-slate-400 font-semibold">1. Saldo Akhir Tunai Sekarang</p>
+          <p id="saldoAkhirNowDisplay" class="font-extrabold text-white mt-0.5">Rp240.000</p>
+        </div>
+        <div class="rounded-xl bg-slate-800/80 px-3 py-2">
+          <p class="text-[10px] text-slate-400 font-semibold">2. + Piutang (Belum Dibayar)</p>
+          <p id="saldoAkhirPiutangDisplay" class="font-extrabold text-amber-300 mt-0.5">+Rp0</p>
+        </div>
+        <div class="rounded-xl bg-emerald-900/50 border border-emerald-500/30 px-3 py-2">
+          <p class="text-[10px] text-emerald-200 font-semibold">3. = Proyeksi Jika Lunas Semua</p>
+          <p id="saldoAkhirProyeksiDisplay" class="font-extrabold text-emerald-300 mt-0.5">Rp240.000</p>
+        </div>
+      </div>
     </section>
 
     <!-- KARTU BESAR PIUTANG (HUTANG PEMAIN) -->
@@ -236,6 +254,10 @@
         <button id="tagihWaBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0">
           💬 Kirim Pengingat WA
         </button>
+      </div>
+      <div id="talanganAlertBox" class="hidden rounded-xl bg-white border border-amber-300 p-3 text-xs text-amber-950 space-y-1">
+        <p class="font-extrabold text-amber-800">🚨 Info Belanja Kok Saat Uang Kok Kurang:</p>
+        <p id="talanganAlertText" class="leading-relaxed"></p>
       </div>
       <div id="piutangPlayerList" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-rose-200"></div>
     </section>
@@ -561,61 +583,93 @@
           .filter((t) => !q || (t.desc || "").toLowerCase().includes(q) || (t.players || []).some((p) => (p.name || "").toLowerCase().includes(q)))
           .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0));
 
-        document.getElementById("txCountLabel").textContent = `${list.length} transaksi`;
+        const txCountEl = document.getElementById("txCountLabel");
+        if (txCountEl) txCountEl.textContent = `${list.length} transaksi`;
+
         const s = computeSummary(list);
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt("saldoUangKokDisplay", formatRp(s.saldoUangKok));
+        setTxt("stokKokBadge", `${s.sisaStok} kok`);
+        setTxt("stokDetailDisplay", `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai} • Sisa ${s.sisaStok}`);
+        setTxt("modalAwalDisplay", formatRp(s.modalAwalKok));
+        setTxt("modalBalikDisplay", `+${formatRp(s.totalModalKokSold)}`);
+        setTxt("totalBeliKokDisplay", `−${formatRp(s.totalOutModal)}`);
+        setTxt("modalPiutangDisplay", formatRp(s.totalModalKokPiutang));
+        setTxt("labaBersihDisplay", formatRp(s.labaBersih));
+        setTxt("totalPiutangBadge", formatRp(s.totalPiutang));
+        setTxt("labaKotorDisplay", formatRp(s.labaKotor));
+        setTxt("outPengajianDisplay", `−${formatRp(s.totalOutPengajian)}`);
+        setTxt("outOpsDisplay", `−${formatRp(s.totalOutOperasional)}`);
+        setTxt("sisaSplitDisplay", `${formatRp(s.sisaPengajian)} / ${formatRp(s.sisaOperasional)}`);
+        setTxt("totalUangFisikDisplay", formatRp(s.totalUangFisik));
+        setTxt("saldoAkhirNowDisplay", formatRp(s.totalUangFisik));
+        setTxt("saldoAkhirPiutangDisplay", `+${formatRp(s.totalPiutang)}`);
+        setTxt("saldoAkhirProyeksiDisplay", formatRp(s.totalUangFisik + s.totalPiutang));
 
-        document.getElementById("saldoUangKokDisplay").textContent = formatRp(s.saldoUangKok);
-        document.getElementById("stokKokBadge").textContent = `${s.sisaStok} kok`;
-        const stokDetailEl = document.getElementById("stokDetailDisplay");
-        if (stokDetailEl) {
-          stokDetailEl.textContent = `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai} • Sisa ${s.sisaStok}`;
-        }
-        document.getElementById("modalAwalDisplay").textContent = formatRp(s.modalAwalKok);
-        document.getElementById("modalBalikDisplay").textContent = "+" + formatRp(s.totalModalKokSold);
-        document.getElementById("totalBeliKokDisplay").textContent = "−" + formatRp(s.totalOutModal);
-        document.getElementById("modalPiutangDisplay").textContent = formatRp(s.totalModalKokPiutang);
-
-        document.getElementById("labaBersihDisplay").textContent = formatRp(s.labaBersih);
-        document.getElementById("totalPiutangBadge").textContent = formatRp(s.totalPiutang);
-        document.getElementById("labaKotorDisplay").textContent = formatRp(s.labaKotor);
-        document.getElementById("outPengajianDisplay").textContent = "−" + formatRp(s.totalOutPengajian);
-        document.getElementById("outOpsDisplay").textContent = "−" + formatRp(s.totalOutOperasional);
-        document.getElementById("sisaSplitDisplay").textContent = `${formatRp(s.sisaPengajian)} / ${formatRp(s.sisaOperasional)}`;
-        document.getElementById("totalUangFisikDisplay").textContent = formatRp(s.totalUangFisik);
-
-        // Update Kartu Besar Piutang + Daftar Nama
+        // Update Kartu Besar Piutang + Daftar Nama + Cek Lewat 1 Hari
         const bigPiutangEl = document.getElementById("bigPiutangDisplay");
         const bigPiutangSubEl = document.getElementById("bigPiutangSub");
         const piutangListEl = document.getElementById("piutangPlayerList");
         const tagihBtn = document.getElementById("tagihWaBtn");
+        const talanganBox = document.getElementById("talanganAlertBox");
+        const talanganText = document.getElementById("talanganAlertText");
         const unpaidMap = {};
+        const todayMs = new Date(getTodayISO() + "T00:00:00").getTime();
+        let overdueCount = 0;
+
         transactions.forEach((t) => {
           if (t.type === "in" && Array.isArray(t.players)) {
+            const txMs = t.date ? new Date(t.date + "T00:00:00").getTime() : todayMs;
+            const ageDays = Math.max(0, Math.floor((todayMs - txMs) / (1000 * 60 * 60 * 24)));
             t.players.forEach((p) => {
               if (!p.paid) {
                 const nm = String(p.name || "Pemain").trim();
-                unpaidMap[nm] = (unpaidMap[nm] || 0) + (Number(p.amount) || 0);
+                if (!unpaidMap[nm]) unpaidMap[nm] = { amt: 0, maxDays: 0 };
+                unpaidMap[nm].amt += Number(p.amount) || 0;
+                if (ageDays > unpaidMap[nm].maxDays) unpaidMap[nm].maxDays = ageDays;
               }
             });
           }
         });
-        const unpaidEntries = Object.entries(unpaidMap).sort((a, b) => b[1] - a[1]);
+        const unpaidEntries = Object.entries(unpaidMap).sort((a, b) => b[1].maxDays - a[1].maxDays || b[1].amt - a[1].amt);
+        overdueCount = unpaidEntries.filter(([, info]) => info.maxDays >= 1).length;
+
         if (bigPiutangEl) bigPiutangEl.textContent = formatRp(s.totalPiutang);
         if (unpaidEntries.length === 0) {
           if (bigPiutangSubEl) bigPiutangSubEl.textContent = "Tidak ada hutang kok 🎉 Semua sudah lunas.";
           if (piutangListEl) piutangListEl.classList.add("hidden");
           if (tagihBtn) tagihBtn.classList.add("hidden");
+          if (talanganBox) talanganBox.classList.add("hidden");
         } else {
-          if (bigPiutangSubEl) bigPiutangSubEl.textContent = `Ada ${unpaidEntries.length} pemain belum bayar. Mohon segera dilunasi agar uang kok tetap berputar.`;
+          if (bigPiutangSubEl) {
+            bigPiutangSubEl.textContent = overdueCount > 0
+              ? `Ada ${unpaidEntries.length} pemain belum bayar (${overdueCount} lewat 1 hari ⚠️). Mohon segera dilunasi!`
+              : `Ada ${unpaidEntries.length} pemain belum bayar. Mohon segera dilunasi agar uang kok tetap berputar.`;
+          }
           if (tagihBtn) tagihBtn.classList.remove("hidden");
+          if (talanganBox && talanganText) {
+            if (s.saldoUangKok < 120000) {
+              const kurang = 120000 - s.saldoUangKok;
+              talanganBox.classList.remove("hidden");
+              talanganText.innerHTML = `Saldo Uang Kok saat ini <strong>${formatRp(s.saldoUangKok)}</strong> (kurang <strong>${formatRp(kurang)}</strong> untuk beli 1 slop @Rp120.000). Jika harus beli kok sekarang, <strong>pinjam sementara (talangan) dari Kantong 2 (Laba Bersih)</strong> atau pengurus — begitu piutang cair, langsung kembalikan ke Kantong 2.`;
+            } else {
+              talanganBox.classList.add("hidden");
+            }
+          }
           if (piutangListEl) {
             piutangListEl.classList.remove("hidden");
-            piutangListEl.innerHTML = unpaidEntries.map(([nm, amt]) => `
-              <div class="flex items-center justify-between bg-white border border-rose-200 rounded-xl px-3 py-2 text-xs">
-                <span class="font-bold text-slate-900">⏳ ${nm}</span>
-                <span class="font-extrabold text-rose-700">${formatRp(amt)}</span>
-              </div>
-            `).join("");
+            piutangListEl.innerHTML = unpaidEntries.map(([nm, info]) => {
+              const isOverdue = info.maxDays >= 1;
+              const badge = isOverdue
+                ? `<span class="ml-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">Lewat ${info.maxDays} hari</span>`
+                : `<span class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Hari ini</span>`;
+              return `
+                <div class="flex items-center justify-between bg-white border ${isOverdue ? "border-rose-400" : "border-rose-200"} rounded-xl px-3 py-2 text-xs">
+                  <span class="font-bold text-slate-900">⏳ ${nm}${badge}</span>
+                  <span class="font-extrabold text-rose-700">${formatRp(info.amt)}</span>
+                </div>
+              `;
+            }).join("");
           }
         }
 
