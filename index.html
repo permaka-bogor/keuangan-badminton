@@ -135,151 +135,112 @@
     <p id="cloudStatusText" class="text-[11px] text-slate-500 px-1">Mode Lihat Saja (Warga/Anggota). Klik <strong>Login Pengurus</strong> untuk mencatat atau mengubah data.</p>
 
     <!-- PENGINGAT PEMBAYARAN KOK (JANGAN DI HUTANG) -->
-    <section class="erp-card rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-300 flex items-start sm:items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0">⚠️</div>
-      <div class="text-xs sm:text-sm text-amber-950 leading-snug">
+    <section class="erp-card rounded-2xl p-3.5 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-300 flex items-start sm:items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0">⚠️</div>
+      <div class="text-xs text-amber-950 leading-snug">
         <p class="font-extrabold">Pengingat: Mohon Langsung Bayar Kok Setelah Main (Jangan di-Hutang)</p>
-        <p class="text-[11px] sm:text-xs text-amber-800 mt-0.5">Uang kok adalah <strong>modal berputar</strong>. Jika banyak yang masih hutang, dana untuk membeli slop kok baru akan macet.</p>
+        <p class="text-[11px] text-amber-800 mt-0.5">Uang kok adalah <strong>modal berputar</strong>. Klik salah satu kartu di bawah untuk melihat rincian lengkap.</p>
       </div>
     </section>
 
-    <!-- 2 KANTONG KEUANGAN TERPISAH -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- KANTONG 1: UANG PUTARAN MODAL KOK -->
-      <div class="erp-card rounded-2xl p-4 sm:p-5 border-blue-300 space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Kantong 1 • Uang Kok (Berputar)</p>
-            <h2 id="saldoUangKokDisplay" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-0.5">Rp240.000</h2>
-            <p class="text-[11px] text-slate-500 mt-0.5">Uang tunai khusus untuk belanja ulang kok</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">
-            Stok: <strong id="stokKokBadge">0 kok</strong>
-          </span>
+    <!-- GRID 6 KARTU RINGKAS (PERSIS TAMPILAN MOBILE RAPI) -->
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <!-- 1. TOTAL PEMASUKAN -->
+      <button id="cardPemasukan" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-emerald-200 hover:border-emerald-400 transition">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Total Pemasukan</p>
+          <p id="cardInPaidDisplay" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Rp0</p>
         </div>
+        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200 w-fit">🔎 Lihat Rincian →</span>
+      </button>
 
-        <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 space-y-1.5 text-xs">
-          <div class="flex justify-between">
-        <div id="expenseCategoryWrap" class="hidden space-y-2.5">
-          <div>
-            <label for="txExpenseCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Pengeluaran</label>
-            <select id="txExpenseCategory" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold">
-              <option value="Modal Kok">🏸 Pembelian Kok (− Uang Kok)</option>
-              <option value="Pengajian">🕌 Pengajian (− Jatah Laba 50%)</option>
-              <option value="Operasional">⚙️ Operasional (− Jatah Laba 50%)</option>
-            </select>
-          </div>
-          <!-- Info Pembatasan & Opsi Talangan Operasional -->
-          <div id="beliKokControlBox" class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2 text-xs text-amber-950">
-            <p class="font-bold">📦 Standar 1 slop = 10 pcs • Rp120.000 <span class="font-normal text-amber-800">(bisa diubah)</span></p>
-            <p id="beliKokSaldoHint" class="text-[11px] text-amber-900"></p>
-            <label class="flex items-start gap-2 cursor-pointer pt-1 border-t border-amber-200/80">
-              <input id="allowTalanganOps" type="checkbox" class="mt-0.5 rounded border-amber-400 text-emerald-700 focus:ring-emerald-600" />
-              <span class="text-[11px] font-semibold">Izinkan tambahan modal sementara dari <strong>Uang Operasional (Talangan)</strong> jika Uang Kok kurang</span>
-            </label>
-            <p id="beliKokErrorMsg" class="hidden text-[11px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5"></p>
-          </div>
+      <!-- 2. TOTAL PIUTANG -->
+      <button id="cardPiutang" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-amber-200 hover:border-amber-400 transition">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Total Piutang</p>
+          <p id="cardPiutangDisplay" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1">Rp0</p>
         </div>
-      </div>
+        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200 w-fit">🔎 Siapa Belum Bayar →</span>
+      </button>
 
-      <!-- KANTONG 2: UANG LABA BERSIH -->
-      <div class="erp-card rounded-2xl p-4 sm:p-5 border-emerald-300 space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Kantong 2 • Uang Laba Bersih</p>
-            <h2 id="labaBersihDisplay" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-0.5">Rp0</h2>
-            <p class="text-[11px] text-slate-500 mt-0.5">Terpisah dari modal kok • Aman dibagi 50/50</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
-            Piutang: <strong id="totalPiutangBadge">Rp0</strong>
-          </span>
+      <!-- 3. TOTAL PENGELUARAN -->
+      <button id="cardPengeluaran" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-rose-200 hover:border-rose-400 transition">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Total Pengeluaran</p>
+          <p id="cardOutDisplay" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1">Rp0</p>
         </div>
+        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200 w-fit">🔎 Lihat Rincian →</span>
+      </button>
 
-        <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 space-y-1.5 text-xs">
-          <div class="flex justify-between">
-            <span class="text-slate-600">Laba Kotor (lunas − modal kok)</span>
-            <span id="labaKotorDisplay" class="font-bold text-emerald-700">Rp0</span>
-          </div>
-          <button id="btnDetailPengajian" type="button" class="w-full flex justify-between items-center rounded-lg px-1.5 py-1 -mx-1.5 hover:bg-emerald-100/80 transition cursor-pointer text-left">
-            <span class="text-slate-700 underline decoration-dotted underline-offset-2">− Pengeluaran Pengajian (jatah 50%) 🔎</span>
-            <span id="outPengajianDisplay" class="font-bold text-rose-600">−Rp0</span>
-          </button>
-          <button id="btnDetailOps" type="button" class="w-full flex justify-between items-center rounded-lg px-1.5 py-1 -mx-1.5 hover:bg-emerald-100/80 transition cursor-pointer text-left">
-            <span class="text-slate-700 underline decoration-dotted underline-offset-2">− Pengeluaran Operasional (jatah 50%) 🔎</span>
-            <span id="outOpsDisplay" class="font-bold text-rose-600">−Rp0</span>
-          </button>
-          <div class="border-t border-emerald-200/80 pt-1.5 flex justify-between text-[11px]">
-            <span class="text-slate-600">Sisa Jatah Pengajian / Operasional</span>
-            <span id="sisaSplitDisplay" class="font-bold text-emerald-800">Rp0 / Rp0</span>
-          </div>
+      <!-- 4. LABA / UNTUNG BERSIH -->
+      <button id="cardLaba" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-emerald-400 ring-1 ring-emerald-200 hover:border-emerald-500 transition">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Laba / Untung Bersih</p>
+          <p id="cardLabaDisplay" class="text-lg sm:text-xl font-extrabold text-emerald-800 mt-1">Rp0</p>
         </div>
-      </div>
+        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-bold border border-emerald-300 w-fit">🔎 Pembagian 50/50 →</span>
+      </button>
+
+      <!-- 5. SALDO AKHIR -->
+      <button id="cardSaldo" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-blue-300 hover:border-blue-500 transition">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Saldo Akhir</p>
+          <p id="cardSaldoDisplay" class="text-lg sm:text-xl font-extrabold text-blue-800 mt-1">Rp0</p>
+        </div>
+        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200 w-fit">🔎 Hitungan Saldo →</span>
+      </button>
+
+      <!-- 6. SISA STOK KOK -->
+      <button id="cardStok" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-purple-300 hover:border-purple-500 transition">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700">Sisa Stok Kok</p>
+          <p id="cardStokDisplay" class="text-lg sm:text-xl font-extrabold text-purple-700 mt-1">0 kok</p>
+          <p id="cardStokSub" class="text-[10px] text-slate-500 mt-0.5">Masuk 0 • Pakai 0</p>
+        </div>
+        <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-[10px] font-bold border border-purple-200 w-fit">🔎 Lihat Stok →</span>
+      </button>
     </section>
 
-    <!-- RINGKASAN TOTAL UANG FISIK DI TANGAN -->
-    <section class="erp-card rounded-2xl p-4 sm:p-5 bg-slate-900 text-white border-slate-800 space-y-3">
+    <!-- KARTU PIUTANG RINGKAS (MUNCUL HANYA JIKA ADA HUTANG) -->
+    <section id="piutangBigCard" class="hidden erp-card rounded-2xl p-4 border-rose-300 bg-rose-50/70 space-y-2.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Saldo Akhir • Total Uang Fisik Wajib di Tangan</p>
-          <p class="text-xs text-slate-300">Rumus: Kantong 1 (Uang Kok) + Kantong 2 (Laba Bersih)</p>
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Total Piutang / Belum Dibayar: <span id="bigPiutangDisplay">Rp0</span></p>
+          <p id="bigPiutangSub" class="text-[11px] text-rose-800"></p>
         </div>
-        <p id="totalUangFisikDisplay" class="text-2xl sm:text-3xl font-extrabold text-amber-300">Rp240.000</p>
+        <button id="tagihWaBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0">💬 Kirim Pengingat WA</button>
       </div>
-
-      <!-- RINCIAN SALDO AKHIR BIAR MUDAH DIPAHAMI -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-700/80 text-xs">
-        <div class="rounded-xl bg-slate-800/80 px-3 py-2">
-          <p class="text-[10px] text-slate-400 font-semibold">1. Saldo Akhir Tunai Sekarang</p>
-          <p id="saldoAkhirNowDisplay" class="font-extrabold text-white mt-0.5">Rp240.000</p>
-        </div>
-        <div class="rounded-xl bg-slate-800/80 px-3 py-2">
-          <p class="text-[10px] text-slate-400 font-semibold">2. + Piutang (Belum Dibayar)</p>
-          <p id="saldoAkhirPiutangDisplay" class="font-extrabold text-amber-300 mt-0.5">+Rp0</p>
-        </div>
-        <div class="rounded-xl bg-emerald-900/50 border border-emerald-500/30 px-3 py-2">
-          <p class="text-[10px] text-emerald-200 font-semibold">3. = Proyeksi Jika Lunas Semua</p>
-          <p id="saldoAkhirProyeksiDisplay" class="font-extrabold text-emerald-300 mt-0.5">Rp240.000</p>
-        </div>
+      <div id="talanganAlertBox" class="hidden rounded-xl bg-white border border-amber-300 p-2.5 text-[11px] text-amber-950">
+        <p id="talanganAlertText"></p>
       </div>
+      <div id="piutangPlayerList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
     </section>
 
-    <!-- KARTU BESAR PIUTANG (HUTANG PEMAIN) -->
-    <section id="piutangBigCard" class="erp-card rounded-2xl p-4 sm:p-5 border-rose-300 bg-rose-50/70 space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Total Piutang / Belum Dibayar Pemain</p>
-          <h2 id="bigPiutangDisplay" class="text-3xl sm:text-4xl font-extrabold text-rose-700 mt-0.5">Rp0</h2>
-          <p id="bigPiutangSub" class="text-xs text-rose-800 mt-0.5">Tidak ada hutang kok 🎉 Semua sudah lunas.</p>
-        </div>
-        <button id="tagihWaBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0">
-          💬 Kirim Pengingat WA
-        </button>
-      </div>
-      <div id="talanganAlertBox" class="hidden rounded-xl bg-white border border-amber-300 p-3 text-xs text-amber-950 space-y-1">
-        <p class="font-extrabold text-amber-800">🚨 Info Belanja Kok Saat Uang Kok Kurang:</p>
-        <p id="talanganAlertText" class="leading-relaxed"></p>
-      </div>
-      <div id="piutangPlayerList" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-rose-200"></div>
-    </section>
-
-    <!-- PENJELASAN TRANSPARANSI UNTUK ANGGOTA / WARGA -->
-    <section class="erp-card rounded-2xl p-4 border-amber-200 bg-amber-50/70 space-y-1.5 text-xs text-slate-700">
-      <p class="font-extrabold text-amber-900">💡 Catatan Transparansi (Cara Baca Angka Putaran Kok)</p>
-      <p>
-        • <strong>Modal Awal</strong> cukup <strong>Rp240.000</strong> (2 slop). Angka <em>Total Pembelian Kok</em> yang besar adalah <strong>akumulasi uang berputar</strong> (beli kok → terjual → uang balik → beli kok lagi).
-      </p>
-      <p>
-        • <strong>Uang Laba Bersih</strong> terpisah dari uang kok. Jika <em>Laba Bersih</em> lebih besar dari uang tunai, selisihnya sedang berwujud <strong>sisa stok kok fisik</strong> dan <strong>piutang pemain</strong>.
-      </p>
-    </section>
-
-    <!-- TABEL TRANSAKSI -->
+    <!-- TABEL TRANSAKSI + FILTER KATEGORI -->
     <section class="erp-card rounded-2xl p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <input id="searchInput" type="text" placeholder="🔍 Cari keterangan atau nama pemain..." class="input-field w-full sm:max-w-sm rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
         <p id="txCountLabel" class="text-xs font-semibold text-slate-500">0 transaksi</p>
       </div>
 
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-filter="all" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white">Semua</button>
+        <button type="button" data-filter="in" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">💰 Pemasukan</button>
+        <button type="button" data-filter="Modal Kok" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">🏸 Modal Kok</button>
+        <button type="button" data-filter="Pengajian" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">🕌 Pengajian</button>
+        <button type="button" data-filter="Operasional" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">⚙️ Operasional</button>
+      </div>
+    </section>
+
+    <!-- SARAN SINGKAT: BAYAR HUTANG & MODAL 2 SLOP -->
+    <section class="erp-card rounded-2xl p-4 border-emerald-200 bg-emerald-50/70 space-y-1 text-xs text-emerald-950">
+      <p class="font-extrabold text-emerald-900">💡 Saran Pembukuan Kok</p>
+      <p>• <strong>Pembelian / Modal Awal Kok: 2 slop (24 kok = Rp240.000)</strong>. Uang berputar otomatis setiap ada pembelian &amp; penjualan kok.</p>
+      <p>• <strong>Mohon hutang kok segera dibayar</strong> agar uang putaran pembelian 2 slop kok berikutnya tidak macet.</p>
+    </section>
+
+    <!-- TABEL TRANSAKSI -->
+    <section class="erp-card rounded-2xl p-4 space-y-3">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
@@ -388,13 +349,35 @@
           </div>
         </div>
 
-        <div id="expenseCategoryWrap" class="hidden">
-          <label for="txExpenseCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Pengeluaran</label>
-          <select id="txExpenseCategory" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold">
-            <option value="Modal Kok">🏸 Pembelian Kok (− Uang Kok)</option>
-            <option value="Pengajian">🕌 Pengajian (− Jatah Laba 50%)</option>
-            <option value="Operasional">⚙️ Operasional (− Jatah Laba 50%)</option>
-          </select>
+        <div id="expenseCategoryWrap" class="hidden space-y-2">
+          <div>
+            <label for="txExpenseCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Pengeluaran</label>
+            <select id="txExpenseCategory" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold">
+              <option value="Modal Kok">🏸 Pembelian Kok (− Uang Kok)</option>
+              <option value="Pengajian">🕌 Pengajian (− Jatah Laba 50%)</option>
+              <option value="Operasional">⚙️ Operasional (− Jatah Laba 50%)</option>
+            </select>
+          </div>
+          <div id="beliKokControlBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs space-y-1.5">
+            <p class="font-bold text-amber-900">Standar pembelian: maks. 2 slop = 24 kok (Rp240.000).</p>
+            <p id="beliKokSaldoHint" class="text-[11px] text-amber-800"></p>
+            <div id="over24OptionsBox" class="hidden pt-1.5 border-t border-amber-200/80 space-y-1.5">
+              <p class="text-[11px] font-bold text-rose-700">⚠️ Jumlah melebihi 24 kok! Pilih sumber dana tambahan:</p>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="over24Source" value="operasional" class="accent-amber-600" />
+                <span class="text-[11px] font-semibold text-slate-800">Ambil dari Uang Operasional</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="over24Source" value="pengurus" class="accent-amber-600" />
+                <span class="text-[11px] font-semibold text-slate-800">Pakai Dana Talang Pengurus</span>
+              </label>
+            </div>
+            <label id="allowTalanganOpsWrap" class="flex items-start gap-2 cursor-pointer pt-1">
+              <input id="allowTalanganOps" type="checkbox" class="mt-0.5 rounded border-amber-400" />
+              <span class="text-[11px] font-semibold text-slate-800">Izinkan tambahan modal sementara dari Uang Operasional (Talangan)</span>
+            </label>
+            <p id="beliKokErrorMsg" class="hidden text-[11px] font-bold text-rose-600"></p>
+          </div>
         </div>
 
         <div id="splitPlayersWrap" class="pt-2 border-t border-dashed border-slate-200 space-y-2">
@@ -453,6 +436,7 @@
       ];
       let modalPaidMap = {};
       let currentTxType = "in";
+      let currentFilter = "all";
       let toastTimer = null;
 
       function formatRp(n) {
@@ -706,7 +690,15 @@
       function renderReport() {
         const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
         const list = transactions
-          .filter((t) => !q || (t.desc || "").toLowerCase().includes(q) || (t.players || []).some((p) => (p.name || "").toLowerCase().includes(q)))
+          .filter((t) => {
+            if (currentFilter === "in" && t.type !== "in") return false;
+            if (["Modal Kok", "Pengajian", "Operasional"].includes(currentFilter)) {
+              if (t.type !== "out") return false;
+              const cat = t.category === "Pengajian" ? "Pengajian" : (t.category === "Modal Kok" ? "Modal Kok" : "Operasional");
+              if (cat !== currentFilter) return false;
+            }
+            return !q || (t.desc || "").toLowerCase().includes(q) || (t.players || []).some((p) => (p.name || "").toLowerCase().includes(q));
+          })
           .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0));
 
         const txCountEl = document.getElementById("txCountLabel");
@@ -714,25 +706,17 @@
 
         const s = computeSummary(list);
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        setTxt("saldoUangKokDisplay", formatRp(s.saldoUangKok));
-        setTxt("stokKokBadge", `${s.sisaStok} kok`);
-        setTxt("stokDetailDisplay", `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai} • Sisa ${s.sisaStok}`);
-        setTxt("modalAwalDisplay", formatRp(s.modalAwalKok));
-        setTxt("modalBalikDisplay", `+${formatRp(s.totalModalKokSold)}`);
-        setTxt("totalBeliKokDisplay", `−${formatRp(s.totalOutModal)}`);
-        setTxt("modalPiutangDisplay", formatRp(s.totalModalKokPiutang));
-        setTxt("labaBersihDisplay", formatRp(s.labaBersih));
-        setTxt("totalPiutangBadge", formatRp(s.totalPiutang));
-        setTxt("labaKotorDisplay", formatRp(s.labaKotor));
-        setTxt("outPengajianDisplay", `−${formatRp(s.totalOutPengajian)}`);
-        setTxt("outOpsDisplay", `−${formatRp(s.totalOutOperasional)}`);
-        setTxt("sisaSplitDisplay", `${formatRp(s.sisaPengajian)} / ${formatRp(s.sisaOperasional)}`);
-        setTxt("totalUangFisikDisplay", formatRp(s.totalUangFisik));
-        setTxt("saldoAkhirNowDisplay", formatRp(s.totalUangFisik));
-        setTxt("saldoAkhirPiutangDisplay", `+${formatRp(s.totalPiutang)}`);
-        setTxt("saldoAkhirProyeksiDisplay", formatRp(s.totalUangFisik + s.totalPiutang));
+        const totalOut = s.totalOutModal + s.totalOutPengajian + s.totalOutOperasional;
+        setTxt("cardInPaidDisplay", formatRp(s.totalInPaid));
+        setTxt("cardPiutangDisplay", formatRp(s.totalPiutang));
+        setTxt("cardOutDisplay", formatRp(totalOut));
+        setTxt("cardLabaDisplay", formatRp(s.labaBersih));
+        setTxt("cardSaldoDisplay", formatRp(s.totalUangFisik));
+        setTxt("cardStokDisplay", `${s.sisaStok} kok`);
+        setTxt("cardStokSub", `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai}`);
+        setTxt("bigPiutangDisplay", formatRp(s.totalPiutang));
 
-        // Update Kartu Besar Piutang + Daftar Nama + Cek Lewat 1 Hari
+        const piutangBigCard = document.getElementById("piutangBigCard");
         const bigPiutangEl = document.getElementById("bigPiutangDisplay");
         const bigPiutangSubEl = document.getElementById("bigPiutangSub");
         const piutangListEl = document.getElementById("piutangPlayerList");
@@ -762,22 +746,20 @@
 
         if (bigPiutangEl) bigPiutangEl.textContent = formatRp(s.totalPiutang);
         if (unpaidEntries.length === 0) {
-          if (bigPiutangSubEl) bigPiutangSubEl.textContent = "Tidak ada hutang kok 🎉 Semua sudah lunas.";
-          if (piutangListEl) piutangListEl.classList.add("hidden");
-          if (tagihBtn) tagihBtn.classList.add("hidden");
-          if (talanganBox) talanganBox.classList.add("hidden");
+          if (piutangBigCard) piutangBigCard.classList.add("hidden");
         } else {
+          if (piutangBigCard) piutangBigCard.classList.remove("hidden");
           if (bigPiutangSubEl) {
             bigPiutangSubEl.textContent = overdueCount > 0
-              ? `Ada ${unpaidEntries.length} pemain belum bayar (${overdueCount} lewat 1 hari ⚠️). Mohon segera dilunasi!`
-              : `Ada ${unpaidEntries.length} pemain belum bayar. Mohon segera dilunasi agar uang kok tetap berputar.`;
+              ? `Ada ${unpaidEntries.length} pemain belum bayar (${overdueCount} lewat 1 hari ⚠️).`
+              : `Ada ${unpaidEntries.length} pemain belum bayar.`;
           }
           if (tagihBtn) tagihBtn.classList.remove("hidden");
           if (talanganBox && talanganText) {
-            if (s.saldoUangKok < 120000) {
-              const kurang = 120000 - s.saldoUangKok;
+            if (s.saldoUangKok < 240000) {
+              const kurang = 240000 - s.saldoUangKok;
               talanganBox.classList.remove("hidden");
-              talanganText.innerHTML = `Saldo Uang Kok saat ini <strong>${formatRp(s.saldoUangKok)}</strong> (kurang <strong>${formatRp(kurang)}</strong> untuk beli 1 slop @Rp120.000). Jika harus beli kok sekarang, <strong>pinjam sementara (talangan) dari Kantong 2 (Laba Bersih)</strong> atau pengurus — begitu piutang cair, langsung kembalikan ke Kantong 2.`;
+              talanganText.innerHTML = `Saldo Uang Kok saat ini <strong>${formatRp(s.saldoUangKok)}</strong> (kurang <strong>${formatRp(kurang)}</strong> untuk beli 2 slop = 24 kok @Rp240.000). Jika harus beli kok sekarang, <strong>pinjam sementara (talangan) dari Kantong 2 (Laba Bersih)</strong> atau pengurus — begitu piutang cair, langsung kembalikan ke Kantong 2.`;
             } else {
               talanganBox.classList.add("hidden");
             }
@@ -877,6 +859,54 @@
       }
 
       document.getElementById("searchInput").addEventListener("input", renderReport);
+
+      document.querySelectorAll(".cat-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter") || "all";
+          document.querySelectorAll(".cat-filter-btn").forEach((b) => {
+            const active = b.getAttribute("data-filter") === currentFilter;
+            b.className = active
+              ? "cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white"
+              : "cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200";
+          });
+          renderReport();
+        });
+      });
+
+      // Klik 6 kartu ringkas untuk melihat rincian
+      document.getElementById("cardPemasukan")?.addEventListener("click", () => {
+        currentFilter = "in";
+        document.querySelector('[data-filter="in"]')?.click();
+        document.getElementById("txTableBody")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      document.getElementById("cardPiutang")?.addEventListener("click", () => {
+        const el = document.getElementById("piutangBigCard");
+        if (el && !el.classList.contains("hidden")) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        else showToast("Semua pemain sudah lunas 🎉");
+      });
+      document.getElementById("cardPengeluaran")?.addEventListener("click", () => openExpenseDetailModal("Operasional"));
+      document.getElementById("cardLaba")?.addEventListener("click", () => openExpenseDetailModal("Pengajian"));
+      document.getElementById("cardSaldo")?.addEventListener("click", () => {
+        const s = computeSummary(transactions);
+        const modal = document.getElementById("detailModal");
+        document.getElementById("detailModalTitle").textContent = "Hitungan Saldo Akhir";
+        document.getElementById("detailModalSub").textContent = "Uang tunai wajib di tangan = Uang Kok + Laba Bersih.";
+        document.getElementById("detailModalBody").innerHTML = `
+          <div class="space-y-2">
+            <div class="flex justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200"><span>Kantong 1 (Uang Kok)</span><strong>${formatRp(s.saldoUangKok)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span>Kantong 2 (Laba Bersih)</span><strong>${formatRp(s.labaBersih)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200"><span>+ Piutang (Belum Dibayar)</span><strong>+${formatRp(s.totalPiutang)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 text-white"><span>Proyeksi Jika Lunas Semua</span><strong>${formatRp(s.totalUangFisik + s.totalPiutang)}</strong></div>
+          </div>
+        `;
+        document.getElementById("detailModalTotal").textContent = formatRp(s.totalUangFisik);
+        modal.classList.remove("hidden");
+      });
+      document.getElementById("cardStok")?.addEventListener("click", () => {
+        currentFilter = "Modal Kok";
+        document.querySelector('[data-filter="Modal Kok"]')?.click();
+        document.getElementById("txTableBody")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
 
       // Modal Rincian (Pengajian / Operasional / Piutang Pemain)
       const detailModal = document.getElementById("detailModal");
@@ -1001,8 +1031,8 @@
         } else {
           const catEl = document.getElementById("txExpenseCategory");
           if (catEl) catEl.value = "Modal Kok";
-          txQty.value = 10;
-          txUnitPrice.value = 12000;
+          txQty.value = 24;
+          txUnitPrice.value = 10000;
           updateBeliKokControl();
         }
       }
@@ -1013,18 +1043,30 @@
         const hint = document.getElementById("beliKokSaldoHint");
         const err = document.getElementById("beliKokErrorMsg");
         const cb = document.getElementById("allowTalanganOps");
+        const cbWrap = document.getElementById("allowTalanganOpsWrap");
+        const over24Box = document.getElementById("over24OptionsBox");
+        const selectedOver24 = document.querySelector('input[name="over24Source"]:checked')?.value || "";
         if (!catEl || !box) return;
         const isBeliKok = currentTxType === "out" && catEl.value === "Modal Kok";
         box.classList.toggle("hidden", !isBeliKok);
         if (!isBeliKok) return;
 
         const s = computeSummary(transactions);
-        const total = (Number(txQty.value) || 0) * (Number(txUnitPrice.value) || 0);
+        const qty = Number(txQty.value) || 0;
+        const total = qty * (Number(txUnitPrice.value) || 0);
+        const isOver24 = qty > 24;
+
+        if (over24Box) over24Box.classList.toggle("hidden", !isOver24);
+        if (cbWrap) cbWrap.classList.toggle("hidden", isOver24);
+
         if (hint) {
           hint.innerHTML = `Total belanja: <strong>${formatRp(total)}</strong> • Saldo Uang Kok: <strong>${formatRp(s.saldoUangKok)}</strong>`;
         }
         if (err) {
-          if (total > s.saldoUangKok && !(cb && cb.checked)) {
+          if (isOver24 && !selectedOver24) {
+            err.textContent = "Dibatasi: Pembelian melebihi 24 kok. Pilih sumber dana (Uang Operasional / Dana Talang Pengurus) di atas.";
+            err.classList.remove("hidden");
+          } else if (!isOver24 && total > s.saldoUangKok && !(cb && cb.checked)) {
             err.textContent = `Dibatasi: Uang Kok kurang ${formatRp(total - s.saldoUangKok)}. Centang izin talangan Uang Operasional di atas untuk melanjutkan.`;
             err.classList.remove("hidden");
           } else {
@@ -1035,26 +1077,20 @@
 
       document.getElementById("txExpenseCategory")?.addEventListener("change", (e) => {
         if (e.target.value === "Modal Kok") {
-          txQty.value = 10;
-          txUnitPrice.value = 12000;
+          txQty.value = 24;
+          txUnitPrice.value = 10000;
         }
         updateBeliKokControl();
       });
       document.getElementById("allowTalanganOps")?.addEventListener("change", updateBeliKokControl);
-
-      document.getElementById("typeInBtn").addEventListener("click", () => setTxType("in"));
-      document.getElementById("typeOutBtn").addEventListener("click", () => setTxType("out"));
-      [txQty, txUnitPrice].forEach((el) => el.addEventListener("input", () => {
-        renderPlayerUI();
-        updateBeliKokControl();
-      }));
-
+      document.querySelectorAll('input[name="over24Source"]').forEach((r) => r.addEventListener("change", updateBeliKokControl));
       document.getElementById("headerAddBtn").addEventListener("click", () => {
         if (!isAdmin) return;
         document.getElementById("txDate").value = getTodayISO();
         document.getElementById("txDesc").value = "";
         const cb = document.getElementById("allowTalanganOps");
         if (cb) cb.checked = false;
+        document.querySelectorAll('input[name="over24Source"]').forEach((r) => { r.checked = false; });
         modalPaidMap = {};
         setTxType("in");
         renderPlayerUI();
@@ -1077,13 +1113,28 @@
         if (currentTxType === "out" && category === "Modal Kok") {
           const s = computeSummary(transactions);
           const allowTalangan = !!document.getElementById("allowTalanganOps")?.checked;
-          if (total > s.saldoUangKok && !allowTalangan) {
-            updateBeliKokControl();
-            showToast("Uang Kok tidak cukup! Centang talangan Operasional.");
-            return;
-          }
-          if (total > s.saldoUangKok && allowTalangan && !desc.toLowerCase().includes("talangan")) {
-            desc = `${desc} (Talangan dari Operasional)`;
+          const selectedOver24 = document.querySelector('input[name="over24Source"]:checked')?.value || "";
+
+          if (qty > 24) {
+            if (!selectedOver24) {
+              updateBeliKokControl();
+              showToast("Pilih sumber dana untuk pembelian > 24 kok!");
+              return;
+            }
+            if (selectedOver24 === "operasional" && !desc.toLowerCase().includes("operasional")) {
+              desc = `${desc} (Dana Uang Operasional - >24 kok)`;
+            } else if (selectedOver24 === "pengurus" && !desc.toLowerCase().includes("pengurus")) {
+              desc = `${desc} (Dana Talang Pengurus - >24 kok)`;
+            }
+          } else {
+            if (total > s.saldoUangKok && !allowTalangan) {
+              updateBeliKokControl();
+              showToast("Uang Kok tidak cukup! Centang talangan Operasional.");
+              return;
+            }
+            if (total > s.saldoUangKok && allowTalangan && !desc.toLowerCase().includes("talangan")) {
+              desc = `${desc} (Talangan dari Operasional)`;
+            }
           }
         }
 
