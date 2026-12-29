@@ -382,7 +382,8 @@
 
         <div id="splitPlayersWrap" class="pt-2 border-t border-dashed border-slate-200 space-y-2">
           <div class="flex gap-2">
-            <input id="quickPlayerInput" type="text" placeholder="+ Tambah nama pemain..." class="input-field flex-1 rounded-xl px-3 py-2 text-xs" />
+            <input id="quickPlayerInput" type="text" list="playerSuggestions" placeholder="+ Ketik atau pilih nama pemain..." autocomplete="off" class="input-field flex-1 rounded-xl px-3 py-2 text-xs" />
+            <datalist id="playerSuggestions"></datalist>
             <button id="quickAddPlayerBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white">+ Tambah</button>
           </div>
           <div id="playerChipsWrap" class="flex flex-wrap gap-1.5"></div>
@@ -996,44 +997,50 @@
         if (added) saveData();
       }
 
-      function renderPlayerUI() {
-        playerChipsWrap.innerHTML = "";
-        quickPlayers.forEach((p, idx) => {
-          const wrap = document.createElement("span");
-          wrap.className = `player-chip ${p.active ? "active" : ""}`;
+      function renderPlayerSuggestions() {
+        const dl = document.getElementById("playerSuggestions");
+        if (!dl) return;
+        const names = [...new Set(quickPlayers.map((p) => String(p.name || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "id"));
+        dl.innerHTML = names.map((nm) => `<option value="${nm.replace(/"/g, "&quot;")}"></option>`).join("");
+      }
 
-          const toggleBtn = document.createElement("button");
-          toggleBtn.type = "button";
-          toggleBtn.className = "inline-flex items-center gap-1";
-          toggleBtn.textContent = `${p.active ? "✓" : "+"} ${p.name}`;
-          toggleBtn.addEventListener("click", () => {
-            quickPlayers[idx].active = !quickPlayers[idx].active;
-            saveData();
-            renderPlayerUI();
-          });
+      function renderPlayerUI() {
+        renderPlayerSuggestions();
+        playerChipsWrap.innerHTML = "";
+        const activeList = quickPlayers.filter((p) => p.active);
+
+        activeList.forEach((p) => {
+          const idx = quickPlayers.findIndex((x) => x.name === p.name);
+          const wrap = document.createElement("span");
+          wrap.className = "player-chip active";
+
+          const label = document.createElement("span");
+          label.textContent = p.name;
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
-          delBtn.className = `ml-1 w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-bold transition ${p.active ? "hover:bg-white/25 text-white" : "hover:bg-rose-100 text-rose-500"}`;
-          delBtn.title = `Hapus ${p.name}`;
+          delBtn.className = "ml-1 w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-bold hover:bg-white/25 text-white transition";
+          delBtn.title = `Hapus ${p.name} dari game ini`;
           delBtn.textContent = "×";
           delBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const removed = quickPlayers[idx].name;
-            delete modalPaidMap[removed];
-            quickPlayers.splice(idx, 1);
+            if (idx >= 0) quickPlayers[idx].active = false;
+            delete modalPaidMap[p.name];
             saveData();
             renderPlayerUI();
-            showToast(`Pemain "${removed}" dihapus`);
           });
 
-          wrap.appendChild(toggleBtn);
+          wrap.appendChild(label);
           wrap.appendChild(delBtn);
           playerChipsWrap.appendChild(wrap);
         });
 
         playerCheckListWrap.innerHTML = "";
         const active = getActiveNames();
+        if (active.length === 0) {
+          playerCheckListWrap.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">Belum ada pemain dipilih. Ketik atau pilih nama di kolom atas lalu klik <strong>+ Tambah</strong>.</p>`;
+          return;
+        }
         const total = (Number(txQty.value) || 1) * (Number(txUnitPrice.value) || 0);
         const perPerson = active.length ? Math.round(total / active.length) : 0;
         active.forEach((name) => {
@@ -1046,6 +1053,13 @@
         });
       }
 
+      document.getElementById("quickPlayerInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          document.getElementById("quickAddPlayerBtn").click();
+        }
+      });
+
       document.getElementById("quickAddPlayerBtn").addEventListener("click", () => {
         const inp = document.getElementById("quickPlayerInput");
         const name = inp.value.trim();
@@ -1053,7 +1067,6 @@
         const found = quickPlayers.find((p) => String(p.name || "").trim().toLowerCase() === name.toLowerCase());
         if (found) {
           found.active = true;
-          showToast(`"${found.name}" sudah ada, langsung dipilih`);
         } else {
           quickPlayers.push({ name, active: true });
         }
@@ -1138,6 +1151,8 @@
         document.querySelectorAll('input[name="over24Source"]').forEach((r) => { r.checked = false; });
         modalPaidMap = {};
         syncPlayersFromTransactions();
+        // Reset pilihan pemain agar saat buka form daftar selalu kosong & rapi
+        quickPlayers.forEach((p) => { p.active = false; });
         setTxType("in");
         renderPlayerUI();
         txModal.classList.remove("hidden");
