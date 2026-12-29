@@ -978,19 +978,58 @@
 
       function getActiveNames() { return quickPlayers.filter((p) => p.active).map((p) => p.name); }
 
+      function syncPlayersFromTransactions() {
+        const existing = new Set(quickPlayers.map((p) => String(p.name || "").trim().toLowerCase()));
+        let added = false;
+        transactions.forEach((t) => {
+          if (t.type === "in" && Array.isArray(t.players)) {
+            t.players.forEach((p) => {
+              const nm = String(p.name || "").trim();
+              if (nm && !existing.has(nm.toLowerCase())) {
+                existing.add(nm.toLowerCase());
+                quickPlayers.push({ name: nm, active: false });
+                added = true;
+              }
+            });
+          }
+        });
+        if (added) saveData();
+      }
+
       function renderPlayerUI() {
         playerChipsWrap.innerHTML = "";
         quickPlayers.forEach((p, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `player-chip ${p.active ? "active" : ""}`;
-          btn.textContent = `${p.active ? "✓" : "+"} ${p.name}`;
-          btn.addEventListener("click", () => {
+          const wrap = document.createElement("span");
+          wrap.className = `player-chip ${p.active ? "active" : ""}`;
+
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "inline-flex items-center gap-1";
+          toggleBtn.textContent = `${p.active ? "✓" : "+"} ${p.name}`;
+          toggleBtn.addEventListener("click", () => {
             quickPlayers[idx].active = !quickPlayers[idx].active;
             saveData();
             renderPlayerUI();
           });
-          playerChipsWrap.appendChild(btn);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = `ml-1 w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-bold transition ${p.active ? "hover:bg-white/25 text-white" : "hover:bg-rose-100 text-rose-500"}`;
+          delBtn.title = `Hapus ${p.name}`;
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const removed = quickPlayers[idx].name;
+            delete modalPaidMap[removed];
+            quickPlayers.splice(idx, 1);
+            saveData();
+            renderPlayerUI();
+            showToast(`Pemain "${removed}" dihapus`);
+          });
+
+          wrap.appendChild(toggleBtn);
+          wrap.appendChild(delBtn);
+          playerChipsWrap.appendChild(wrap);
         });
 
         playerCheckListWrap.innerHTML = "";
@@ -1011,7 +1050,13 @@
         const inp = document.getElementById("quickPlayerInput");
         const name = inp.value.trim();
         if (!name) return;
-        quickPlayers.push({ name, active: true });
+        const found = quickPlayers.find((p) => String(p.name || "").trim().toLowerCase() === name.toLowerCase());
+        if (found) {
+          found.active = true;
+          showToast(`"${found.name}" sudah ada, langsung dipilih`);
+        } else {
+          quickPlayers.push({ name, active: true });
+        }
         inp.value = "";
         saveData();
         renderPlayerUI();
@@ -1092,6 +1137,7 @@
         if (cb) cb.checked = false;
         document.querySelectorAll('input[name="over24Source"]').forEach((r) => { r.checked = false; });
         modalPaidMap = {};
+        syncPlayersFromTransactions();
         setTxType("in");
         renderPlayerUI();
         txModal.classList.remove("hidden");
