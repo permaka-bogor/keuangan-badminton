@@ -460,6 +460,15 @@
         return (val < 0 ? "−Rp" : "Rp") + Math.abs(val).toLocaleString("id-ID");
       }
 
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
       function getTodayISO() {
         const d = new Date();
         const pad = (n) => String(n).padStart(2, "0");
