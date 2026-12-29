@@ -1140,6 +1140,16 @@
         }
         updateBeliKokControl();
       });
+      document.getElementById("typeInBtn")?.addEventListener("click", () => setTxType("in"));
+      document.getElementById("typeOutBtn")?.addEventListener("click", () => setTxType("out"));
+      txQty?.addEventListener("input", () => {
+        if (currentTxType === "out") updateBeliKokControl();
+        else renderPlayerUI();
+      });
+      txUnitPrice?.addEventListener("input", () => {
+        if (currentTxType === "out") updateBeliKokControl();
+        else renderPlayerUI();
+      });
       document.getElementById("allowTalanganOps")?.addEventListener("change", updateBeliKokControl);
       document.querySelectorAll('input[name="over24Source"]').forEach((r) => r.addEventListener("change", updateBeliKokControl));
       document.getElementById("headerAddBtn").addEventListener("click", () => {
