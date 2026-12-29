@@ -795,6 +795,76 @@
             });
           }
         }
+
+        // Render baris tabel transaksi
+        const tbody = document.getElementById("txTableBody");
+        const emptyState = document.getElementById("emptyTxState");
+        if (tbody) {
+          tbody.innerHTML = "";
+          if (list.length === 0) {
+            if (emptyState) emptyState.classList.remove("hidden");
+          } else {
+            if (emptyState) emptyState.classList.add("hidden");
+            list.forEach((t) => {
+              const tr = document.createElement("tr");
+              tr.className = "hover:bg-slate-50/80 transition";
+              const isIn = t.type === "in";
+              const tipeBadge = isIn
+                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Pemasukan</span>`
+                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">${t.category || "Pengeluaran"}</span>`;
+
+              let playersHtml = "";
+              if (isIn && Array.isArray(t.players) && t.players.length > 0) {
+                playersHtml = `<div class="flex flex-wrap gap-1 mt-1">` + t.players.map((p, pIdx) => {
+                  const paid = !!p.paid;
+                  return `<button type="button" data-toggle-tx="${t.id}" data-toggle-idx="${pIdx}" ${isAdmin ? "" : "disabled"} class="toggle-paid-btn px-2 py-0.5 rounded-lg text-[10px] font-bold border ${paid ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-amber-50 border-amber-300 text-amber-800"}">${paid ? "✓" : "⏳"} ${p.name} (${formatRp(p.amount)})</button>`;
+                }).join("") + `</div>`;
+              }
+
+              tr.innerHTML = `
+                <td class="py-2.5 pr-3 whitespace-nowrap text-slate-600 align-top">
+                  <div class="font-semibold">${t.date || "-"}</div>
+                  ${t.time ? `<div class="text-[10px] text-slate-400">${t.time} WIB</div>` : ""}
+                </td>
+                <td class="py-2.5 px-3 align-top">
+                  <div class="font-bold text-slate-900">${t.desc || "-"}</div>
+                  ${playersHtml}
+                </td>
+                <td class="py-2.5 px-3 align-top whitespace-nowrap">${tipeBadge}</td>
+                <td class="py-2.5 px-3 text-right align-top whitespace-nowrap text-slate-600">${t.qty || 1} × ${formatRp(t.unitPrice)}</td>
+                <td class="py-2.5 px-3 text-right align-top whitespace-nowrap font-extrabold ${isIn ? "text-emerald-700" : "text-rose-600"}">${isIn ? "+" : "−"}${formatRp(t.total)}</td>
+                <td class="admin-only ${isAdmin ? "" : "hidden"} py-2.5 pl-3 text-center align-top whitespace-nowrap">
+                  <button type="button" data-del-tx="${t.id}" class="del-tx-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold">Hapus</button>
+                </td>
+              `;
+              tbody.appendChild(tr);
+            });
+
+            if (isAdmin) {
+              tbody.querySelectorAll(".toggle-paid-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const tx = transactions.find((x) => x.id === Number(btn.getAttribute("data-toggle-tx")));
+                  const pIdx = Number(btn.getAttribute("data-toggle-idx"));
+                  if (tx && tx.players && tx.players[pIdx]) {
+                    tx.players[pIdx].paid = !tx.players[pIdx].paid;
+                    saveData();
+                    renderReport();
+                    showToast(tx.players[pIdx].paid ? "Ditandai Lunas ✅" : "Diubah ke Belum Bayar");
+                  }
+                });
+              });
+              tbody.querySelectorAll(".del-tx-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const id = Number(btn.getAttribute("data-del-tx"));
+                  transactions = transactions.filter((x) => x.id !== id);
+                  saveData();
+                  renderReport();
+                  showToast("Transaksi dihapus");
+                });
+              });
+            }
+          }
+        }
       }
 
       document.getElementById("searchInput").addEventListener("input", renderReport);
@@ -1112,6 +1182,8 @@
 
       loadData();
       updateAdminUI();
+      // Otomatis tarik data dari Google Sheets saat halaman dibuka
+      document.getElementById("cloudPullBtn").click();
     })();
   </script>
 </body>
