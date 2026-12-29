@@ -145,7 +145,6 @@
 
     <!-- GRID 6 KARTU RINGKAS (PERSIS TAMPILAN MOBILE RAPI) -->
     <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-      <!-- 1. TOTAL PEMASUKAN -->
       <button id="cardPemasukan" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-emerald-200 hover:border-emerald-400 transition">
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Total Pemasukan</p>
@@ -154,7 +153,6 @@
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200 w-fit">🔎 Lihat Rincian →</span>
       </button>
 
-      <!-- 2. TOTAL PIUTANG -->
       <button id="cardPiutang" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-amber-200 hover:border-amber-400 transition">
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Total Piutang</p>
@@ -163,7 +161,6 @@
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200 w-fit">🔎 Siapa Belum Bayar →</span>
       </button>
 
-      <!-- 3. TOTAL PENGELUARAN -->
       <button id="cardPengeluaran" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-rose-200 hover:border-rose-400 transition">
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">Total Pengeluaran</p>
@@ -172,7 +169,6 @@
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200 w-fit">🔎 Lihat Rincian →</span>
       </button>
 
-      <!-- 4. LABA / UNTUNG BERSIH -->
       <button id="cardLaba" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-emerald-400 ring-1 ring-emerald-200 hover:border-emerald-500 transition">
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Laba / Untung Bersih</p>
@@ -181,7 +177,6 @@
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-bold border border-emerald-300 w-fit">🔎 Pembagian 50/50 →</span>
       </button>
 
-      <!-- 5. SALDO AKHIR -->
       <button id="cardSaldo" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-blue-300 hover:border-blue-500 transition">
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Saldo Akhir</p>
@@ -190,7 +185,6 @@
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200 w-fit">🔎 Hitungan Saldo →</span>
       </button>
 
-      <!-- 6. SISA STOK KOK -->
       <button id="cardStok" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-purple-300 hover:border-purple-500 transition">
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700">Sisa Stok Kok</p>
@@ -788,7 +782,6 @@
           }
         }
 
-        // Render baris tabel transaksi
         const tbody = document.getElementById("txTableBody");
         const emptyState = document.getElementById("emptyTxState");
         if (tbody) {
@@ -874,7 +867,6 @@
         });
       });
 
-      // Klik 6 kartu ringkas untuk melihat rincian
       document.getElementById("cardPemasukan")?.addEventListener("click", () => {
         currentFilter = "in";
         document.querySelector('[data-filter="in"]')?.click();
@@ -909,16 +901,12 @@
         document.getElementById("txTableBody")?.scrollIntoView({ behavior: "smooth", block: "center" });
       });
 
-      // Modal Rincian (Pengajian / Operasional / Piutang Pemain)
       const detailModal = document.getElementById("detailModal");
-      document.getElementById("btnDetailPengajian")?.addEventListener("click", () => openExpenseDetailModal("Pengajian"));
-      document.getElementById("btnDetailOps")?.addEventListener("click", () => openExpenseDetailModal("Operasional"));
       document.getElementById("closeDetailModalBtn")?.addEventListener("click", () => detailModal.classList.add("hidden"));
       detailModal?.addEventListener("click", (e) => {
         if (e.target === detailModal) detailModal.classList.add("hidden");
       });
 
-      // Login Pengurus
       const loginModal = document.getElementById("loginModal");
       const inAdminPwd = document.getElementById("inAdminPwd");
       const loginErrorText = document.getElementById("loginErrorText");
@@ -951,7 +939,6 @@
         }
       });
 
-      // Modal Atur Modal Awal
       const modalAwalDialog = document.getElementById("modalAwalDialog");
       document.getElementById("editModalAwalBtn").addEventListener("click", () => {
         if (!isAdmin) return;
@@ -969,7 +956,6 @@
         showToast("Modal awal kok diperbarui ✅");
       });
 
-      // Modal Transaksi
       const txModal = document.getElementById("txModal");
       const txQty = document.getElementById("txQty");
       const txUnitPrice = document.getElementById("txUnitPrice");
@@ -1161,7 +1147,6 @@
         document.querySelectorAll('input[name="over24Source"]').forEach((r) => { r.checked = false; });
         modalPaidMap = {};
         syncPlayersFromTransactions();
-        // Reset pilihan pemain agar saat buka form daftar selalu kosong & rapi
         quickPlayers.forEach((p) => { p.active = false; });
         setTxType("in");
         renderPlayerUI();
@@ -1226,7 +1211,6 @@
         showToast("Transaksi disimpan ✅");
       });
 
-      // Cloud Sync
       const statusEl = document.getElementById("cloudStatusText");
       document.getElementById("cloudPushBtn").addEventListener("click", async () => {
         if (!isAdmin) return;
@@ -1313,7 +1297,6 @@
 
       loadData();
       updateAdminUI();
-      // Otomatis tarik data dari Google Sheets saat halaman dibuka
       document.getElementById("cloudPullBtn").click();
     })();
   </script>
