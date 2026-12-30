@@ -134,7 +134,7 @@
 
     <p id="cloudStatusText" class="text-[11px] text-slate-500 px-1">Mode Lihat Saja (Warga/Anggota). Klik <strong>Login Pengurus</strong> untuk mencatat atau mengubah data.</p>
 
-    <!-- PENGINGAT PEMBAYARAN KOK (JANGAN DI HUTANG) -->
+    <!-- PENGINGAT PEMBAYARAN KOK -->
     <section class="erp-card rounded-2xl p-3.5 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-300 flex items-start sm:items-center gap-3">
       <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0">⚠️</div>
       <div class="text-xs text-amber-950 leading-snug">
@@ -143,7 +143,7 @@
       </div>
     </section>
 
-    <!-- GRID 6 KARTU RINGKAS (PERSIS TAMPILAN MOBILE RAPI) -->
+    <!-- GRID 6 KARTU RINGKAS -->
     <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
       <button id="cardPemasukan" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-emerald-200 hover:border-emerald-400 transition">
         <div>
@@ -195,7 +195,7 @@
       </button>
     </section>
 
-    <!-- KARTU PIUTANG RINGKAS (MUNCUL HANYA JIKA ADA HUTANG) -->
+    <!-- KARTU PIUTANG RINGKAS -->
     <section id="piutangBigCard" class="hidden erp-card rounded-2xl p-4 border-rose-300 bg-rose-50/70 space-y-2.5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -210,7 +210,7 @@
       <div id="piutangPlayerList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
     </section>
 
-    <!-- TABEL TRANSAKSI + FILTER KATEGORI -->
+    <!-- FILTER & PENCARIAN -->
     <section class="erp-card rounded-2xl p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <input id="searchInput" type="text" placeholder="🔍 Cari keterangan atau nama pemain..." class="input-field w-full sm:max-w-sm rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
@@ -226,7 +226,7 @@
       </div>
     </section>
 
-    <!-- SARAN SINGKAT: BAYAR HUTANG & MODAL 2 SLOP -->
+    <!-- SARAN -->
     <section class="erp-card rounded-2xl p-4 border-emerald-200 bg-emerald-50/70 space-y-1 text-xs text-emerald-950">
       <p class="font-extrabold text-emerald-900">💡 Saran Pembukuan Kok</p>
       <p>• <strong>Pembelian / Modal Awal Kok: 2 slop (24 kok = Rp240.000)</strong>. Uang berputar otomatis setiap ada pembelian &amp; penjualan kok.</p>
@@ -303,15 +303,16 @@
     </div>
   </div>
 
-  <!-- MODAL CATAT TRANSAKSI -->
+  <!-- MODAL CATAT / EDIT TRANSAKSI -->
   <div id="txModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg p-5 space-y-4 my-auto">
       <div class="flex items-start justify-between">
-        <h2 class="text-base font-extrabold text-slate-900">Catat Transaksi Baru</h2>
+        <h2 id="txModalTitle" class="text-base font-extrabold text-slate-900">Catat Transaksi Baru</h2>
         <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 font-bold">✕</button>
       </div>
 
       <form id="txForm" class="space-y-3">
+        <input id="editTxId" type="hidden" />
         <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
           <button id="typeInBtn" type="button" class="py-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm">+ Pemasukan</button>
           <button id="typeOutBtn" type="button" class="py-2 rounded-lg text-xs font-bold text-slate-500">− Pengeluaran</button>
@@ -348,6 +349,7 @@
             <label for="txExpenseCategory" class="block text-xs font-semibold text-slate-700 mb-1">Kategori Pengeluaran</label>
             <select id="txExpenseCategory" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold">
               <option value="Modal Kok">🏸 Pembelian Kok (− Uang Kok)</option>
+              <option value="Return Kok">↩️ Return Kok (− Uang Operasional)</option>
               <option value="Pengajian">🕌 Pengajian (− Jatah Laba 50%)</option>
               <option value="Operasional">⚙️ Operasional (− Jatah Laba 50%)</option>
             </select>
@@ -381,7 +383,7 @@
             <button id="quickAddPlayerBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800 text-white">+ Tambah</button>
           </div>
           <div id="playerChipsWrap" class="flex flex-wrap gap-1.5"></div>
-          <div id="playerCheckListWrap" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+          <div id="playerCheckListWrap" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
@@ -394,7 +396,7 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- MODAL RINCIAN (PENGAJIAN / OPERASIONAL / PIUTANG PEMAIN) -->
+  <!-- MODAL RINCIAN -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4 max-h-[85vh] flex flex-col">
       <div class="flex items-start justify-between gap-2">
@@ -430,9 +432,16 @@
         { name: "Pemain 4", active: true },
       ];
       let modalPaidMap = {};
+      let modalPayerMap = {};
+      let editingTxId = null;
       let currentTxType = "in";
       let currentFilter = "all";
       let toastTimer = null;
+
+      function getBillingName(p) {
+        const payer = String((p && p.payer) || "").trim();
+        return payer || String((p && p.name) || "Pemain").trim();
+      }
 
       function formatRp(n) {
         const val = Number(n) || 0;
@@ -517,7 +526,7 @@
         transactions.forEach((t) => {
           if (t.type === "in" && Array.isArray(t.players)) {
             t.players.forEach((p, pIdx) => {
-              if (!p.paid && String(p.name || "Pemain").trim() === playerName) {
+              if (!p.paid && getBillingName(p) === playerName) {
                 items.push({ tx: t, player: p, pIdx });
               }
             });
@@ -535,8 +544,11 @@
         } else {
           bodyEl.innerHTML = items.map(({ tx, player, pIdx }) => {
             const temanMain = (tx.players || [])
-              .map((x) => `${x.name}${x.paid ? " (Lunas)" : " (Belum)"}`)
+              .map((x) => `${x.name}${x.payer ? ` (ditanggung ${x.payer})` : ""}${x.paid ? " (Lunas)" : " (Belum)"}`)
               .join(", ");
+            const titipNote = player.payer
+              ? `<p class="text-[11px] font-bold text-amber-800">🔄 Atas nama pemain: <strong>${player.name}</strong> (ditanggung ${player.payer})</p>`
+              : "";
             return `
               <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3 space-y-1.5">
                 <div class="flex items-start justify-between gap-2">
@@ -546,6 +558,7 @@
                   </div>
                   <span class="font-extrabold text-rose-700 whitespace-nowrap">${formatRp(player.amount)}</span>
                 </div>
+                ${titipNote}
                 <p class="text-[11px] text-slate-700">🏸 Jumlah kok dipakai: <strong>${tx.qty || 1} kok</strong> (${formatRp(tx.unitPrice)}/kok)</p>
                 <p class="text-[11px] text-slate-700">👥 Main bareng: <strong>${temanMain}</strong></p>
                 ${isAdmin ? `<button type="button" data-pay-tx="${tx.id}" data-pay-idx="${pIdx}" class="pay-from-modal-btn mt-1 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">✓ Tandai Lunas</button>` : ""}
@@ -692,7 +705,7 @@
               const cat = t.category === "Pengajian" ? "Pengajian" : (t.category === "Modal Kok" ? "Modal Kok" : "Operasional");
               if (cat !== currentFilter) return false;
             }
-            return !q || (t.desc || "").toLowerCase().includes(q) || (t.players || []).some((p) => (p.name || "").toLowerCase().includes(q));
+            return !q || (t.desc || "").toLowerCase().includes(q) || (t.players || []).some((p) => (p.name || "").toLowerCase().includes(q) || (p.payer || "").toLowerCase().includes(q));
           })
           .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0));
 
@@ -728,7 +741,7 @@
             const ageDays = Math.max(0, Math.floor((todayMs - txMs) / (1000 * 60 * 60 * 24)));
             t.players.forEach((p) => {
               if (!p.paid) {
-                const nm = String(p.name || "Pemain").trim();
+                const nm = getBillingName(p);
                 if (!unpaidMap[nm]) unpaidMap[nm] = { amt: 0, maxDays: 0 };
                 unpaidMap[nm].amt += Number(p.amount) || 0;
                 if (ageDays > unpaidMap[nm].maxDays) unpaidMap[nm].maxDays = ageDays;
@@ -746,8 +759,8 @@
           if (piutangBigCard) piutangBigCard.classList.remove("hidden");
           if (bigPiutangSubEl) {
             bigPiutangSubEl.textContent = overdueCount > 0
-              ? `Ada ${unpaidEntries.length} pemain belum bayar (${overdueCount} lewat 1 hari ⚠️).`
-              : `Ada ${unpaidEntries.length} pemain belum bayar.`;
+              ? `Ada ${unpaidEntries.length} penanggung belum bayar (${overdueCount} lewat 1 hari ⚠️).`
+              : `Ada ${unpaidEntries.length} penanggung belum bayar.`;
           }
           if (tagihBtn) tagihBtn.classList.remove("hidden");
           if (talanganBox && talanganText) {
@@ -802,7 +815,8 @@
               if (isIn && Array.isArray(t.players) && t.players.length > 0) {
                 playersHtml = `<div class="flex flex-wrap gap-1 mt-1">` + t.players.map((p, pIdx) => {
                   const paid = !!p.paid;
-                  return `<button type="button" data-toggle-tx="${t.id}" data-toggle-idx="${pIdx}" ${isAdmin ? "" : "disabled"} class="toggle-paid-btn px-2 py-0.5 rounded-lg text-[10px] font-bold border ${paid ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-amber-50 border-amber-300 text-amber-800"}">${paid ? "✓" : "⏳"} ${p.name} (${formatRp(p.amount)})</button>`;
+                  const payerTag = p.payer ? ` <span class="opacity-80">(ditanggung ${p.payer})</span>` : "";
+                  return `<button type="button" data-toggle-tx="${t.id}" data-toggle-idx="${pIdx}" ${isAdmin ? "" : "disabled"} class="toggle-paid-btn px-2 py-0.5 rounded-lg text-[10px] font-bold border ${paid ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-amber-50 border-amber-300 text-amber-800"}">${paid ? "✓" : "⏳"} ${p.name}${payerTag} (${formatRp(p.amount)})</button>`;
                 }).join("") + `</div>`;
               }
 
@@ -819,13 +833,50 @@
                 <td class="py-2.5 px-3 text-right align-top whitespace-nowrap text-slate-600">${t.qty || 1} × ${formatRp(t.unitPrice)}</td>
                 <td class="py-2.5 px-3 text-right align-top whitespace-nowrap font-extrabold ${isIn ? "text-emerald-700" : "text-rose-600"}">${isIn ? "+" : "−"}${formatRp(t.total)}</td>
                 <td class="admin-only ${isAdmin ? "" : "hidden"} py-2.5 pl-3 text-center align-top whitespace-nowrap">
-                  <button type="button" data-del-tx="${t.id}" class="del-tx-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold">Hapus</button>
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-edit-tx="${t.id}" class="edit-tx-btn px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-[11px] font-bold">Edit</button>
+                    <button type="button" data-del-tx="${t.id}" class="del-tx-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold">Hapus</button>
+                  </div>
                 </td>
               `;
               tbody.appendChild(tr);
             });
 
             if (isAdmin) {
+              tbody.querySelectorAll(".edit-tx-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const tx = transactions.find((x) => x.id === Number(btn.getAttribute("data-edit-tx")));
+                  if (!tx) return;
+                  editingTxId = tx.id;
+                  document.getElementById("txModalTitle").textContent = "Edit Transaksi";
+                  document.getElementById("editTxId").value = String(tx.id);
+                  document.getElementById("txDate").value = tx.date || getTodayISO();
+                  document.getElementById("txDesc").value = tx.desc || "";
+                  setTxType(tx.type || "in");
+                  txQty.value = tx.qty || 1;
+                  txUnitPrice.value = tx.unitPrice || 0;
+                  txUnitCost.value = tx.unitCost || 10000;
+                  if (tx.type === "out" && tx.category) {
+                    const catEl = document.getElementById("txExpenseCategory");
+                    if (catEl) catEl.value = tx.category;
+                    updateBeliKokControl();
+                  }
+                  modalPaidMap = {};
+                  modalPayerMap = {};
+                  quickPlayers.forEach((p) => { p.active = false; });
+                  if (tx.type === "in" && Array.isArray(tx.players)) {
+                    tx.players.forEach((pl) => {
+                      const found = quickPlayers.find((x) => String(x.name || "").trim().toLowerCase() === String(pl.name || "").trim().toLowerCase());
+                      if (found) found.active = true;
+                      else quickPlayers.push({ name: pl.name, active: true });
+                      modalPaidMap[pl.name] = !!pl.paid;
+                      if (pl.payer) modalPayerMap[pl.name] = pl.payer;
+                    });
+                  }
+                  renderPlayerUI();
+                  txModal.classList.remove("hidden");
+                });
+              });
               tbody.querySelectorAll(".toggle-paid-btn").forEach((btn) => {
                 btn.addEventListener("click", () => {
                   const tx = transactions.find((x) => x.id === Number(btn.getAttribute("data-toggle-tx")));
@@ -1012,6 +1063,7 @@
             e.stopPropagation();
             if (idx >= 0) quickPlayers[idx].active = false;
             delete modalPaidMap[p.name];
+            delete modalPayerMap[p.name];
             saveData();
             renderPlayerUI();
           });
@@ -1031,10 +1083,21 @@
         const perPerson = active.length ? Math.round(total / active.length) : 0;
         active.forEach((name) => {
           const paid = !!modalPaidMap[name];
+          const payerVal = String(modalPayerMap[name] || "").trim();
           const row = document.createElement("div");
-          row.className = "flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs";
-          row.innerHTML = `<span class="font-bold">${name} (${formatRp(perPerson)})</span><button type="button" class="status-check-btn ${paid ? "paid" : "unpaid"}">${paid ? "☑ Lunas" : "☐ Belum"}</button>`;
+          row.className = "bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs space-y-1.5";
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">${name} (${formatRp(perPerson)})</span>
+              <button type="button" class="status-check-btn ${paid ? "paid" : "unpaid"}">${paid ? "☑ Lunas" : "☐ Belum"}</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-semibold text-slate-500 shrink-0">Ditanggung oleh:</span>
+              <input type="text" list="playerSuggestions" value="${payerVal.replace(/"/g, "&quot;")}" placeholder="Kosongkan jika bayar sendiri (cth: Godeg)" class="payer-input input-field flex-1 rounded-lg px-2 py-1 text-[11px]" />
+            </div>
+          `;
           row.querySelector("button").addEventListener("click", () => { modalPaidMap[name] = !modalPaidMap[name]; renderPlayerUI(); });
+          row.querySelector(".payer-input").addEventListener("input", (e) => { modalPayerMap[name] = e.target.value; });
           playerCheckListWrap.appendChild(row);
         });
       }
@@ -1074,9 +1137,11 @@
           txUnitPrice.value = 20000;
         } else {
           const catEl = document.getElementById("txExpenseCategory");
-          if (catEl) catEl.value = "Modal Kok";
-          txQty.value = 24;
-          txUnitPrice.value = 10000;
+          if (catEl && !editingTxId) catEl.value = "Modal Kok";
+          if (!editingTxId) {
+            txQty.value = 24;
+            txUnitPrice.value = 10000;
+          }
           updateBeliKokControl();
         }
       }
@@ -1140,12 +1205,16 @@
       document.querySelectorAll('input[name="over24Source"]').forEach((r) => r.addEventListener("change", updateBeliKokControl));
       document.getElementById("headerAddBtn").addEventListener("click", () => {
         if (!isAdmin) return;
+        editingTxId = null;
+        document.getElementById("txModalTitle").textContent = "Catat Transaksi Baru";
+        document.getElementById("editTxId").value = "";
         document.getElementById("txDate").value = getTodayISO();
         document.getElementById("txDesc").value = "";
         const cb = document.getElementById("allowTalanganOps");
         if (cb) cb.checked = false;
         document.querySelectorAll('input[name="over24Source"]').forEach((r) => { r.checked = false; });
         modalPaidMap = {};
+        modalPayerMap = {};
         syncPlayersFromTransactions();
         quickPlayers.forEach((p) => { p.active = false; });
         setTxType("in");
@@ -1194,21 +1263,50 @@
           }
         }
 
-        transactions.push({
-          id: Date.now(),
-          date: document.getElementById("txDate").value,
-          time: getNowTime(),
-          desc,
-          type: currentTxType,
-          category,
-          qty, unitPrice, unitCost, total,
-          players: currentTxType === "in" ? active.map((name) => ({ name, amount: perPerson, paid: !!modalPaidMap[name] })) : [],
-        });
+        const playersPayload = currentTxType === "in"
+          ? active.map((name) => {
+              const payer = String(modalPayerMap[name] || "").trim();
+              const obj = { name, amount: perPerson, paid: !!modalPaidMap[name] };
+              if (payer && payer.toLowerCase() !== name.toLowerCase()) obj.payer = payer;
+              return obj;
+            })
+          : [];
+
+        if (editingTxId) {
+          const idx = transactions.findIndex((x) => x.id === editingTxId);
+          if (idx >= 0) {
+            transactions[idx] = {
+              ...transactions[idx],
+              date: document.getElementById("txDate").value,
+              desc,
+              type: currentTxType,
+              category,
+              qty,
+              unitPrice,
+              unitCost,
+              total,
+              players: playersPayload,
+            };
+          }
+          editingTxId = null;
+          showToast("Transaksi diperbarui ✅");
+        } else {
+          transactions.push({
+            id: Date.now(),
+            date: document.getElementById("txDate").value,
+            time: getNowTime(),
+            desc,
+            type: currentTxType,
+            category,
+            qty, unitPrice, unitCost, total,
+            players: playersPayload,
+          });
+          showToast("Transaksi disimpan ✅");
+        }
 
         saveData();
         txModal.classList.add("hidden");
         renderReport();
-        showToast("Transaksi disimpan ✅");
       });
 
       const statusEl = document.getElementById("cloudStatusText");
@@ -1260,7 +1358,7 @@
           if (t.type === "in" && Array.isArray(t.players)) {
             t.players.forEach((p) => {
               if (!p.paid) {
-                const nm = String(p.name || "Pemain").trim();
+                const nm = getBillingName(p);
                 unpaidMap[nm] = (unpaidMap[nm] || 0) + (Number(p.amount) || 0);
               }
             });
