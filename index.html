@@ -124,10 +124,8 @@
 
       <div class="flex flex-wrap items-center gap-2">
         <button id="loginToggleBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white hover:bg-slate-800">🔒 Login Pengurus</button>
-        <button id="cloudPullBtn" type="button" class="btn-outline px-3 py-2 rounded-xl text-xs font-bold">⬇ Tarik Cloud</button>
         <button id="shareWaBtn" type="button" class="btn-wa px-3 py-2 rounded-xl text-xs font-bold">💬 Kirim WA</button>
         <button id="editModalAwalBtn" type="button" class="admin-only hidden btn-outline px-3 py-2 rounded-xl text-xs font-bold">⚙️ Atur Modal Awal</button>
-        <button id="cloudPushBtn" type="button" class="admin-only hidden btn-outline px-3 py-2 rounded-xl text-xs font-bold text-blue-700 border-blue-200">⬆ Simpan Cloud</button>
         <button id="headerAddBtn" type="button" class="admin-only hidden btn-dark px-3.5 py-2 rounded-xl text-xs font-bold">+ Catat Transaksi</button>
       </div>
     </header>
@@ -251,7 +249,7 @@
         </table>
       </div>
       <div id="emptyTxState" class="hidden py-8 text-center text-xs text-slate-400">
-        Belum ada transaksi. Klik <strong>⬇ Tarik Cloud</strong> untuk memuat data tersimpan.
+        Belum ada transaksi. Data akan tampil otomatis setelah tersinkronisasi.
       </div>
     </section>
   </div>
@@ -449,6 +447,7 @@
       let currentTxType = "in";
       let currentFilter = "all";
       let toastTimer = null;
+      let cloudSyncTimer = null;
 
       function getBillingName(p) {
         const payer = String((p && p.payer) || "").trim();
@@ -619,6 +618,39 @@
           localStorage.setItem(PLAYERS_KEY, JSON.stringify(quickPlayers));
           localStorage.setItem(MODAL_AWAL_KEY, String(modalAwalKok));
         } catch (e) {}
+        if (isAdmin) {
+          pushToCloudAuto();
+        }
+      }
+
+      function scheduleCloudSync() {
+        const statusEl = document.getElementById("cloudStatusText");
+        if (statusEl) statusEl.textContent = "Menyimpan otomatis ke Cloud...";
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => {
+          pushToCloud(true);
+        }, 400);
+      }
+
+      async function pushToCloud(isAuto = false) {
+        const statusEl = document.getElementById("cloudStatusText");
+        if (!isAdmin) return;
+        if (statusEl) statusEl.textContent = isAuto ? "Menyimpan otomatis ke Google Sheets..." : "Menyimpan ke Google Sheets...";
+        try {
+          const res = await fetch(CLOUD_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ transactions, quickPlayers, modalAwalKok }),
+          });
+          const json = await res.json();
+          if (json.status === "ok") {
+            if (statusEl) statusEl.textContent = "Tersimpan otomatis di Google Sheets ✅";
+            if (!isAuto) showToast("Data berhasil disimpan ke Cloud!");
+          } else throw new Error();
+        } catch (e) {
+          if (statusEl) statusEl.textContent = "Gagal simpan otomatis (data aman di HP, klik ⬆ Simpan Cloud).";
+          if (!isAuto) showToast("Gagal simpan ke Cloud!");
+        }
       }
 
       function loadData() {
@@ -1440,28 +1472,32 @@
       });
 
       const statusEl = document.getElementById("cloudStatusText");
-      document.getElementById("cloudPushBtn").addEventListener("click", async () => {
-        if (!isAdmin) return;
-        statusEl.textContent = "Menyimpan ke Google Sheets...";
-        try {
-          const res = await fetch(CLOUD_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ transactions, quickPlayers, modalAwalKok }),
-          });
-          const json = await res.json();
-          if (json.status === "ok") {
-            statusEl.textContent = "Tersimpan di Google Sheets ✅";
-            showToast("Data berhasil disimpan ke Cloud!");
-          } else throw new Error();
-        } catch (e) {
-          statusEl.textContent = "Gagal simpan ke Cloud.";
-          showToast("Gagal simpan ke Cloud!");
-        }
-      });
+      let autoSyncTimer = null;
 
-      document.getElementById("cloudPullBtn").addEventListener("click", async () => {
-        statusEl.textContent = "Menarik data dari Google Sheets...";
+      async function pushToCloudAuto() {
+        if (!isAdmin || !statusEl) return;
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = setTimeout(async () => {
+          statusEl.textContent = "Menyimpan otomatis ke Cloud...";
+          try {
+            const res = await fetch(CLOUD_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ transactions, quickPlayers, modalAwalKok }),
+            });
+            const json = await res.json();
+            if (json.status === "ok") {
+              statusEl.textContent = "Tersimpan otomatis ke Cloud ✅";
+            } else throw new Error();
+          } catch (e) {
+            statusEl.textContent = "Tersimpan di HP (gagal sinkron Cloud, akan dicoba lagi).";
+          }
+        }, 350);
+      }
+
+      async function pullFromCloudAuto() {
+        if (!statusEl) return;
+        statusEl.textContent = "Menyinkronkan data dari Cloud...";
         try {
           const res = await fetch(CLOUD_URL);
           const json = await res.json();
@@ -1471,16 +1507,22 @@
             if (json.data.modalAwalKok !== undefined && !isNaN(Number(json.data.modalAwalKok))) {
               modalAwalKok = Number(json.data.modalAwalKok);
             }
-            saveData();
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+              localStorage.setItem(PLAYERS_KEY, JSON.stringify(quickPlayers));
+              localStorage.setItem(MODAL_AWAL_KEY, String(modalAwalKok));
+            } catch (e) {}
             renderReport();
-            statusEl.textContent = "Data terbaru berhasil ditarik ✅";
-            showToast("Data berhasil ditarik dari Cloud!");
+            statusEl.textContent = isAdmin
+              ? "Mode Pengurus aktif • Tersimpan otomatis ke Cloud ✅"
+              : "Data terbaru tersinkronisasi ✅";
           } else throw new Error();
         } catch (e) {
-          statusEl.textContent = "Gagal menarik data dari Cloud.";
-          showToast("Gagal menarik data dari Cloud!");
+          statusEl.textContent = isAdmin
+            ? "Mode Pengurus aktif • Offline (tersimpan di HP)."
+            : "Mode Lihat Saja (menampilkan data lokal di HP).";
         }
-      });
+      }
 
       document.getElementById("tagihWaBtn").addEventListener("click", () => {
         const unpaidMap = {};
@@ -1525,7 +1567,7 @@
 
       loadData();
       updateAdminUI();
-      document.getElementById("cloudPullBtn").click();
+      pullFromCloudAuto();
     })();
   </script>
 </body>
