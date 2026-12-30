@@ -219,6 +219,7 @@
         <button type="button" data-filter="all" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white">Semua</button>
         <button type="button" data-filter="in" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">💰 Pemasukan</button>
         <button type="button" data-filter="Modal Kok" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">🏸 Modal Kok</button>
+        <button type="button" data-filter="Return Kok" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200">↩️ Return Kok</button>
         <button type="button" data-filter="Pengajian" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">🕌 Pengajian</button>
         <button type="button" data-filter="Operasional" class="cat-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">⚙️ Operasional</button>
       </div>
@@ -676,6 +677,7 @@
         let totalOutModal = 0;
         let totalOutPengajian = 0;
         let totalOutOperasional = 0;
+        let totalOutReturn = 0;
         let totalTalanganOpsFromBuy = 0;
         let totalModalKokSold = 0;
         let totalModalKokPiutang = 0;
@@ -735,14 +737,22 @@
               const batchUnitCost = qty > 0 ? (amt / qty) : (Number(t.unitPrice) || 10000);
               stockBatches.push({ remainingQty: qty, unitCost: batchUnitCost });
 
-              // Deteksi pembelian kok yang mengambil dana dari Uang Operasional (talangan / >24 kok)
+              // Deteksi pembelian kok yang mengambil dana dari Uang Operasional (talangan / >24 kok / flag eksplisit)
               const descLow = String(t.desc || "").toLowerCase();
-              if (descLow.includes("dana uang operasional") || descLow.includes("talangan dari operasional")) {
-                const opsTake = qty > 24 ? Math.max(0, (qty - 24) * batchUnitCost) : amt;
+              const isOpsFunded =
+                !!t.fundedFromOps ||
+                descLow.includes("dana uang operasional") ||
+                descLow.includes("talangan dari operasional") ||
+                descLow.includes("talangan operasional") ||
+                descLow.includes("dari operasional");
+              if (isOpsFunded) {
+                const opsTake = Number(t.opsAmount) > 0
+                  ? Number(t.opsAmount)
+                  : (qty > 24 ? Math.max(0, (qty - 24) * batchUnitCost) : amt);
                 totalTalanganOpsFromBuy += opsTake;
               }
             } else if (t.category === "Return Kok") {
-              totalOutOperasional += amt;
+              totalOutReturn += amt;
               stokReturn += qty;
               // Kurangi return dari batch terbaru (LIFO/sisa stok) agar antrean tetap akurat
               let remRet = qty;
@@ -762,7 +772,7 @@
         const labaKotor = totalInPaid - totalModalKokSold;
         const jatahPengajian = Math.round(labaKotor / 2);
         const jatahOperasional = labaKotor - jatahPengajian;
-        const totalBebanOperasional = totalOutOperasional + totalTalanganOpsFromBuy;
+        const totalBebanOperasional = totalOutOperasional + totalOutReturn + totalTalanganOpsFromBuy;
         const sisaPengajian = jatahPengajian - totalOutPengajian;
         const sisaOperasional = jatahOperasional - totalBebanOperasional;
         const labaBersih = labaKotor - totalOutPengajian - totalBebanOperasional;
@@ -776,6 +786,7 @@
           totalOutModal,
           totalOutPengajian,
           totalOutOperasional,
+          totalOutReturn,
           totalTalanganOpsFromBuy,
           totalBebanOperasional,
           totalModalKokSold,
@@ -826,6 +837,28 @@
           return;
         }
 
+        if (currentFilter === "Return Kok") {
+          banner.className = "rounded-2xl border border-rose-200 bg-rose-50/80 p-3.5 text-xs text-rose-950 space-y-2";
+          banner.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-extrabold text-rose-900">↩️ Ringkasan Return Kok (Terpisah dari Operasional)</p>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-200/70 text-rose-900 text-[10px] font-bold">${fullSummary.stokReturn} kok direturn</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white rounded-xl border border-rose-200 p-2.5">
+                <p class="text-[10px] text-slate-500 font-semibold">Total Nilai Return Kok</p>
+                <p class="font-extrabold text-rose-600 mt-0.5">−${formatRp(fullSummary.totalOutReturn)}</p>
+              </div>
+              <div class="bg-white rounded-xl border border-rose-300 p-2.5">
+                <p class="text-[10px] text-slate-500 font-semibold">Sisa Saldo Ops (Setelah Semua)</p>
+                <p class="font-extrabold text-slate-900 mt-0.5">${formatRp(fullSummary.sisaOperasional)}</p>
+              </div>
+            </div>
+          `;
+          banner.classList.remove("hidden");
+          return;
+        }
+
         if (currentFilter === "Operasional") {
           banner.className = "rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5 text-xs text-amber-950 space-y-2";
           banner.innerHTML = `
@@ -833,14 +866,18 @@
               <p class="font-extrabold text-amber-900">⚙️ Integrasi Keuntungan, Pengeluaran &amp; Pembelian Kok</p>
               <span class="px-2.5 py-0.5 rounded-full bg-amber-200/70 text-amber-900 text-[10px] font-bold">50% Laba Kok</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               <div class="bg-white rounded-xl border border-amber-200 p-2.5">
                 <p class="text-[10px] text-slate-500 font-semibold">Jatah Keuntungan</p>
                 <p class="font-extrabold text-emerald-700 mt-0.5">${formatRp(fullSummary.jatahOperasional)}</p>
               </div>
               <div class="bg-white rounded-xl border border-amber-200 p-2.5">
-                <p class="text-[10px] text-slate-500 font-semibold">Pengeluaran &amp; Return</p>
+                <p class="text-[10px] text-slate-500 font-semibold">Pengeluaran Ops</p>
                 <p class="font-extrabold text-rose-600 mt-0.5">−${formatRp(fullSummary.totalOutOperasional)}</p>
+              </div>
+              <div class="bg-white rounded-xl border border-amber-200 p-2.5">
+                <p class="text-[10px] text-slate-500 font-semibold">Return Kok</p>
+                <p class="font-extrabold text-rose-600 mt-0.5">−${formatRp(fullSummary.totalOutReturn)}</p>
               </div>
               <div class="bg-white rounded-xl border border-amber-200 p-2.5">
                 <p class="text-[10px] text-slate-500 font-semibold">Pembelian Kok (Ops)</p>
@@ -867,9 +904,11 @@
         const list = transactions
           .filter((t) => {
             if (currentFilter === "in" && t.type !== "in") return false;
-            if (["Modal Kok", "Pengajian", "Operasional"].includes(currentFilter)) {
+            if (["Modal Kok", "Return Kok", "Pengajian", "Operasional"].includes(currentFilter)) {
               if (t.type !== "out") return false;
-              const cat = t.category === "Pengajian" ? "Pengajian" : (t.category === "Modal Kok" ? "Modal Kok" : "Operasional");
+              const cat = t.category === "Pengajian"
+                ? "Pengajian"
+                : (t.category === "Modal Kok" ? "Modal Kok" : (t.category === "Return Kok" ? "Return Kok" : "Operasional"));
               if (cat !== currentFilter) return false;
             }
             return !q || (t.desc || "").toLowerCase().includes(q) || (t.players || []).some((p) => (p.name || "").toLowerCase().includes(q) || (p.payer || "").toLowerCase().includes(q));
@@ -881,7 +920,7 @@
 
         const s = fullSummary;
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        const totalOut = s.totalOutModal + s.totalOutPengajian + s.totalOutOperasional;
+        const totalOut = s.totalOutModal + s.totalOutPengajian + s.totalOutOperasional + s.totalOutReturn;
         setTxt("cardInPaidDisplay", formatRp(s.totalInPaid));
         setTxt("cardPiutangDisplay", formatRp(s.totalPiutang));
         setTxt("cardOutDisplay", formatRp(totalOut));
@@ -1143,7 +1182,8 @@
             <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1">
               <p class="text-[11px] font-extrabold text-amber-900 uppercase">⚙️ Jatah 50% Operasional</p>
               <div class="flex justify-between text-[11px]"><span>Hak 50%</span><span class="font-bold">${formatRp(jatahOperasional)}</span></div>
-              <div class="flex justify-between text-[11px]"><span>Pengeluaran &amp; Return Kok</span><span class="font-bold text-rose-600">−${formatRp(s.totalOutOperasional)}</span></div>
+              <div class="flex justify-between text-[11px]"><span>Pengeluaran Operasional</span><span class="font-bold text-rose-600">−${formatRp(s.totalOutOperasional)}</span></div>
+              <div class="flex justify-between text-[11px]"><span>Return Kok</span><span class="font-bold text-rose-600">−${formatRp(s.totalOutReturn)}</span></div>
               <div class="flex justify-between text-[11px]"><span>Pembelian Kok (Talangan/Ops)</span><span class="font-bold text-rose-600">−${formatRp(s.totalTalanganOpsFromBuy)}</span></div>
               <div class="flex justify-between text-xs pt-1.5 border-t border-amber-200 font-extrabold text-amber-950">
                 <span>Sisa Saldo Operasional</span>
@@ -1479,6 +1519,8 @@
         const perPerson = active.length ? Math.round(total / active.length) : 0;
         const category = currentTxType === "out" ? document.getElementById("txExpenseCategory").value : null;
         let desc = document.getElementById("txDesc").value.trim();
+        let fundedFromOps = false;
+        let opsAmount = 0;
 
         if (currentTxType === "out" && category === "Modal Kok") {
           const s = computeSummary(transactions);
@@ -1491,8 +1533,12 @@
               showToast("Pilih sumber dana untuk pembelian > 24 kok!");
               return;
             }
-            if (selectedOver24 === "operasional" && !desc.toLowerCase().includes("operasional")) {
-              desc = `${desc} (Dana Uang Operasional - >24 kok)`;
+            if (selectedOver24 === "operasional") {
+              fundedFromOps = true;
+              opsAmount = Math.max(0, (qty - 24) * unitPrice);
+              if (!desc.toLowerCase().includes("operasional")) {
+                desc = `${desc} (Dana Uang Operasional - >24 kok)`;
+              }
             } else if (selectedOver24 === "pengurus" && !desc.toLowerCase().includes("pengurus")) {
               desc = `${desc} (Dana Talang Pengurus - >24 kok)`;
             }
@@ -1502,8 +1548,12 @@
               showToast("Uang Kok tidak cukup! Centang talangan Operasional.");
               return;
             }
-            if (total > s.saldoUangKok && allowTalangan && !desc.toLowerCase().includes("talangan")) {
-              desc = `${desc} (Talangan dari Operasional)`;
+            if (total > s.saldoUangKok && allowTalangan) {
+              fundedFromOps = true;
+              opsAmount = total;
+              if (!desc.toLowerCase().includes("talangan")) {
+                desc = `${desc} (Talangan dari Operasional)`;
+              }
             }
           }
         }
@@ -1530,6 +1580,8 @@
               unitPrice,
               unitCost,
               total,
+              fundedFromOps,
+              opsAmount,
               players: playersPayload,
             };
           }
@@ -1544,6 +1596,8 @@
             type: currentTxType,
             category,
             qty, unitPrice, unitCost, total,
+            fundedFromOps,
+            opsAmount,
             players: playersPayload,
           });
           showToast("Transaksi disimpan ✅");
