@@ -647,12 +647,35 @@
         let stokTerpakai = 0;
         let stokReturn = 0;
 
-        list.forEach((t) => {
+        // Urutkan kronologis untuk antrean stok FIFO (batch lama habis dulu baru batch baru)
+        const chronological = [...list].sort(
+          (a, b) => (a.date || "").localeCompare(b.date || "") || (a.id || 0) - (b.id || 0)
+        );
+        const stockBatches = []; // { remainingQty, unitCost }
+
+        chronological.forEach((t) => {
           const amt = Number(t.total) || 0;
-          const qty = Number(t.qty) || 1;
+          const qty = Math.max(0, Number(t.qty) || 1);
           if (t.type === "in") {
             stokTerpakai += qty;
-            const totalCost = (Number(t.unitCost) || 10000) * qty;
+
+            // Konsumsi stok FIFO dari pembelian kok sebelumnya; fallback ke unitCost transaksi jika stok habis
+            let remainingToConsume = qty;
+            let consumedCost = 0;
+            while (remainingToConsume > 0 && stockBatches.length > 0) {
+              const batch = stockBatches[0];
+              const take = Math.min(remainingToConsume, batch.remainingQty);
+              consumedCost += take * batch.unitCost;
+              batch.remainingQty -= take;
+              remainingToConsume -= take;
+              if (batch.remainingQty <= 0) stockBatches.shift();
+            }
+            const fallbackCost = Number(t.unitCost) || 10000;
+            if (remainingToConsume > 0) {
+              consumedCost += remainingToConsume * fallbackCost;
+            }
+            const effectiveUnitCost = qty > 0 ? consumedCost / qty : fallbackCost;
+
             if (Array.isArray(t.players) && t.players.length > 0) {
               const paidCount = t.players.filter((p) => p.paid).length;
               const unpaidCount = t.players.length - paidCount;
@@ -660,21 +683,32 @@
                 if (p.paid) totalInPaid += Number(p.amount) || 0;
                 else totalPiutang += Number(p.amount) || 0;
               });
-              totalModalKokSold += totalCost * (paidCount / t.players.length);
-              totalModalKokPiutang += totalCost * (unpaidCount / t.players.length);
+              totalModalKokSold += consumedCost * (paidCount / t.players.length);
+              totalModalKokPiutang += consumedCost * (unpaidCount / t.players.length);
             } else {
               totalInPaid += amt;
-              totalModalKokSold += totalCost;
+              totalModalKokSold += consumedCost;
             }
+            t._fifoUnitCost = effectiveUnitCost;
           } else {
             if (t.category === "Pengajian") {
               totalOutPengajian += amt;
             } else if (t.category === "Modal Kok") {
               totalOutModal += amt;
               stokMasuk += qty;
+              const batchUnitCost = qty > 0 ? (amt / qty) : (Number(t.unitPrice) || 10000);
+              stockBatches.push({ remainingQty: qty, unitCost: batchUnitCost });
             } else if (t.category === "Return Kok") {
               totalOutOperasional += amt;
               stokReturn += qty;
+              // Kurangi return dari batch terbaru (LIFO/sisa stok) agar antrean tetap akurat
+              let remRet = qty;
+              for (let i = stockBatches.length - 1; i >= 0 && remRet > 0; i--) {
+                const take = Math.min(remRet, stockBatches[i].remainingQty);
+                stockBatches[i].remainingQty -= take;
+                remRet -= take;
+                if (stockBatches[i].remainingQty <= 0) stockBatches.splice(i, 1);
+              }
             } else {
               totalOutOperasional += amt;
             }
@@ -689,6 +723,7 @@
         const sisaOperasional = jatahOperasional - totalOutOperasional;
         const labaBersih = labaKotor - totalOutPengajian - totalOutOperasional;
         const totalUangFisik = saldoUangKok + labaBersih;
+        const activeBatchCost = stockBatches.length > 0 ? stockBatches[0].unitCost : null;
 
         return {
           modalAwalKok,
@@ -709,6 +744,7 @@
           stokTerpakai,
           stokReturn,
           sisaStok: stokMasuk - stokTerpakai - stokReturn,
+          activeBatchCost,
         };
       }
 
@@ -846,6 +882,7 @@
                 </td>
                 <td class="py-2.5 px-3 align-top">
                   <div class="font-bold text-slate-900">${t.desc || "-"}</div>
+                  ${isIn && t._fifoUnitCost ? `<div class="text-[10px] text-slate-500 mt-0.5">Modal FIFO: ${formatRp(t._fifoUnitCost)}/kok</div>` : ""}
                   ${playersHtml}
                 </td>
                 <td class="py-2.5 px-3 align-top whitespace-nowrap">${tipeBadge}</td>
