@@ -944,7 +944,66 @@
         else showToast("Semua pemain sudah lunas 🎉");
       });
       document.getElementById("cardPengeluaran")?.addEventListener("click", () => openExpenseDetailModal("Operasional"));
-      document.getElementById("cardLaba")?.addEventListener("click", () => openExpenseDetailModal("Pengajian"));
+      document.getElementById("cardLaba")?.addEventListener("click", () => {
+        const s = computeSummary(transactions);
+        const modal = document.getElementById("detailModal");
+        const jatahPengajian = Math.round(s.labaKotor / 2);
+        const jatahOperasional = s.labaKotor - jatahPengajian;
+        const pengajianItems = transactions
+          .filter((t) => t.type === "out" && t.category === "Pengajian")
+          .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || 0) - (a.id || 0));
+
+        document.getElementById("detailModalTitle").textContent = "Pembagian Laba 50/50";
+        document.getElementById("detailModalSub").textContent = "Sisa jatah yang wajib dibayarkan ke Pengajian & Operasional.";
+
+        const listHtml = pengajianItems.length === 0
+          ? `<p class="text-[11px] text-slate-400 text-center py-2">Belum ada pengeluaran/setoran ke Pengajian.</p>`
+          : pengajianItems.map((t) => `
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-900">${t.desc || "Pengajian"}</p>
+                  <p class="text-[10px] text-slate-500">📅 ${formatHariTanggal(t.date)}${getTxTimeLabel(t) ? ` • ${getTxTimeLabel(t)}` : ""}</p>
+                </div>
+                <span class="font-extrabold text-rose-600 whitespace-nowrap">−${formatRp(t.total)}</span>
+              </div>
+            `).join("");
+
+        document.getElementById("detailModalBody").innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex justify-between p-2.5 rounded-xl bg-slate-100 border border-slate-200">
+              <span class="font-semibold text-slate-700">Laba Kotor (Kok Lunas)</span>
+              <strong>${formatRp(s.labaKotor)}</strong>
+            </div>
+
+            <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-indigo-900 uppercase">🕌 Jatah 50% Pengajian</p>
+              <div class="flex justify-between text-[11px]"><span>Hak 50%</span><span class="font-bold">${formatRp(jatahPengajian)}</span></div>
+              <div class="flex justify-between text-[11px]"><span>Sudah Dibayar / Keluar</span><span class="font-bold text-rose-600">−${formatRp(s.totalOutPengajian)}</span></div>
+              <div class="flex justify-between text-xs pt-1.5 border-t border-indigo-200 font-extrabold text-indigo-950">
+                <span>Sisa Wajib Bayar ke Pengajian</span>
+                <span>${formatRp(s.sisaPengajian)}</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1">
+              <p class="text-[11px] font-extrabold text-amber-900 uppercase">⚙️ Jatah 50% Operasional</p>
+              <div class="flex justify-between text-[11px]"><span>Hak 50%</span><span class="font-bold">${formatRp(jatahOperasional)}</span></div>
+              <div class="flex justify-between text-[11px]"><span>Sudah Keluar (incl. Return Kok)</span><span class="font-bold text-rose-600">−${formatRp(s.totalOutOperasional)}</span></div>
+              <div class="flex justify-between text-xs pt-1.5 border-t border-amber-200 font-extrabold text-amber-950">
+                <span>Sisa Saldo Operasional</span>
+                <span>${formatRp(s.sisaOperasional)}</span>
+              </div>
+            </div>
+
+            <div class="pt-1 space-y-1.5">
+              <p class="text-[11px] font-bold text-slate-600">Riwayat Pengeluaran / Setoran Pengajian:</p>
+              ${listHtml}
+            </div>
+          </div>
+        `;
+        document.getElementById("detailModalTotal").textContent = formatRp(s.labaBersih);
+        modal.classList.remove("hidden");
+      });
       document.getElementById("cardSaldo")?.addEventListener("click", () => {
         const s = computeSummary(transactions);
         const modal = document.getElementById("detailModal");
