@@ -1688,11 +1688,16 @@
           .sort((a, b) => b[1] - a[1])
           .map(([nm, amt]) => `• ${nm}: ${formatRp(amt)}`);
         if (lines.length === 0) return;
+        const appUrl =
+          window.location.href && window.location.href.startsWith("http")
+            ? window.location.href
+            : "https://permaka-bogor.github.io/keuangan-badminton/";
         const text =
           `⚠️ *PENGINGAT PEMBAYARAN KOK PB PERMAKA*\n` +
           `Assalamu'alaikum, mohon bantuan untuk segera melunasi pembayaran kok agar uang putaran pembelian kok tetap berjalan:\n\n` +
           lines.join("\n") +
-          `\n\nTerima kasih 🙏`;
+          `\n\n🔎 Cek rincian sesi main & piutang di web/aplikasi:\n${appUrl}\n\n` +
+          `Terima kasih 🙏`;
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
       });
 
