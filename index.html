@@ -355,7 +355,15 @@
             </select>
           </div>
           <div id="beliKokControlBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs space-y-1.5">
-            <p class="font-bold text-amber-900">Standar pembelian: maks. 2 slop = 24 kok (Rp240.000).</p>
+            <p class="font-bold text-amber-900">Standar pembelian: maks. 2 slop = 24 kok (isi 12/slop).</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button id="quick1SlopBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-900 hover:bg-amber-100">1 Slop (12)</button>
+              <button id="quick2SlopBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-900 hover:bg-amber-100">2 Slop (24)</button>
+              <div class="flex items-center gap-1.5 ml-auto">
+                <span class="text-[10px] font-bold text-amber-900">Harga 1 Slop:</span>
+                <input id="slopPriceInput" type="number" min="0" step="1000" placeholder="125000" class="w-24 rounded-lg bg-white border border-amber-300 px-2 py-1 text-[11px] font-bold text-slate-900 focus:outline-none focus:border-emerald-700" />
+              </div>
+            </div>
             <p id="beliKokSaldoHint" class="text-[11px] text-amber-800"></p>
             <div id="over24OptionsBox" class="hidden pt-1.5 border-t border-amber-200/80 space-y-1.5">
               <p class="text-[11px] font-bold text-rose-700">⚠️ Jumlah melebihi 24 kok! Pilih sumber dana tambahan:</p>
@@ -1210,6 +1218,21 @@
       });
       document.getElementById("allowTalanganOps")?.addEventListener("change", updateBeliKokControl);
       document.querySelectorAll('input[name="over24Source"]').forEach((r) => r.addEventListener("change", updateBeliKokControl));
+      document.getElementById("quick1SlopBtn")?.addEventListener("click", () => {
+        txQty.value = 12;
+        updateBeliKokControl();
+      });
+      document.getElementById("quick2SlopBtn")?.addEventListener("click", () => {
+        txQty.value = 24;
+        updateBeliKokControl();
+      });
+      document.getElementById("slopPriceInput")?.addEventListener("input", (e) => {
+        const perSlop = Number(e.target.value) || 0;
+        if (perSlop > 0) {
+          txUnitPrice.value = Math.round(perSlop / 12);
+          updateBeliKokControl();
+        }
+      });
       document.getElementById("headerAddBtn").addEventListener("click", () => {
         if (!isAdmin) return;
         editingTxId = null;
