@@ -361,7 +361,7 @@
             </select>
           </div>
           <div id="beliKokControlBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs space-y-1.5">
-            <p class="font-bold text-amber-900">Standar pembelian: maks. 2 slop = 24 kok (isi 12/slop).</p>
+            <p class="font-bold text-amber-900">Standar pembelian: maks. 2 slop = 24 kok (Modal Putar Rp 240.000).</p>
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
               <button id="quick1SlopBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-900 hover:bg-amber-100">1 Slop (12)</button>
               <button id="quick2SlopBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-900 hover:bg-amber-100">2 Slop (24)</button>
@@ -679,6 +679,7 @@
         let totalOutOperasional = 0;
         let totalOutReturn = 0;
         let totalTalanganOpsFromBuy = 0;
+        let sisaTalanganOps = 0;
         let totalModalKokSold = 0;
         let totalModalKokPiutang = 0;
         let stokMasuk = 0;
@@ -687,7 +688,7 @@
 
         // Urutkan kronologis untuk antrean stok FIFO (batch lama habis dulu baru batch baru)
         const chronological = [...list].sort(
-          (a, b) => (a.date || "").localeCompare(b.date || "") || (a.id || 0) - (b.id || 0)
+          (a, b) => (a.date || "").localeCompare(b.date || "") || (a.id || 0) - (a.id || 0)
         );
         const stockBatches = []; // { remainingQty, unitCost }
 
@@ -714,6 +715,7 @@
             }
             const effectiveUnitCost = qty > 0 ? consumedCost / qty : fallbackCost;
 
+            let paidModalReturn = 0;
             if (Array.isArray(t.players) && t.players.length > 0) {
               const paidCount = t.players.filter((p) => p.paid).length;
               const unpaidCount = t.players.length - paidCount;
@@ -721,11 +723,18 @@
                 if (p.paid) totalInPaid += Number(p.amount) || 0;
                 else totalPiutang += Number(p.amount) || 0;
               });
-              totalModalKokSold += consumedCost * (paidCount / t.players.length);
+              paidModalReturn = consumedCost * (paidCount / t.players.length);
+              totalModalKokSold += paidModalReturn;
               totalModalKokPiutang += consumedCost * (unpaidCount / t.players.length);
             } else {
               totalInPaid += amt;
-              totalModalKokSold += consumedCost;
+              paidModalReturn = consumedCost;
+              totalModalKokSold += paidModalReturn;
+            }
+
+            // Otomatis lunasi sisa talangan Operasional saat modal kok kembali dari penjualan lunas
+            if (sisaTalanganOps > 0 && paidModalReturn > 0) {
+              sisaTalanganOps = Math.max(0, sisaTalanganOps - paidModalReturn);
             }
             t._fifoUnitCost = effectiveUnitCost;
           } else {
@@ -750,6 +759,7 @@
                   ? Number(t.opsAmount)
                   : (qty > 24 ? Math.max(0, (qty - 24) * batchUnitCost) : amt);
                 totalTalanganOpsFromBuy += opsTake;
+                sisaTalanganOps += opsTake;
               }
             } else if (t.category === "Return Kok") {
               totalOutReturn += amt;
@@ -772,7 +782,7 @@
         const labaKotor = totalInPaid - totalModalKokSold;
         const jatahPengajian = Math.round(labaKotor / 2);
         const jatahOperasional = labaKotor - jatahPengajian;
-        const totalBebanOperasional = totalOutOperasional + totalOutReturn + totalTalanganOpsFromBuy;
+        const totalBebanOperasional = totalOutOperasional + totalOutReturn + sisaTalanganOps;
         const sisaPengajian = jatahPengajian - totalOutPengajian;
         const sisaOperasional = jatahOperasional - totalBebanOperasional;
         const labaBersih = labaKotor - totalOutPengajian - totalBebanOperasional;
@@ -788,6 +798,7 @@
           totalOutOperasional,
           totalOutReturn,
           totalTalanganOpsFromBuy,
+          sisaTalanganOps,
           totalBebanOperasional,
           totalModalKokSold,
           totalModalKokPiutang,
@@ -860,11 +871,14 @@
         }
 
         if (currentFilter === "Operasional") {
+          const opsBadge = fullSummary.sisaTalanganOps === 0 && fullSummary.totalTalanganOpsFromBuy > 0
+            ? "Talangan Lunas Otomatis"
+            : "50% Laba Kok";
           banner.className = "rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5 text-xs text-amber-950 space-y-2";
           banner.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="font-extrabold text-amber-900">⚙️ Integrasi Keuntungan, Pengeluaran &amp; Pembelian Kok</p>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-200/70 text-amber-900 text-[10px] font-bold">50% Laba Kok</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-200/70 text-amber-900 text-[10px] font-bold">${opsBadge}</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               <div class="bg-white rounded-xl border border-amber-200 p-2.5">
@@ -880,8 +894,8 @@
                 <p class="font-extrabold text-rose-600 mt-0.5">−${formatRp(fullSummary.totalOutReturn)}</p>
               </div>
               <div class="bg-white rounded-xl border border-amber-200 p-2.5">
-                <p class="text-[10px] text-slate-500 font-semibold">Pembelian Kok (Ops)</p>
-                <p class="font-extrabold text-rose-600 mt-0.5">−${formatRp(fullSummary.totalTalanganOpsFromBuy)}</p>
+                <p class="text-[10px] text-slate-500 font-semibold">Sisa Talangan Kok (Ops)</p>
+                <p class="font-extrabold ${fullSummary.sisaTalanganOps > 0 ? "text-rose-600" : "text-emerald-700"} mt-0.5">${fullSummary.sisaTalanganOps > 0 ? `−${formatRp(fullSummary.sisaTalanganOps)}` : formatRp(0)}</p>
               </div>
               <div class="bg-white rounded-xl border border-amber-300 p-2.5">
                 <p class="text-[10px] text-slate-500 font-semibold">Sisa Saldo Ops</p>
@@ -1184,7 +1198,7 @@
               <div class="flex justify-between text-[11px]"><span>Hak 50%</span><span class="font-bold">${formatRp(jatahOperasional)}</span></div>
               <div class="flex justify-between text-[11px]"><span>Pengeluaran Operasional</span><span class="font-bold text-rose-600">−${formatRp(s.totalOutOperasional)}</span></div>
               <div class="flex justify-between text-[11px]"><span>Return Kok</span><span class="font-bold text-rose-600">−${formatRp(s.totalOutReturn)}</span></div>
-              <div class="flex justify-between text-[11px]"><span>Pembelian Kok (Talangan/Ops)</span><span class="font-bold text-rose-600">−${formatRp(s.totalTalanganOpsFromBuy)}</span></div>
+              <div class="flex justify-between text-[11px]"><span>Sisa Talangan Kok (Ops)</span><span class="font-bold ${s.sisaTalanganOps > 0 ? "text-rose-600" : "text-emerald-700"}">${s.sisaTalanganOps > 0 ? `−${formatRp(s.sisaTalanganOps)}` : formatRp(0)}</span></div>
               <div class="flex justify-between text-xs pt-1.5 border-t border-amber-200 font-extrabold text-amber-950">
                 <span>Sisa Saldo Operasional</span>
                 <span>${formatRp(s.sisaOperasional)}</span>
@@ -1434,19 +1448,20 @@
         const qty = Number(txQty.value) || 0;
         const total = qty * (Number(txUnitPrice.value) || 0);
         const isOver24 = qty > 24;
+        const targetModalKok = Math.max(240000, Number(modalAwalKok) || 240000);
 
         if (over24Box) over24Box.classList.toggle("hidden", !isOver24);
         if (cbWrap) cbWrap.classList.toggle("hidden", isOver24);
 
         if (hint) {
-          hint.innerHTML = `Total belanja: <strong>${formatRp(total)}</strong> • Saldo Uang Kok: <strong>${formatRp(s.saldoUangKok)}</strong>`;
+          hint.innerHTML = `Total belanja: <strong>${formatRp(total)}</strong> • Saldo Uang Kok: <strong>${formatRp(s.saldoUangKok)}</strong> • Patokan 2 slop: <strong>${formatRp(targetModalKok)}</strong>`;
         }
         if (err) {
           if (isOver24 && !selectedOver24) {
             err.textContent = "Dibatasi: Pembelian melebihi 24 kok. Pilih sumber dana (Uang Operasional / Dana Talang Pengurus) di atas.";
             err.classList.remove("hidden");
           } else if (!isOver24 && total > s.saldoUangKok && !(cb && cb.checked)) {
-            err.textContent = `Dibatasi: Uang Kok kurang ${formatRp(total - s.saldoUangKok)}. Centang izin talangan Uang Operasional di atas untuk melanjutkan.`;
+            err.textContent = `Dibatasi: Uang Kok kurang ${formatRp(total - s.saldoUangKok)} (patokan 2 slop Rp 240.000). Centang izin talangan Uang Operasional di atas untuk melanjutkan.`;
             err.classList.remove("hidden");
           } else {
             err.classList.add("hidden");
@@ -1548,12 +1563,8 @@
               showToast("Uang Kok tidak cukup! Centang talangan Operasional.");
               return;
             }
-            if (total > s.saldoUangKok && allowTalangan) {
-              fundedFromOps = true;
-              opsAmount = total;
-              if (!desc.toLowerCase().includes("talangan")) {
-                desc = `${desc} (Talangan dari Operasional)`;
-              }
+            if (total > s.saldoUangKok && allowTalangan && !desc.toLowerCase().includes("talangan")) {
+              desc = `${desc} (Talangan dari Operasional)`;
             }
           }
         }
