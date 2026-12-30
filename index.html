@@ -633,6 +633,7 @@
         let totalModalKokPiutang = 0;
         let stokMasuk = 0;
         let stokTerpakai = 0;
+        let stokReturn = 0;
 
         list.forEach((t) => {
           const amt = Number(t.total) || 0;
@@ -659,6 +660,9 @@
             } else if (t.category === "Modal Kok") {
               totalOutModal += amt;
               stokMasuk += qty;
+            } else if (t.category === "Return Kok") {
+              totalOutOperasional += amt;
+              stokReturn += qty;
             } else {
               totalOutOperasional += amt;
             }
@@ -691,7 +695,8 @@
           totalUangFisik,
           stokMasuk,
           stokTerpakai,
-          sisaStok: stokMasuk - stokTerpakai,
+          stokReturn,
+          sisaStok: stokMasuk - stokTerpakai - stokReturn,
         };
       }
 
@@ -721,7 +726,9 @@
         setTxt("cardLabaDisplay", formatRp(s.labaBersih));
         setTxt("cardSaldoDisplay", formatRp(s.totalUangFisik));
         setTxt("cardStokDisplay", `${s.sisaStok} kok`);
-        setTxt("cardStokSub", `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai}`);
+        setTxt("cardStokSub", s.stokReturn > 0
+          ? `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai} • Ret ${s.stokReturn}`
+          : `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai}`);
         setTxt("bigPiutangDisplay", formatRp(s.totalPiutang));
 
         const piutangBigCard = document.getElementById("piutangBigCard");
