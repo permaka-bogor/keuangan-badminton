@@ -179,7 +179,7 @@
 
       <button id="cardPiutang" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-amber-200 hover:border-amber-400 transition">
         <div>
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Total Piutang</p>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Belum Dibayar (Hutang)</p>
           <p id="cardPiutangDisplay" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1">Rp0</p>
           <p id="cardPiutangAlert" class="hidden text-[10px] font-extrabold text-rose-600 mt-0.5">🚨 Melebihi Rp300.000!</p>
         </div>
@@ -204,7 +204,7 @@
 
       <button id="cardSaldo" type="button" class="erp-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-blue-300 hover:border-blue-500 transition">
         <div>
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Saldo Akhir</p>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">Uang Tunai di Tangan</p>
           <p id="cardSaldoDisplay" class="text-lg sm:text-xl font-extrabold text-blue-800 mt-1">Rp0</p>
         </div>
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200 w-fit">🔎 Hitungan Saldo →</span>
@@ -226,7 +226,7 @@
     <div class="erp-card rounded-2xl px-3.5 py-2.5 bg-blue-50/70 border-blue-200 flex items-start gap-2 text-[11px] text-blue-950">
       <span class="shrink-0 mt-0.5">ℹ️</span>
       <p class="leading-snug">
-        <strong>Kenapa Laba berbeda dengan Saldo Akhir?</strong> Karena <strong>Saldo Akhir</strong> adalah uang tunai nyata di tangan saat ini (<em>Pemasukan Lunas − Pengeluaran</em>), sedangkan sebagian modal masih berwujud <strong>sisa stok kok</strong> &amp; <strong>piutang pemain</strong> yang belum dibayar.
+        <strong>Kenapa Laba berbeda dengan Uang Tunai di Tangan?</strong> Karena <strong>Uang Tunai di Tangan</strong> hanya menghitung uang yang sudah masuk dikurangi semua pengeluaran, sedangkan sebagian modal masih berupa <strong>sisa stok kok</strong> &amp; <strong>hutang pemain yang belum dibayar</strong>.
       </p>
     </div>
 
@@ -281,12 +281,12 @@
     <!-- SARAN -->
     <section class="erp-card rounded-2xl p-4 border-emerald-200 bg-emerald-50/70 space-y-2 text-xs text-emerald-950">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <p class="font-extrabold text-emerald-900">💡 Saran Pembukuan &amp; Info Modal Kok</p>
+        <p class="font-extrabold text-emerald-900">💡 Info Singkat Modal Kok</p>
         <button id="modalInfoBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold transition">
           🔎 Lihat Rincian 3 Slop
         </button>
       </div>
-      <p>• <strong>Saldo Awal: 2 slop (24 kok = Rp240.000)</strong> + <strong>Penambahan Modal dari Operasional: 1 slop (12 kok)</strong> = <strong>Total 3 slop (36 kok)</strong>.</p>
+      <p>• <strong>Modal putar kita 3 slop (36 kok)</strong> = 2 slop modal awal (<strong>Rp240.000</strong>) + 1 slop pinjam sementara dari uang Operasional (<strong>Rp120.000</strong>).</p>
       <p>• <strong>Mohon hutang kok segera dibayar</strong> agar uang putaran pembelian kok tetap berjalan lancar.</p>
     </section>
 
@@ -970,11 +970,11 @@
                 <p class="font-extrabold text-rose-600 mt-0.5">−${formatRp(fullSummary.totalOutReturn)}</p>
               </div>
               <div class="bg-white rounded-xl border border-amber-200 p-2.5">
-                <p class="text-[10px] text-slate-500 font-semibold">Sisa Talangan Kok (Ops)</p>
+                <p class="text-[10px] text-slate-500 font-semibold">Dipinjam Sementara buat Beli Kok</p>
                 <p class="font-extrabold ${fullSummary.sisaTalanganOps > 0 ? "text-rose-600" : "text-emerald-700"} mt-0.5">${fullSummary.sisaTalanganOps > 0 ? `−${formatRp(fullSummary.sisaTalanganOps)}` : formatRp(0)}</p>
               </div>
               <div class="bg-white rounded-xl border border-amber-300 p-2.5">
-                <p class="text-[10px] text-slate-500 font-semibold">Sisa Saldo Ops</p>
+                <p class="text-[10px] text-slate-500 font-semibold">Uang Ops yang Bebas Dipakai</p>
                 <p class="font-extrabold text-amber-950 mt-0.5">${formatRp(fullSummary.sisaOperasional)}</p>
               </div>
             </div>
@@ -1357,14 +1357,14 @@
         const s = computeSummary(transactions);
         const modal = document.getElementById("detailModal");
         const totalOutAll = s.totalOutModal + s.totalOutPengajian + s.totalOutOperasional + s.totalOutReturn;
-        document.getElementById("detailModalTitle").textContent = "Hitungan Saldo Akhir";
-        document.getElementById("detailModalSub").textContent = "Uang tunai wajib di tangan = Pemasukan Lunas − Total Pengeluaran.";
+        document.getElementById("detailModalTitle").textContent = "Hitungan Uang Tunai di Tangan";
+        document.getElementById("detailModalSub").textContent = "Uang Masuk (Lunas) dikurangi Belanja & Pengeluaran.";
         document.getElementById("detailModalBody").innerHTML = `
           <div class="space-y-2">
-            <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span>Total Pemasukan (Lunas)</span><strong>${formatRp(s.totalInPaid)}</strong></div>
-            <div class="flex justify-between p-2.5 rounded-xl bg-rose-50 border border-rose-200"><span>− Total Pengeluaran (Semua)</span><strong>−${formatRp(totalOutAll)}</strong></div>
-            <div class="flex justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200"><span>+ Piutang (Belum Dibayar)</span><strong>+${formatRp(s.totalPiutang)}</strong></div>
-            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 text-white"><span>Proyeksi Jika Lunas Semua</span><strong>${formatRp(s.totalUangFisik + s.totalPiutang)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span>Uang Masuk (Lunas)</span><strong>${formatRp(s.totalInPaid)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-rose-50 border border-rose-200"><span>Dikurangi Belanja &amp; Pengeluaran</span><strong>−${formatRp(totalOutAll)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200"><span>+ Belum Dibayar (Hutang)</span><strong>+${formatRp(s.totalPiutang)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 text-white"><span>Total Jika Lunas Semua</span><strong>${formatRp(s.totalUangFisik + s.totalPiutang)}</strong></div>
           </div>
         `;
         document.getElementById("detailModalTotal").textContent = formatRp(s.totalUangFisik);
