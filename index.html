@@ -225,6 +225,7 @@
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700">Sisa Stok Kok</p>
           <p id="cardStokDisplay" class="text-lg font-extrabold text-purple-700 mt-1">0 kok</p>
           <p id="cardStokSub" class="text-[10px] text-slate-500 mt-0.5">Masuk 0 • Pakai 0</p>
+          <p id="cardStokUangBelanja" class="text-[10px] font-extrabold text-emerald-700 mt-0.5">Uang beli kok: Rp0</p>
           <p id="cardStokPiutangSub" class="text-[10px] font-semibold text-amber-700 mt-0.5"></p>
           <p id="cardStokAlert" class="hidden text-[10px] font-extrabold text-rose-600 mt-0.5">⚠️ Stok Menipis (&lt;5 kok)!</p>
         </div>
@@ -828,11 +829,11 @@
           }
         });
 
-        const saldoUangKok = modalAwalKok + totalModalKokSold - totalOutModal;
+        const TAMBAHAN_MODAL_OPS_PERMANEN = 240000;
+        const saldoUangKok = modalAwalKok + TAMBAHAN_MODAL_OPS_PERMANEN + totalModalKokSold - totalOutModal;
         const labaKotor = totalInPaid - totalModalKokSold;
         const jatahPengajian = Math.round(labaKotor / 2);
         const jatahOperasional = labaKotor - jatahPengajian;
-        const TAMBAHAN_MODAL_OPS_PERMANEN = 240000;
         const totalBebanOperasional = totalOutOperasional + totalOutReturn + TAMBAHAN_MODAL_OPS_PERMANEN;
         const sisaPengajian = jatahPengajian - totalOutPengajian;
         const sisaOperasional = jatahOperasional - totalBebanOperasional;
@@ -997,12 +998,13 @@
         setTxt("cardStokSub", s.stokReturn > 0
           ? `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai} • Ret ${s.stokReturn}`
           : `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai}`);
+        setTxt("cardStokUangBelanja", `Uang beli kok: ${formatRp(s.saldoUangKok)}`);
         setTxt("bigPiutangDisplay", formatRp(s.totalPiutang));
 
         const stokPiutangEl = document.getElementById("cardStokPiutangSub");
         if (stokPiutangEl) {
           if (s.stokBelumBayar > 0) {
-            stokPiutangEl.textContent = `⏳ Belum bayar: ±${s.stokBelumBayar} kok`;
+            stokPiutangEl.textContent = `⏳ Belum dibayar pemain: ±${s.stokBelumBayar} kok`;
             stokPiutangEl.classList.remove("hidden");
           } else {
             stokPiutangEl.textContent = "";
@@ -1385,28 +1387,34 @@
         modal.classList.remove("hidden");
       });
 
-      document.getElementById("modalInfoBtn")?.addEventListener("click", () => {
+      document.getElementById("cardStok")?.addEventListener("click", () => {
         const s = computeSummary(transactions);
         const modal = document.getElementById("detailModal");
-        document.getElementById("detailModalTitle").textContent = "Rincian Modal Putar Kok (4 Slop)";
-        document.getElementById("detailModalSub").textContent = "Transparansi sumber modal stok kok PB PERMAKA (permanen).";
+        const BATAS_MODAL_PUTAR = 480000;
+        const modalTerpakaiDiStok = Math.max(0, BATAS_MODAL_PUTAR - s.saldoUangKok);
+        document.getElementById("detailModalTitle").textContent = "Stok & Uang Belanja Kok";
+        document.getElementById("detailModalSub").textContent = "Modal berputar otomatis di batas maksimal Rp 480.000 (4 slop).";
         document.getElementById("detailModalBody").innerHTML = `
           <div class="space-y-2">
             <div class="flex justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200">
-              <span>Modal Kok Awal (2 Slop = 24 kok)</span>
-              <strong>Rp 240.000</strong>
+              <span>Batas Modal Putar (4 Slop)</span>
+              <strong>${formatRp(BATAS_MODAL_PUTAR)}</strong>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-purple-50 border border-purple-200">
+              <span>Sisa Stok Fisik di Tas</span>
+              <strong>${s.sisaStok} kok</strong>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+              <span>− Modal di Stok &amp; Piutang</span>
+              <strong>−${formatRp(modalTerpakaiDiStok)}</strong>
             </div>
             <div class="flex justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200">
-              <span>+ Tambahan dari Operasional (2 Slop = 24 kok)</span>
-              <strong>Rp 240.000</strong>
-            </div>
-            <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span>Sisa Stok Fisik Saat Ini</span>
-              <strong>${s.sisaStok} kok</strong>
+              <span>Modal Kok Masih di Pemain (Belum Bayar)</span>
+              <strong>${formatRp(s.totalModalKokPiutang)}</strong>
             </div>
           </div>
         `;
-        document.getElementById("detailModalTotal").textContent = "4 Slop (48 kok = Rp 480.000)";
+        document.getElementById("detailModalTotal").textContent = `Siap Belanja: ${formatRp(s.saldoUangKok)}`;
         modal.classList.remove("hidden");
       });
 
