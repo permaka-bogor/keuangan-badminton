@@ -181,6 +181,7 @@
         <div>
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Total Piutang</p>
           <p id="cardPiutangDisplay" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-1">Rp0</p>
+          <p id="cardPiutangAlert" class="hidden text-[10px] font-extrabold text-rose-600 mt-0.5">🚨 Melebihi Rp300.000!</p>
         </div>
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200 w-fit">🔎 Siapa Belum Bayar →</span>
       </button>
@@ -214,6 +215,8 @@
           <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700">Sisa Stok Kok</p>
           <p id="cardStokDisplay" class="text-lg sm:text-xl font-extrabold text-purple-700 mt-1">0 kok</p>
           <p id="cardStokSub" class="text-[10px] text-slate-500 mt-0.5">Masuk 0 • Pakai 0</p>
+          <p id="cardStokPiutangSub" class="text-[10px] font-semibold text-amber-700 mt-0.5"></p>
+          <p id="cardStokAlert" class="hidden text-[10px] font-extrabold text-rose-600 mt-0.5">⚠️ Stok Menipis (&lt;5 kok)!</p>
         </div>
         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-[10px] font-bold border border-purple-200 w-fit">🔎 Lihat Stok →</span>
       </button>
@@ -221,6 +224,10 @@
 
     <!-- KARTU PIUTANG RINGKAS -->
     <section id="piutangBigCard" class="hidden erp-card rounded-2xl p-4 border-rose-300 bg-rose-50/70 space-y-2.5">
+      <div id="piutangOverLimitBanner" class="hidden rounded-xl bg-rose-600 text-white px-3 py-2 text-xs font-extrabold flex items-center gap-2">
+        <span>🚨</span>
+        <span>PERINGATAN: Total piutang sudah melebihi Rp300.000! Mohon segera ditagih agar modal kok tetap berputar.</span>
+      </div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Total Piutang / Belum Dibayar: <span id="bigPiutangDisplay">Rp0</span></p>
@@ -255,10 +262,15 @@
     </section>
 
     <!-- SARAN -->
-    <section class="erp-card rounded-2xl p-4 border-emerald-200 bg-emerald-50/70 space-y-1 text-xs text-emerald-950">
-      <p class="font-extrabold text-emerald-900">💡 Saran Pembukuan Kok</p>
-      <p>• <strong>Pembelian / Modal Awal Kok: 2 slop (24 kok = Rp240.000)</strong>. Uang berputar otomatis setiap ada pembelian &amp; penjualan kok.</p>
-      <p>• <strong>Mohon hutang kok segera dibayar</strong> agar uang putaran pembelian 2 slop kok berikutnya tidak macet.</p>
+    <section class="erp-card rounded-2xl p-4 border-emerald-200 bg-emerald-50/70 space-y-2 text-xs text-emerald-950">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="font-extrabold text-emerald-900">💡 Saran Pembukuan &amp; Info Modal Kok</p>
+        <button id="modalInfoBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold transition">
+          🔎 Lihat Rincian 3 Slop
+        </button>
+      </div>
+      <p>• <strong>Saldo Awal: 2 slop (24 kok = Rp240.000)</strong> + <strong>Penambahan Modal dari Operasional: 1 slop (12 kok)</strong> = <strong>Total 3 slop (36 kok)</strong>.</p>
+      <p>• <strong>Mohon hutang kok segera dibayar</strong> agar uang putaran pembelian kok tetap berjalan lancar.</p>
     </section>
 
     <!-- TABEL TRANSAKSI -->
@@ -728,6 +740,7 @@
         let stokMasuk = 0;
         let stokTerpakai = 0;
         let stokReturn = 0;
+        let stokBelumBayar = 0;
 
         // Urutkan kronologis untuk antrean stok FIFO (batch lama habis dulu baru batch baru)
         const chronological = [...list].sort(
@@ -769,6 +782,7 @@
               paidModalReturn = consumedCost * (paidCount / t.players.length);
               totalModalKokSold += paidModalReturn;
               totalModalKokPiutang += consumedCost * (unpaidCount / t.players.length);
+              stokBelumBayar += qty * (unpaidCount / t.players.length);
             } else {
               totalInPaid += amt;
               paidModalReturn = consumedCost;
@@ -857,6 +871,7 @@
           stokMasuk,
           stokTerpakai,
           stokReturn,
+          stokBelumBayar: Math.round(stokBelumBayar * 10) / 10,
           sisaStok: stokMasuk - stokTerpakai - stokReturn,
           activeBatchCost,
         };
@@ -989,6 +1004,47 @@
           ? `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai} • Ret ${s.stokReturn}`
           : `Masuk ${s.stokMasuk} • Pakai ${s.stokTerpakai}`);
         setTxt("bigPiutangDisplay", formatRp(s.totalPiutang));
+
+        // Tampilkan jumlah kok yang masih nyangkut di belum bayar (piutang)
+        const stokPiutangEl = document.getElementById("cardStokPiutangSub");
+        if (stokPiutangEl) {
+          if (s.stokBelumBayar > 0) {
+            stokPiutangEl.textContent = `⏳ Belum bayar: ±${s.stokBelumBayar} kok`;
+            stokPiutangEl.classList.remove("hidden");
+          } else {
+            stokPiutangEl.textContent = "";
+            stokPiutangEl.classList.add("hidden");
+          }
+        }
+
+        // Peringatan otomatis jika sisa stok kok < 5
+        const isLowStock = s.sisaStok < 5;
+        const cardStokEl = document.getElementById("cardStok");
+        const stokAlertEl = document.getElementById("cardStokAlert");
+        const stokDisplayEl = document.getElementById("cardStokDisplay");
+        if (stokAlertEl) stokAlertEl.classList.toggle("hidden", !isLowStock);
+        if (cardStokEl) {
+          cardStokEl.classList.toggle("border-rose-500", isLowStock);
+          cardStokEl.classList.toggle("bg-rose-50/80", isLowStock);
+          cardStokEl.classList.toggle("border-purple-300", !isLowStock);
+        }
+        if (stokDisplayEl) {
+          stokDisplayEl.classList.toggle("text-rose-700", isLowStock);
+          stokDisplayEl.classList.toggle("text-purple-700", !isLowStock);
+        }
+
+        // Peringatan otomatis jika total piutang > Rp300.000
+        const isHighPiutang = s.totalPiutang > 300000;
+        const cardPiutangEl = document.getElementById("cardPiutang");
+        const cardPiutangAlertEl = document.getElementById("cardPiutangAlert");
+        const piutangOverBannerEl = document.getElementById("piutangOverLimitBanner");
+        if (cardPiutangAlertEl) cardPiutangAlertEl.classList.toggle("hidden", !isHighPiutang);
+        if (piutangOverBannerEl) piutangOverBannerEl.classList.toggle("hidden", !isHighPiutang);
+        if (cardPiutangEl) {
+          cardPiutangEl.classList.toggle("border-rose-500", isHighPiutang);
+          cardPiutangEl.classList.toggle("bg-rose-50/80", isHighPiutang);
+          cardPiutangEl.classList.toggle("border-amber-200", !isHighPiutang);
+        }
 
         const piutangBigCard = document.getElementById("piutangBigCard");
         const bigPiutangEl = document.getElementById("bigPiutangDisplay");
@@ -1279,6 +1335,31 @@
         currentFilter = "Modal Kok";
         document.querySelector('[data-filter="Modal Kok"]')?.click();
         document.getElementById("txTableBody")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      document.getElementById("modalInfoBtn")?.addEventListener("click", () => {
+        const s = computeSummary(transactions);
+        const modal = document.getElementById("detailModal");
+        document.getElementById("detailModalTitle").textContent = "Rincian Modal Putar Kok (3 Slop)";
+        document.getElementById("detailModalSub").textContent = "Transparansi sumber modal stok kok PB PERMAKA.";
+        document.getElementById("detailModalBody").innerHTML = `
+          <div class="space-y-2">
+            <div class="flex justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+              <span>Saldo Awal (2 Slop = 24 kok)</span>
+              <strong>Rp 240.000</strong>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+              <span>+ Tambahan dari Operasional (1 Slop = 12 kok)</span>
+              <strong>Rp 120.000</strong>
+            </div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span>Sisa Stok Fisik Saat Ini</span>
+              <strong>${s.sisaStok} kok</strong>
+            </div>
+          </div>
+        `;
+        document.getElementById("detailModalTotal").textContent = "3 Slop (36 kok)";
+        modal.classList.remove("hidden");
       });
 
       const detailModal = document.getElementById("detailModal");
