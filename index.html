@@ -105,6 +105,31 @@
       z-index: 80;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print,
+      #loginToggleBtn,
+      #shareWaBtn,
+      #printPdfBtn,
+      #editModalAwalBtn,
+      #headerAddBtn,
+      #tagihWaBtn,
+      .cat-filter-btn,
+      #searchInput,
+      .admin-only {
+        display: none !important;
+      }
+      .erp-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      table { font-size: 11px !important; }
+    }
   </style>
 </head>
 <body class="p-3 sm:p-6">
@@ -124,6 +149,7 @@
 
       <div class="flex flex-wrap items-center gap-2">
         <button id="loginToggleBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white hover:bg-slate-800">🔒 Login Pengurus</button>
+        <button id="qrBtn" type="button" class="btn-outline px-3 py-2 rounded-xl text-xs font-bold">📲 QR Code</button>
         <button id="shareWaBtn" type="button" class="btn-wa px-3 py-2 rounded-xl text-xs font-bold">💬 Kirim WA</button>
         <button id="editModalAwalBtn" type="button" class="admin-only hidden btn-outline px-3 py-2 rounded-xl text-xs font-bold">⚙️ Atur Modal Awal</button>
         <button id="headerAddBtn" type="button" class="admin-only hidden btn-dark px-3.5 py-2 rounded-xl text-xs font-bold">+ Catat Transaksi</button>
@@ -344,10 +370,6 @@
             <label for="txUnitCost" class="block text-xs font-semibold text-slate-700 mb-1">Modal/kok (Rp)</label>
             <input id="txUnitCost" type="number" min="0" step="1" value="10000" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold" />
           </div>
-          <div id="modalCostWrap">
-            <label for="txUnitCost" class="block text-xs font-semibold text-slate-700 mb-1">Modal/kok (Rp)</label>
-            <input id="txUnitCost" type="number" min="0" step="500" value="10000" class="input-field w-full rounded-xl px-3 py-2 text-sm font-bold" />
-          </div>
         </div>
 
         <div id="expenseCategoryWrap" class="hidden space-y-2">
@@ -424,6 +446,27 @@
       <div class="flex items-center justify-between pt-3 border-t border-slate-200">
         <span class="text-xs font-semibold text-slate-500">Total</span>
         <span id="detailModalTotal" class="text-sm font-extrabold text-slate-900">Rp0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QR CODE WEBSITE -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xs p-5 space-y-4 text-center">
+      <div class="flex items-start justify-between gap-2 text-left">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">Scan QR Code</h2>
+          <p class="text-[11px] text-slate-500">Arahkan kamera HP untuk membuka aplikasi ini.</p>
+        </div>
+        <button id="closeQrModalBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 font-bold shrink-0">✕</button>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 inline-flex flex-col items-center gap-2 mx-auto">
+        <img id="qrModalImg" src="" alt="QR Code Aplikasi PB PERMAKA" class="w-48 h-48 rounded-xl block" />
+        <p id="qrModalUrl" class="text-[10px] font-bold text-emerald-800 break-all"></p>
+      </div>
+      <div class="flex gap-2">
+        <button id="printQrBtn" type="button" class="flex-1 btn-dark py-2 rounded-xl text-xs font-bold">🖨️ Cetak QR</button>
+        <button id="closeQrModalBtn2" type="button" class="flex-1 btn-outline py-2 rounded-xl text-xs font-bold">Tutup</button>
       </div>
     </div>
   </div>
@@ -786,7 +829,8 @@
         const sisaPengajian = jatahPengajian - totalOutPengajian;
         const sisaOperasional = jatahOperasional - totalBebanOperasional;
         const labaBersih = labaKotor - totalOutPengajian - totalBebanOperasional;
-        const totalUangFisik = saldoUangKok + labaBersih;
+        const totalOutAll = totalOutModal + totalOutPengajian + totalOutOperasional + totalOutReturn;
+        const totalUangFisik = totalInPaid - totalOutAll;
         const activeBatchCost = stockBatches.length > 0 ? stockBatches[0].unitCost : null;
 
         return {
@@ -1217,12 +1261,13 @@
       document.getElementById("cardSaldo")?.addEventListener("click", () => {
         const s = computeSummary(transactions);
         const modal = document.getElementById("detailModal");
+        const totalOutAll = s.totalOutModal + s.totalOutPengajian + s.totalOutOperasional + s.totalOutReturn;
         document.getElementById("detailModalTitle").textContent = "Hitungan Saldo Akhir";
-        document.getElementById("detailModalSub").textContent = "Uang tunai wajib di tangan = Uang Kok + Laba Bersih.";
+        document.getElementById("detailModalSub").textContent = "Uang tunai wajib di tangan = Pemasukan Lunas − Total Pengeluaran.";
         document.getElementById("detailModalBody").innerHTML = `
           <div class="space-y-2">
-            <div class="flex justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200"><span>Kantong 1 (Uang Kok)</span><strong>${formatRp(s.saldoUangKok)}</strong></div>
-            <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span>Kantong 2 (Laba Bersih)</span><strong>${formatRp(s.labaBersih)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span>Total Pemasukan (Lunas)</span><strong>${formatRp(s.totalInPaid)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-rose-50 border border-rose-200"><span>− Total Pengeluaran (Semua)</span><strong>−${formatRp(totalOutAll)}</strong></div>
             <div class="flex justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200"><span>+ Piutang (Belum Dibayar)</span><strong>+${formatRp(s.totalPiutang)}</strong></div>
             <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 text-white"><span>Proyeksi Jika Lunas Semua</span><strong>${formatRp(s.totalUangFisik + s.totalPiutang)}</strong></div>
           </div>
@@ -1241,6 +1286,27 @@
       detailModal?.addEventListener("click", (e) => {
         if (e.target === detailModal) detailModal.classList.add("hidden");
       });
+
+      const qrModal = document.getElementById("qrModal");
+      document.getElementById("qrBtn")?.addEventListener("click", () => {
+        const targetUrl =
+          window.location.href && window.location.href.startsWith("http")
+            ? window.location.href
+            : "https://permaka-bogor.github.io/keuangan-badminton/";
+        const img = document.getElementById("qrModalImg");
+        const urlEl = document.getElementById("qrModalUrl");
+        if (img) {
+          img.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&color=164e3d&bgcolor=ffffff&data=${encodeURIComponent(targetUrl)}`;
+        }
+        if (urlEl) urlEl.textContent = targetUrl;
+        qrModal?.classList.remove("hidden");
+      });
+      document.getElementById("closeQrModalBtn")?.addEventListener("click", () => qrModal?.classList.add("hidden"));
+      document.getElementById("closeQrModalBtn2")?.addEventListener("click", () => qrModal?.classList.add("hidden"));
+      qrModal?.addEventListener("click", (e) => {
+        if (e.target === qrModal) qrModal.classList.add("hidden");
+      });
+      document.getElementById("printQrBtn")?.addEventListener("click", () => window.print());
 
       const loginModal = document.getElementById("loginModal");
       const inAdminPwd = document.getElementById("inAdminPwd");
@@ -1699,6 +1765,10 @@
           `\n\n🔎 Cek rincian sesi main & piutang di web/aplikasi:\n${appUrl}\n\n` +
           `Terima kasih 🙏`;
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("printPdfBtn")?.addEventListener("click", () => {
+        window.print();
       });
 
       document.getElementById("shareWaBtn").addEventListener("click", () => {
