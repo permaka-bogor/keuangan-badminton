@@ -896,7 +896,7 @@
           stokTerpakai,
           stokReturn,
           stokBelumBayar: Math.round(stokBelumBayar * 10) / 10,
-          sisaStok: stokMasuk - stokTerpakai,
+          sisaStok: stokMasuk - stokTerpakai - stokReturn,
         };
       }
 
@@ -1403,11 +1403,13 @@
         const modal = document.getElementById("detailModal");
         const totalOutAll = s.totalOutModal + s.totalOutPengajian + s.totalOutOperasional + s.totalOutReturn;
         document.getElementById("detailModalTitle").textContent = "Hitungan Uang Tunai di Tangan";
-        document.getElementById("detailModalSub").textContent = "Uang Masuk (Lunas) dikurangi Belanja & Pengeluaran.";
+        document.getElementById("detailModalSub").textContent = "Sudah terintegrasi otomatis: Pemasukan Lunas − Semua Pengeluaran (termasuk Pembelian Kok).";
         document.getElementById("detailModalBody").innerHTML = `
           <div class="space-y-2">
             <div class="flex justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><span>Uang Masuk (Lunas)</span><strong>${formatRp(s.totalInPaid)}</strong></div>
-            <div class="flex justify-between p-2.5 rounded-xl bg-rose-50 border border-rose-200"><span>Dikurangi Belanja &amp; Pengeluaran</span><strong>−${formatRp(totalOutAll)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-rose-50 border border-rose-200"><span>− Pembelian Kok (Modal Kok)</span><strong>−${formatRp(s.totalOutModal)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-rose-50 border border-rose-200"><span>− Pengeluaran Lain (Ops, Return, Pengajian)</span><strong>−${formatRp(totalOutAll - s.totalOutModal)}</strong></div>
+            <div class="flex justify-between p-2.5 rounded-xl bg-blue-50 border border-blue-200"><span>Info Saldo Uang Kok (Tidak Ditambah Lagi)</span><strong>${formatRp(s.saldoUangKok)}</strong></div>
             <div class="flex justify-between p-2.5 rounded-xl bg-amber-50 border border-amber-200"><span>+ Belum Dibayar (Hutang)</span><strong>+${formatRp(s.totalPiutang)}</strong></div>
             <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 text-white"><span>Total Jika Lunas Semua</span><strong>${formatRp(s.totalUangFisik + s.totalPiutang)}</strong></div>
           </div>
