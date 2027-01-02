@@ -222,6 +222,23 @@
       </button>
     </section>
 
+    <!-- INFO SINGKAT KENAPA LABA BERBEDA DENGAN SALDO AKHIR -->
+    <div class="erp-card rounded-2xl px-3.5 py-2.5 bg-blue-50/70 border-blue-200 flex items-start gap-2 text-[11px] text-blue-950">
+      <span class="shrink-0 mt-0.5">ℹ️</span>
+      <p class="leading-snug">
+        <strong>Kenapa Laba berbeda dengan Saldo Akhir?</strong> Karena <strong>Saldo Akhir</strong> adalah uang tunai nyata di tangan saat ini (<em>Pemasukan Lunas − Pengeluaran</em>), sedangkan sebagian modal masih berwujud <strong>sisa stok kok</strong> &amp; <strong>piutang pemain</strong> yang belum dibayar.
+      </p>
+    </div>
+
+    <!-- BANNER OTOMATIS: LUNAS SEMUA TAPI STOK / MODAL KOK < 2 SLOP (24 KOK) -->
+    <div id="lunasStokKurangBanner" class="hidden erp-card rounded-2xl px-4 py-3 bg-gradient-to-r from-emerald-50 to-amber-50 border-emerald-300 flex items-start gap-2.5 text-xs text-slate-900">
+      <span class="text-lg shrink-0 mt-0.5">🎉</span>
+      <div class="space-y-0.5 leading-snug">
+        <p class="font-extrabold text-emerald-800">Semua Pemain Sudah Lunas! — Perlu Cek Modal/Stok Kok</p>
+        <p id="lunasStokKurangText" class="text-[11px] text-slate-700"></p>
+      </div>
+    </div>
+
     <!-- KARTU PIUTANG RINGKAS -->
     <section id="piutangBigCard" class="hidden erp-card rounded-2xl p-4 border-rose-300 bg-rose-50/70 space-y-2.5">
       <div id="piutangOverLimitBanner" class="hidden rounded-xl bg-rose-600 text-white px-3 py-2 text-xs font-extrabold flex items-center gap-2">
@@ -1044,6 +1061,28 @@
           cardPiutangEl.classList.toggle("border-rose-500", isHighPiutang);
           cardPiutangEl.classList.toggle("bg-rose-50/80", isHighPiutang);
           cardPiutangEl.classList.toggle("border-amber-200", !isHighPiutang);
+        }
+
+        // Banner otomatis jika semua sudah lunas tapi stok < 24 kok atau saldo uang kok < Rp240.000
+        const lunasStokBannerEl = document.getElementById("lunasStokKurangBanner");
+        const lunasStokTextEl = document.getElementById("lunasStokKurangText");
+        if (lunasStokBannerEl && lunasStokTextEl) {
+          const isAllPaid = s.totalPiutang <= 0;
+          const isUnder2SlopStock = s.sisaStok < 24;
+          const isUnder2SlopModal = s.saldoUangKok < 240000;
+          if (isAllPaid && (isUnder2SlopStock || isUnder2SlopModal)) {
+            const parts = [];
+            if (isUnder2SlopStock) {
+              parts.push(`sisa stok fisik saat ini <strong>${s.sisaStok} kok</strong> (di bawah standar 2 slop / 24 kok)`);
+            }
+            if (isUnder2SlopModal) {
+              parts.push(`saldo Uang Kok <strong>${formatRp(s.saldoUangKok)}</strong> (kurang <strong>${formatRp(240000 - s.saldoUangKok)}</strong> dari modal putar Rp 240.000)`);
+            }
+            lunasStokTextEl.innerHTML = `Tidak ada piutang tersisa, namun ${parts.join(" dan ")}. Silakan jadwalkan pembelian kok baru sesuai kebutuhan.`;
+            lunasStokBannerEl.classList.remove("hidden");
+          } else {
+            lunasStokBannerEl.classList.add("hidden");
+          }
         }
 
         const piutangBigCard = document.getElementById("piutangBigCard");
